@@ -3,6 +3,9 @@ import { ALL_MODULES, type ModuleKey } from "./modules";
 import type { SignInMethod } from "./oauth";
 import { z } from "zod";
 
+/** The project's public site (ADR-0031): the web app's logo leads there from the sign-in pages. */
+export const PROJECT_SITE = "https://opengps.dev";
+
 export interface AccountLimits {
   /** null = no limit. */
   maxVehicles: number | null;

@@ -1,8 +1,8 @@
 // The pages of the site, where each one is and what goes in its <head>.
-import { LANGUAGES, type Language } from "@opengps/shared";
+import { LANGUAGES, type Language, PROJECT_SITE } from "@opengps/shared";
 import { TEXTS } from "./texts";
 
-export const SITE = "https://opengps.dev";
+export const SITE = PROJECT_SITE;
 export const APP = "https://app.opengps.dev";
 const REPO = "afigueroahn/OpenGPS";
 export const GITHUB = `https://github.com/${REPO}`;

@@ -11,7 +11,7 @@ import { StoreButtons } from "../components/StoreButtons";
 import { Button, Field, Logo, Notice } from "../components/ui";
 import { ApiRequestError, auth, authMessage, safeNext } from "../lib/api";
 import { passkeyMessage, passkeysInBrowser, signInWithPasskey } from "../lib/passkeys";
-import { type OAuthProvider, PASSWORD_POLICY_DEFAULT, passwordHint, passwordProblem } from "@opengps/shared";
+import { type OAuthProvider, PASSWORD_POLICY_DEFAULT, PROJECT_SITE, passwordHint, passwordProblem } from "@opengps/shared";
 import { useConfig, useMe } from "../lib/session";
 
 /** `apps`: under the form, the buttons to get the mobile app (ADR-0033): on signing in and on signing up. */
@@ -24,9 +24,9 @@ export function AuthLayout({ title, lead, children, footer, apps = false }: { ti
     <div className="grid min-h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <aside className="on-dark relative hidden overflow-hidden bg-ink text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
         <RouteArt />
-        <div className="relative">
+        <a href={PROJECT_SITE} className="relative self-start" aria-label="OpenGPS">
           <Logo dark size={34} />
-        </div>
+        </a>
         <div className="relative max-w-[26rem]">
           <p className="text-[34px] font-semibold leading-[1.12] tracking-tight">{t("pages.auth.headline")}</p>
           <p className="mt-4 text-[16px] leading-relaxed text-white/65">{t("pages.auth.pitch")}</p>
@@ -36,20 +36,17 @@ export function AuthLayout({ title, lead, children, footer, apps = false }: { ti
 
       <main className="flex min-h-full flex-col justify-center px-5 py-10 sm:px-10">
         <div className="mx-auto w-full max-w-[400px]">
-          <div className="mb-10 lg:hidden">
+          <a href={PROJECT_SITE} className="mb-10 inline-block lg:hidden" aria-label="OpenGPS">
             <Logo />
-          </div>
+          </a>
           <h1 className="text-[26px] font-semibold tracking-tight">{title}</h1>
           {lead && <p className="mt-2 text-[15px] text-muted">{lead}</p>}
           <div className="mt-7">{children}</div>
           {footer && <p className="mt-7 text-sm text-muted">{footer}</p>}
           {apps && config?.apps && (
-            <section className="mt-9 border-t border-line pt-7">
-              <h2 className="text-[13.5px] font-medium text-ink-3">{t("pages.auth.apps.title")}</h2>
-              <StoreButtons apps={config.apps} className="mt-3" />
-            </section>
+            <StoreButtons apps={config.apps} className="mt-9 justify-center border-t border-line pt-7" />
           )}
-          <p className="mt-10 text-[13px] text-faint">
+          <p className="mt-10 text-center text-[13px] text-faint">
             <a href="/terms" className="hover:text-ink-3 hover:underline">
               {t("pages.auth.terms")}
             </a>{" "}
@@ -59,7 +56,7 @@ export function AuthLayout({ title, lead, children, footer, apps = false }: { ti
             </a>
           </p>
           {/* Before signing in there is nobody to save the choice for: it stays in this browser. */}
-          <LanguageSwitch signedIn={false} className="mt-4 max-w-[220px]" />
+          <LanguageSwitch signedIn={false} flags className="mx-auto mt-4" />
         </div>
       </main>
     </div>
