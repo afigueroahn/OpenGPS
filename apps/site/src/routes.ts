@@ -20,9 +20,11 @@ export const ROUTES: Route[] = LANGUAGES.map((language) => ({ path: `/${language
 
 /** The page that takes the visitor to their language. */
 export const CHOOSER = "/";
+/** The one GitHub Pages shows for an address that does not exist. */
+export const NOT_FOUND = "/404.html";
 
 /** Every page the build writes. */
-export const PATHS = [CHOOSER, ...ROUTES.map((r) => r.path)];
+export const PATHS = [CHOOSER, NOT_FOUND, ...ROUTES.map((r) => r.path)];
 
 export const routeOf = (path: string): Route | undefined => ROUTES.find((r) => r.path === path);
 
@@ -58,5 +60,7 @@ export function headOf(path: string): Head {
     const t = TEXTS[route.language];
     return { language: route.language, title: t.title, description: t.description, canonical: `${SITE}${route.path}`, alternates: alternatesOf(route.view), script: null };
   }
-  return { language: LANGUAGES[0], title: "OpenGPS", description: TEXTS[LANGUAGES[0]].description, canonical: `${SITE}${CHOOSER}`, alternates: alternatesOf("home"), script: GO_TO_LANGUAGE };
+  const t = TEXTS[LANGUAGES[0]];
+  if (path === CHOOSER) return { language: LANGUAGES[0], title: "OpenGPS", description: t.description, canonical: `${SITE}${CHOOSER}`, alternates: alternatesOf("home"), script: GO_TO_LANGUAGE };
+  return { language: LANGUAGES[0], title: "OpenGPS", description: t.description, canonical: null, alternates: [], script: null };
 }

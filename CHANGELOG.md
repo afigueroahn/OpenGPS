@@ -12,6 +12,9 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
   ahora tiene la cabecera del inicio, con los botones para crear una cuenta y verlo en GitHub.
   Cada página se escribe en HTML al compilar, sin JavaScript. No es parte de la plataforma ni de
   sus releases (ADR-0031, #192).
+- El sitio público se publica en GitHub Pages al hacer merge a `main` de un cambio que se ve en
+  él, y también a mano. Las direcciones que no existen muestran su propia página, en los dos
+  idiomas (#196).
 
 ## [0.15.1] - 2026-11-28
 

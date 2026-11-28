@@ -3,14 +3,15 @@ import { LANGUAGES, LANGUAGE_NAME, type Language } from "@opengps/shared";
 import icon from "@opengps/shared/brand/icon.svg";
 import type { ReactNode } from "react";
 import { Home } from "./Home";
-import { APP, GITHUB, type Route, type View, homeOf, routeOf, twinOf } from "./routes";
+import { APP, CHOOSER, GITHUB, type Route, type View, homeOf, routeOf, twinOf } from "./routes";
 import { TEXTS } from "./texts";
 
 const VIEWS: Record<View, (props: { language: Language }) => ReactNode> = { home: Home };
 
 export function App({ path }: { path: string }) {
+  if (path === CHOOSER) return <Chooser />;
   const route = routeOf(path);
-  if (!route) return <Chooser />;
+  if (!route) return <NotFound />;
   const Page = VIEWS[route.view];
   return (
     <Layout route={route}>
@@ -66,7 +67,7 @@ function Layout({ route, children }: { route: Route; children: ReactNode }) {
   );
 }
 
-/** `/`, and any other address: its script already went to the visitor's language; this is for anyone without JavaScript. */
+/** `/`: its script already went to the visitor's language; this is for anyone without JavaScript. */
 function Chooser() {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-canvas px-5">
@@ -80,6 +81,23 @@ function Chooser() {
           </li>
         ))}
       </ul>
+    </main>
+  );
+}
+
+/** For an address that does not exist, in both languages. */
+function NotFound() {
+  return (
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-canvas px-5 text-center">
+      <Logo />
+      {LANGUAGES.map((language) => (
+        <p key={language} lang={language} className="text-[15px] text-ink-3">
+          {TEXTS[language].notFound.message}{" "}
+          <a href={homeOf(language)} className="font-semibold text-ink underline underline-offset-2">
+            {TEXTS[language].notFound.back}
+          </a>
+        </p>
+      ))}
     </main>
   );
 }

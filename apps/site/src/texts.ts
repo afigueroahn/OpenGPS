@@ -20,6 +20,10 @@ const es = {
   footer: {
     license: "OpenGPS es software libre, con licencia Apache-2.0.",
   },
+  notFound: {
+    message: "Esta página no existe.",
+    back: "Ir al inicio",
+  },
 };
 
 const en: typeof es = {
@@ -39,6 +43,10 @@ const en: typeof es = {
   },
   footer: {
     license: "OpenGPS is free software, licensed under Apache-2.0.",
+  },
+  notFound: {
+    message: "This page does not exist.",
+    back: "Go to the home page",
   },
 };
 
