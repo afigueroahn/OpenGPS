@@ -65,10 +65,14 @@ textos legales y su titular, pero el sitio es solo del proyecto.
 ### El sitio
 
 - **Código:** en `apps/site` (`@opengps/site`), dentro del workspace de pnpm.
-- **Stack:** Vite + React, con React Router, i18next y Tailwind, en las mismas versiones que la web.
-  - Al compilar, Vite genera la versión del navegador y la del servidor.
-  - Un script escribe el HTML de cada página, y el navegador lo retoma.
-  - Así cada página llega con su contenido, para los buscadores y sin esperar a JavaScript.
+- **Stack:** Vite + React y Tailwind, en las mismas versiones que la web.
+  - Al compilar, Vite genera la versión del navegador y la de Node.
+  - Un script escribe el HTML de cada página con la de Node.
+  - Cada página llega con su contenido, para los buscadores y sin esperar a nada.
+  - Las páginas no llevan JavaScript: no muestran nada que reaccione. React solo las dibuja en el
+    navegador en desarrollo. Si una página llega a necesitarlo, se le agrega solo a ella.
+  - Sin React Router ni i18next: las rutas son una tabla, y los textos, un objeto por idioma con
+    las mismas claves, que TypeScript comprueba.
 - **Idiomas:** español en `/es/` e inglés en `/en/`.
   - Cada página enlaza a su versión en el otro idioma.
   - `/` lleva al idioma del navegador, o al español si no es ninguno de los dos. También muestra
