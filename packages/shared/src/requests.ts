@@ -6,7 +6,7 @@ import { FUEL_KINDS } from "./fuel";
 import { GEOFENCE_LIMITS, type GeofenceGeometry, geometryProblem } from "./geo";
 import { GEOFENCE_KINDS } from "./geofences";
 import { LANGUAGES, type Language } from "./languages";
-import type { SharedSay } from "./locales";
+import type { SharedKey, SharedSay } from "./locales";
 import { ALL_MODULES, type ModuleKey } from "./modules";
 import { ALL_DASHBOARD_WIDGETS, DASHBOARD_PERIODS, REPORT_FORMATS, REPORT_FREQUENCIES, REPORT_PARAMS_DEFAULT, REPORT_TYPES, SCHEDULE_RECIPIENTS_MAX } from "./reports";
 import { ALL_PERMISSIONS, type Permission } from "./roles";
@@ -326,6 +326,17 @@ export type DashboardInput = z.input<typeof dashboardSchema>;
 
 const optionalCount = z.number().int().min(1).max(100_000).nullable().default(null);
 const optionalEmail = z.union([z.literal(""), z.email(v("validation.emailInvalid"))]).default("");
+/** The page of the mobile app in a store (ADR-0033): empty, or an https address of that store. */
+const storeUrl = (host: string, message: SharedKey) => {
+  const page = new RegExp(`^https://${host.replaceAll(".", "\\.")}/\\S+$`);
+  return z
+    .string()
+    .trim()
+    .max(500)
+    .refine((url) => url === "" || page.test(url), v(message))
+    .default("");
+};
+
 export const generalSettingsSchema = z.object({
   appName: z.string().trim().min(1, v("validation.appName")).max(60),
   registrationOpen: z.boolean(),
@@ -355,6 +366,8 @@ export const generalSettingsSchema = z.object({
   legalEntity: z.string().trim().max(120).default(""),
   legalCountry: z.string().trim().max(80).default(""),
   legalContactEmail: optionalEmail,
+  appStoreUrl: storeUrl("apps.apple.com", "validation.appStoreUrl"),
+  googlePlayUrl: storeUrl("play.google.com", "validation.googlePlayUrl"),
 });
 export type GeneralSettingsInput = z.input<typeof generalSettingsSchema>;
 export const passwordPolicySchema = z.object({

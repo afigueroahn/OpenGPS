@@ -408,6 +408,7 @@ export async function buildApp(deps: AppDeps): Promise<App> {
     passkeysSupported: passkeyParty(config.publicUrl) !== null,
     passkeysFromApp: passkeysAvailable(config),
     passwordPolicy: config.passwordPolicy,
+    apps: { appStore: config.apps.appStore || null, googlePlay: config.apps.googlePlay || null },
     maxUploadMb: config.maxUploadMb,
   });
 

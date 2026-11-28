@@ -746,6 +746,8 @@ export const es = {
     mapUrl: "La dirección del mapa no es válida",
     geocoderUrl: "La dirección del servicio de direcciones no es válida",
     routingUrl: "La dirección del servicio de rutas no es válida",
+    appStoreUrl: "Pon la dirección de la app en la App Store, que empieza con https://apps.apple.com/",
+    googlePlayUrl: "Pon la dirección de la app en Google Play, que empieza con https://play.google.com/",
     claimWindowMin: "El plazo mínimo es de 5 minutos",
     historyRetention: "El historial se conserva sin límite o al menos {{days}} días",
     passwordMinLength: "El mínimo no puede bajar de {{min}} caracteres",

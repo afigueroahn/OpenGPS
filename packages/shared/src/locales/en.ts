@@ -724,6 +724,8 @@ export const en: SameShape<typeof es> = {
     mapUrl: "The map address is not valid",
     geocoderUrl: "The address of the address service is not valid",
     routingUrl: "The address of the routing service is not valid",
+    appStoreUrl: "Enter the app's address on the App Store, which starts with https://apps.apple.com/",
+    googlePlayUrl: "Enter the app's address on Google Play, which starts with https://play.google.com/",
     claimWindowMin: "The minimum window is 5 minutes",
     historyRetention: "History is kept without limit or for at least {{days}} days",
     passwordMinLength: "The minimum cannot be less than {{min}} characters",

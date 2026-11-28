@@ -186,6 +186,8 @@ const fromForm = (f: GeneralForm): GeneralSettings => ({
   legalEntity: f.legalEntity.trim(),
   legalCountry: f.legalCountry.trim(),
   legalContactEmail: f.legalContactEmail.trim(),
+  appStoreUrl: f.appStoreUrl.trim(),
+  googlePlayUrl: f.googlePlayUrl.trim(),
   appName: f.appName.trim(),
 });
 
@@ -324,6 +326,15 @@ function GeneralForm({ current }: { current: GeneralSettings }) {
         </Row>
         <Row title={t("admin.settings.general.legalContact")} note={t("admin.settings.general.legalContactNote")} wide>
           <input className={field} type="email" aria-label={t("admin.settings.general.legalContact")} placeholder={t("admin.settings.general.legalContactNone")} value={form.legalContactEmail} onChange={(e) => set("legalContactEmail", e.target.value)} />
+        </Row>
+      </Card>
+
+      <Card title={t("admin.settings.general.apps")} note={t("admin.settings.general.appsNote")}>
+        <Row title="App Store" note={t("admin.settings.general.appStoreNote")} wide>
+          <input className={field} type="url" aria-label="App Store" placeholder="https://apps.apple.com/app/…" value={form.appStoreUrl} onChange={(e) => set("appStoreUrl", e.target.value)} />
+        </Row>
+        <Row title="Google Play" note={t("admin.settings.general.googlePlayNote")} wide>
+          <input className={field} type="url" aria-label="Google Play" placeholder="https://play.google.com/store/apps/details?id=…" value={form.googlePlayUrl} onChange={(e) => set("googlePlayUrl", e.target.value)} />
         </Row>
       </Card>
 

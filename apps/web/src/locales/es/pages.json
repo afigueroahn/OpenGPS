@@ -65,6 +65,12 @@
       "title": "Crea una contraseña nueva",
       "password": "Contraseña nueva",
       "submit": "Guardar y entrar"
+    },
+    "apps": {
+      "title": "Lleva OpenGPS en tu teléfono",
+      "appStoreTop": "Descárgala en la",
+      "googlePlayTop": "Disponible en",
+      "soon": "Próximamente en"
     }
   },
   "appSignIn": {
