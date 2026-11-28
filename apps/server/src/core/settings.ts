@@ -163,6 +163,8 @@ export function createSettings(deps: { db: Db; bus: Bus; config: Config }): Sett
       legalEntity: config.legal.entity,
       legalCountry: config.legal.country,
       legalContactEmail: config.legal.contactEmail,
+      appStoreUrl: config.apps.appStore,
+      googlePlayUrl: config.apps.googlePlay,
     } satisfies GeneralSettings,
   };
   let stored: Stored = {};
@@ -298,6 +300,7 @@ export function createSettings(deps: { db: Db; bus: Bus; config: Config }): Sett
     config.alertEmailsPerHour = g.alertEmailsPerHour;
     config.maxUploadMb = g.maxUploadMb;
     config.legal = { entity: g.legalEntity, country: g.legalCountry, contactEmail: g.legalContactEmail };
+    config.apps = { appStore: g.appStoreUrl, googlePlay: g.googlePlayUrl };
     config.passwordPolicy = passwords();
 
     const m = mail();

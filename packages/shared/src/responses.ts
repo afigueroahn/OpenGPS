@@ -109,6 +109,11 @@ export interface PublicConfig {
   passkeysFromApp: boolean;
   /** What is required of a new password. */
   passwordPolicy: PasswordPolicy;
+  /**
+   * Where to get the mobile app in each store, or null while it is not there: the pages that show
+   * its buttons then say it is coming soon (ADR-0033). Older platforms do not send it.
+   */
+  apps?: { appStore: string | null; googlePlay: string | null };
   /** Maximum size of a file uploaded by a user, in MB. */
   maxUploadMb: number;
 }

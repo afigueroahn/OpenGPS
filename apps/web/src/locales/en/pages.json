@@ -65,6 +65,12 @@
       "title": "Create a new password",
       "password": "New password",
       "submit": "Save and sign in"
+    },
+    "apps": {
+      "title": "Take OpenGPS on your phone",
+      "appStoreTop": "Download on the",
+      "googlePlayTop": "Get it on",
+      "soon": "Coming soon to"
     }
   },
   "appSignIn": {

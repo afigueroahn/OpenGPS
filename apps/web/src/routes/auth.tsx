@@ -7,15 +7,18 @@ import { Trans, useTranslation } from "react-i18next";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
 import { BrandMark } from "../components/BrandMark";
 import { LanguageSwitch } from "../components/LanguageSwitch";
+import { StoreButtons } from "../components/StoreButtons";
 import { Button, Field, Logo, Notice } from "../components/ui";
 import { ApiRequestError, auth, authMessage, safeNext } from "../lib/api";
 import { passkeyMessage, passkeysInBrowser, signInWithPasskey } from "../lib/passkeys";
 import { type OAuthProvider, PASSWORD_POLICY_DEFAULT, passwordHint, passwordProblem } from "@opengps/shared";
 import { useConfig, useMe } from "../lib/session";
 
-export function AuthLayout({ title, lead, children, footer }: { title: string; lead?: ReactNode; children: ReactNode; footer?: ReactNode }) {
+/** `apps`: under the form, the buttons to get the mobile app (ADR-0033): on signing in and on signing up. */
+export function AuthLayout({ title, lead, children, footer, apps = false }: { title: string; lead?: ReactNode; children: ReactNode; footer?: ReactNode; apps?: boolean }) {
+  const config = useConfig().data;
   // Whoever operates this installation, from the server settings.
-  const operator = useConfig().data?.legal.entity;
+  const operator = config?.legal.entity;
   const { t } = useTranslation();
   return (
     <div className="grid min-h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
@@ -40,6 +43,12 @@ export function AuthLayout({ title, lead, children, footer }: { title: string; l
           {lead && <p className="mt-2 text-[15px] text-muted">{lead}</p>}
           <div className="mt-7">{children}</div>
           {footer && <p className="mt-7 text-sm text-muted">{footer}</p>}
+          {apps && config?.apps && (
+            <section className="mt-9 border-t border-line pt-7">
+              <h2 className="text-[13.5px] font-medium text-ink-3">{t("pages.auth.apps.title")}</h2>
+              <StoreButtons apps={config.apps} className="mt-3" />
+            </section>
+          )}
           <p className="mt-10 text-[13px] text-faint">
             <a href="/terms" className="hover:text-ink-3 hover:underline">
               {t("pages.auth.terms")}
@@ -245,6 +254,7 @@ export function Login() {
   const linkFailed = params.has("error") && params.get("via") !== "oauth";
   return (
     <AuthLayout
+      apps
       title={t("pages.auth.login.title")}
       footer={
         <>
@@ -342,6 +352,7 @@ export function Register() {
 
   return (
     <AuthLayout
+      apps
       title={t("pages.auth.register.title")}
       lead={t("pages.auth.register.lead")}
       footer={

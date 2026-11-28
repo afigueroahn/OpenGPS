@@ -172,6 +172,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
     routing: { url: "https://router.project-osrm.org" },
     /** Who provides the service, the country whose law governs the terms and the privacy policy, and the email for privacy requests and complaints. */
     legal: { entity: "", country: "", contactEmail: "" },
+    /** Where to get the mobile app in each store; empty while it is not there (ADR-0033). */
+    apps: { appStore: "", googlePlay: "" },
     /** Email that receives operations notifications (disk almost full). Empty = only in the log. */
     alertEmail: "",
     /** Percentage of disk used above which a notification is sent. */

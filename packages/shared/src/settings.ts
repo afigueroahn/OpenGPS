@@ -89,6 +89,9 @@ export interface GeneralSettings {
   legalEntity: string;
   legalCountry: string;
   legalContactEmail: string;
+  /** Where to get the mobile app in each store; empty while it is not there (ADR-0033). */
+  appStoreUrl: string;
+  googlePlayUrl: string;
 }
 /** History: no limit, or at least this many days. */
 export const HISTORY_RETENTION_MIN_DAYS = 30;
