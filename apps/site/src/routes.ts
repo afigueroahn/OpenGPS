@@ -4,7 +4,13 @@ import { TEXTS } from "./texts";
 
 export const SITE = "https://opengps.dev";
 export const APP = "https://app.opengps.dev";
-export const GITHUB = "https://github.com/afigueroahn/OpenGPS";
+const REPO = "afigueroahn/OpenGPS";
+export const GITHUB = `https://github.com/${REPO}`;
+/** Where the build reads the repo's stars. */
+export const GITHUB_API = `https://api.github.com/repos/${REPO}`;
+
+/** The language for a visitor whose browser speaks neither (ADR-0032). */
+export const DEFAULT_LANGUAGE: Language = "en";
 
 /** What a page shows. Each one exists once per language. */
 export type View = "home";
@@ -46,8 +52,8 @@ export interface Head {
   script: string | null;
 }
 
-/** On `/`: goes to the browser's language, or to the first one if it is neither. */
-const GO_TO_LANGUAGE = `var k=${JSON.stringify(LANGUAGES)},l=(navigator.languages||[navigator.language||""]).map(function(x){return String(x).slice(0,2)}).filter(function(x){return k.indexOf(x)>=0})[0]||k[0];location.replace("/"+l+"/");`;
+/** On `/`: goes to the browser's language, or to the default one if it is neither. */
+const GO_TO_LANGUAGE = `var k=${JSON.stringify(LANGUAGES)},l=(navigator.languages||[navigator.language||""]).map(function(x){return String(x).slice(0,2)}).filter(function(x){return k.indexOf(x)>=0})[0]||${JSON.stringify(DEFAULT_LANGUAGE)};location.replace("/"+l+"/");`;
 
 const alternatesOf = (view: View): Head["alternates"] => [
   ...ROUTES.filter((r) => r.view === view).map((r) => ({ language: r.language, href: `${SITE}${r.path}` })),
@@ -60,7 +66,7 @@ export function headOf(path: string): Head {
     const t = TEXTS[route.language];
     return { language: route.language, title: t.title, description: t.description, canonical: `${SITE}${route.path}`, alternates: alternatesOf(route.view), script: null };
   }
-  const t = TEXTS[LANGUAGES[0]];
-  if (path === CHOOSER) return { language: LANGUAGES[0], title: "OpenGPS", description: t.description, canonical: `${SITE}${CHOOSER}`, alternates: alternatesOf("home"), script: GO_TO_LANGUAGE };
-  return { language: LANGUAGES[0], title: "OpenGPS", description: t.description, canonical: null, alternates: [], script: null };
+  const t = TEXTS[DEFAULT_LANGUAGE];
+  if (path === CHOOSER) return { language: DEFAULT_LANGUAGE, title: "OpenGPS", description: t.description, canonical: `${SITE}${CHOOSER}`, alternates: alternatesOf("home"), script: GO_TO_LANGUAGE };
+  return { language: DEFAULT_LANGUAGE, title: "OpenGPS", description: t.description, canonical: null, alternates: [], script: null };
 }

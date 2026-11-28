@@ -9,6 +9,7 @@ const es = {
     home: "Inicio de OpenGPS",
     signIn: "Entrar",
     github: "OpenGPS en GitHub",
+    language: "Idioma",
   },
   home: {
     eyebrow: "Rastreo GPS abierto y gratuito",
@@ -33,6 +34,7 @@ const en: typeof es = {
     home: "OpenGPS home",
     signIn: "Sign in",
     github: "OpenGPS on GitHub",
+    language: "Language",
   },
   home: {
     eyebrow: "Open and free GPS tracking",

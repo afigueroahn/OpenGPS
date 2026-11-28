@@ -1,6 +1,7 @@
 # ADR-0031: Sitio público en `apps/site`, con Vite + React y GitHub Pages
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada. Superseded by ADR-0032 en un punto: si el navegador no habla español ni
+  inglés, `/` lleva al inglés
 - **Fecha:** 2026-11-28
 - **Decide:** Angel Figueroa (@afigueroahn)
 
