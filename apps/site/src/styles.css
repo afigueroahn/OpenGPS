@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* The brand's colors and typefaces, shared with the web app. */
+@import "@opengps/shared/brand/theme.css";
+
+body {
+  @apply bg-surface font-sans text-ink antialiased;
+}
