@@ -1,0 +1,43 @@
+/*
+ * OpenGPS's colors and typefaces, shared by the web app and the public site
+ * (ADR-0031). Changing them here changes both. Each one imports it after
+ * Tailwind: @import "@opengps/shared/brand/theme.css";
+ */
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-ink: #101623;
+  --color-ink-2: #1a2233;
+  --color-ink-3: #283248;
+  --color-muted: #667186;
+  --color-faint: #98a2b3;
+  --color-line: #e2e6ee;
+  --color-canvas: #f4f6fa;
+  --color-surface: #ffffff;
+
+  --color-signal: #3ddc97;
+  --color-signal-ink: #0c7a4d;
+
+  --color-moving: #12a065;
+  --color-idle: #d08700;
+  --color-stopped: #3f7fd1;
+  --color-offline: #8a94a6;
+  --color-pending: #7c6cf0;
+  --color-danger: #cf3a32;
+
+  /* Buttons and selected items: dark on light here, light on dark in the dark mode. */
+  --color-primary: #101623;
+  --color-on-primary: #ffffff;
+  /* Surfaces that are dark in both modes: code blocks, tooltips, the sign-in page. */
+  --color-panel: #101623;
+  --color-panel-2: #1a2233;
+  --color-panel-3: #283248;
+  /* Soft accents drawn for dark surfaces: an error, a warning, the signal color under the pointer. */
+  --color-coral: #ff8f88;
+  --color-apricot: #ffb86b;
+  --color-mint: #5ae6ab;
+  --color-blush: #ffb3ad;
+
+  --radius-card: 14px;
+}

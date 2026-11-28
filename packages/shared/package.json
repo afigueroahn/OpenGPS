@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Types, schemas and texts shared by the backend and the web app",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./brand/*": "./brand/*"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
