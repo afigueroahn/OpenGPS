@@ -4,20 +4,26 @@ import icon from "@opengps/shared/brand/icon.svg";
 import { Check, ChevronDown, Globe, Star } from "lucide-react";
 import type { ReactNode } from "react";
 import { Home } from "./Home";
+import type { StoreLinks } from "./StoreButtons";
 import { APP, CHOOSER, GITHUB, type Route, type View, homeOf, routeOf, twinOf } from "./routes";
 import { TEXTS } from "./texts";
 
-const VIEWS: Record<View, (props: { language: Language }) => ReactNode> = { home: Home };
+/** What the build reads from outside: the repo's stars, and the apps' links in the stores. Unknown in development. */
+export interface Built {
+  stars: number | null;
+  apps: StoreLinks;
+}
 
-/** `stars`: the repo's, read when building; null when unknown, as in development. */
-export function App({ path, stars }: { path: string; stars: number | null }) {
+const VIEWS: Record<View, (props: { language: Language; built: Built }) => ReactNode> = { home: Home };
+
+export function App({ path, built }: { path: string; built: Built }) {
   if (path === CHOOSER) return <Chooser />;
   const route = routeOf(path);
   if (!route) return <NotFound />;
   const Page = VIEWS[route.view];
   return (
-    <Layout route={route} stars={stars}>
-      <Page language={route.language} />
+    <Layout route={route} stars={built.stars}>
+      <Page language={route.language} built={built} />
     </Layout>
   );
 }

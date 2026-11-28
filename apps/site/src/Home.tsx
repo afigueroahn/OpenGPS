@@ -4,7 +4,7 @@
 // the web: sips -s format jpeg -s formatOptions 72 -Z 1200 <capture>.png --out <name>.jpg
 import { ALL_MODULES, type Language, type ModuleKey, SHARED_TEXT } from "@opengps/shared";
 import { KNOWN_MODELS } from "@opengps/shared/device-models";
-import { Bell, ChartColumn, Check, Fuel, Gauge, History, IdCard, MapPinned, Map as MapIcon, Plug, Route, Share2, ShieldAlert, Smartphone, Truck, Users, Wrench } from "lucide-react";
+import { Bell, ChartColumn, Check, Fuel, Gauge, History, IdCard, MapPinned, Map as MapIcon, Plug, Route, Share2, ShieldAlert, Truck, Users, Wrench } from "lucide-react";
 import alertsEn from "./screens/en/alerts.jpg";
 import historyEn from "./screens/en/history.jpg";
 import mapEn from "./screens/en/map.jpg";
@@ -15,7 +15,9 @@ import historyEs from "./screens/es/history.jpg";
 import mapEs from "./screens/es/map.jpg";
 import securityEs from "./screens/es/security.jpg";
 import vehiclesEs from "./screens/es/vehicles.jpg";
+import type { Built } from "./App";
 import { APP, INSTALL_GUIDE } from "./routes";
+import { StoreButtons } from "./StoreButtons";
 import { TEXTS } from "./texts";
 
 type Screen = "vehicles" | "map" | "history" | "alerts" | "security";
@@ -43,7 +45,7 @@ const CORE_ICONS = [MapIcon, History, MapPinned, Bell, Share2, Users];
 /** The screen of each showcase, in the order of its texts. */
 const SHOWCASE_SCREENS: Screen[] = ["history", "alerts", "security"];
 
-export function Home({ language }: { language: Language }) {
+export function Home({ language, built }: { language: Language; built: Built }) {
   const t = TEXTS[language].home;
   const screen = (name: Screen, className: string, eager = false) => <Phone src={SCREENS[language][name]} alt={t.screens[name]} className={className} eager={eager} />;
   return (
@@ -52,11 +54,7 @@ export function Home({ language }: { language: Language }) {
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(61,220,151,0.22),transparent_55%),radial-gradient(ellipse_at_10%_90%,rgba(63,127,209,0.18),transparent_50%)]" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 sm:py-24 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[13px] font-medium text-white/80">
-              <span className="h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
-              {t.badge}
-            </p>
-            <h1 className="mt-6 text-[42px] font-semibold leading-[1.04] tracking-tight sm:text-[60px]">
+            <h1 className="text-[42px] font-semibold leading-[1.04] tracking-tight sm:text-[60px]">
               {t.heading.before}
               <span className="text-signal">{t.heading.highlight}</span>
               {t.heading.after}
@@ -70,10 +68,7 @@ export function Home({ language }: { language: Language }) {
                 {t.install}
               </a>
             </div>
-            <p className="mt-7 inline-flex items-center gap-2 text-[14px] text-white/55">
-              <Smartphone size={16} aria-hidden="true" />
-              {t.platforms}
-            </p>
+            <StoreButtons apps={built.apps} language={language} className="mt-8" />
           </div>
           <div className="relative mx-auto h-[460px] w-[300px] sm:h-[540px] sm:w-[400px]">
             {screen("history", "absolute left-0 top-10 hidden w-[230px] -rotate-6 opacity-80 sm:block", true)}
@@ -192,6 +187,7 @@ export function Home({ language }: { language: Language }) {
                 </li>
               ))}
             </ul>
+            <StoreButtons apps={built.apps} language={language} className="mt-8" />
           </div>
           <div className="relative flex h-[480px] justify-center overflow-hidden rounded-[28px] bg-canvas pt-10">
             {screen("vehicles", "absolute left-[6%] top-16 hidden w-[200px] -rotate-6 sm:block")}

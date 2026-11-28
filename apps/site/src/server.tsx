@@ -2,10 +2,10 @@
 // scripts/prerender.ts writes into the browser build's index.html.
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
-import { App } from "./App";
-import { GITHUB_API, type Head, PATHS, headOf } from "./routes";
+import { App, type Built } from "./App";
+import { APP_CONFIG, GITHUB_API, type Head, PATHS, headOf } from "./routes";
 
-export { GITHUB_API, PATHS };
+export { APP_CONFIG, GITHUB_API, PATHS };
 
 const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -19,11 +19,11 @@ function headHtml(head: Head): string {
   ].join("\n    ");
 }
 
-export function render(path: string, stars: number | null): { language: string; head: string; html: string } {
+export function render(path: string, built: Built): { language: string; head: string; html: string } {
   const head = headOf(path);
   const html = renderToString(
     <StrictMode>
-      <App path={path} stars={stars} />
+      <App path={path} built={built} />
     </StrictMode>,
   );
   return { language: head.language, head: headHtml(head), html };
