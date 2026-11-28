@@ -69,10 +69,68 @@ function Layout({ route, stars, children }: { route: Route; stars: number | null
         </div>
       </header>
       <main className="flex-1">{children}</main>
-      <footer className="border-t border-line">
-        <p className="mx-auto max-w-6xl px-5 py-8 text-[13.5px] text-muted">{t.footer.license}</p>
-      </footer>
+      <Footer route={route} />
     </div>
+  );
+}
+
+/** What the site has, the project and the platform, in columns of links. */
+function Footer({ route }: { route: Route }) {
+  const t = TEXTS[route.language];
+  const home = homeOf(route.language);
+  const columns: { title: string; links: [string, string][] }[] = [
+    {
+      title: t.footer.product,
+      links: [
+        [t.footer.modules, `${home}#modules`],
+        [t.footer.devices, `${home}#devices`],
+        [t.footer.apps, `${home}#apps`],
+        [t.footer.install, `${home}#install`],
+        [t.footer.faq, `${home}#faq`],
+      ],
+    },
+    {
+      title: t.footer.project,
+      links: [
+        ["GitHub", GITHUB],
+        [t.footer.licenseLink, `${GITHUB}/blob/main/LICENSE`],
+        [t.footer.releases, `${GITHUB}/releases`],
+        [t.footer.contribute, `${GITHUB}/blob/main/CONTRIBUTING.md`],
+      ],
+    },
+    {
+      title: t.footer.platform,
+      links: [
+        [t.nav.signIn, `${APP}/login`],
+        [t.footer.signUp, `${APP}/signup`],
+        [t.footer.terms, `${APP}/terms`],
+        [t.footer.privacy, `${APP}/privacy`],
+      ],
+    },
+  ];
+  return (
+    <footer className="border-t border-white/10 bg-panel text-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div>
+          <Logo dark />
+          <p className="mt-4 max-w-[34ch] text-[14px] leading-relaxed text-white/55">{t.footer.license}</p>
+        </div>
+        {columns.map((column) => (
+          <nav key={column.title} aria-label={column.title}>
+            <h2 className="text-[13px] font-semibold uppercase tracking-wider text-white/45">{column.title}</h2>
+            <ul className="mt-4 space-y-2.5">
+              {column.links.map(([label, href]) => (
+                <li key={href}>
+                  <a href={href} className="text-[14.5px] text-white/75 hover:text-white">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+    </footer>
   );
 }
 

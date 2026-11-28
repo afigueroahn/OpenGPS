@@ -1,10 +1,11 @@
 // The home page: what OpenGPS is, with the app's own screens, what its core does,
-// its modules, the GPS devices it works with and its apps.
+// its modules, the GPS devices it works with, its apps, how to install it and the
+// common questions.
 // The screens are the stores' (apps/mobile/store/app-store/capturas), made smaller for
 // the web: sips -s format jpeg -s formatOptions 72 -Z 1200 <capture>.png --out <name>.jpg
 import { ALL_MODULES, type Language, type ModuleKey, SHARED_TEXT } from "@opengps/shared";
 import { KNOWN_MODELS } from "@opengps/shared/device-models";
-import { Bell, ChartColumn, Check, Fuel, Gauge, History, IdCard, MapPinned, Map as MapIcon, Plug, Route, Share2, ShieldAlert, Truck, Users, Wrench } from "lucide-react";
+import { Bell, Boxes, ChartColumn, Check, ChevronDown, Cloud, Fuel, Gauge, History, IdCard, Layers, Lock, MapPinned, Map as MapIcon, Plug, Route, Server, Share2, ShieldAlert, Truck, Users, Wrench } from "lucide-react";
 import alertsEn from "./screens/en/alerts.jpg";
 import historyEn from "./screens/en/history.jpg";
 import mapEn from "./screens/en/map.jpg";
@@ -25,6 +26,8 @@ const SCREENS: Record<Language, Record<Screen, string>> = {
   es: { vehicles: vehiclesEs, map: mapEs, history: historyEs, alerts: alertsEs, security: securityEs },
   en: { vehicles: vehiclesEn, map: mapEn, history: historyEn, alerts: alertsEn, security: securityEn },
 };
+/** The icon of each way to install it, in the order of its texts. */
+const INSTALL_ICONS = [Server, Lock, Cloud, Boxes, Layers];
 const MODULE_ICONS: Record<ModuleKey, typeof Truck> = { A: ShieldAlert, B: IdCard, C: Gauge, D: Truck, E: Wrench, F: Fuel, G: ChartColumn, H: Route, I: Plug };
 
 /** The device models the platform knows, from the catalog it uses to add a GPS (packages/shared). */
@@ -132,7 +135,7 @@ export function Home({ language, built }: { language: Language; built: Built }) 
         </div>
       </section>
 
-      <section className="bg-panel text-white">
+      <section id="modules" className="bg-panel text-white">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:py-24">
           <h2 className="max-w-[22ch] text-[32px] font-semibold leading-tight tracking-tight sm:text-[42px]">{t.modulesTitle}</h2>
           <p className="mt-4 text-[17px] text-white/65">{t.modulesLead}</p>
@@ -153,7 +156,7 @@ export function Home({ language, built }: { language: Language; built: Built }) 
         </div>
       </section>
 
-      <section className="bg-canvas">
+      <section id="devices" className="bg-canvas">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:py-24 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <h2 className="text-[32px] font-semibold leading-tight tracking-tight text-ink sm:text-[42px]">{t.gpsTitle}</h2>
@@ -174,7 +177,7 @@ export function Home({ language, built }: { language: Language; built: Built }) 
         </div>
       </section>
 
-      <section className="bg-surface">
+      <section id="apps" className="bg-surface">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:py-28 lg:grid-cols-2">
           <div>
             <h2 className="text-[32px] font-semibold leading-tight tracking-tight text-ink sm:text-[42px]">{t.appsTitle}</h2>
@@ -193,6 +196,74 @@ export function Home({ language, built }: { language: Language; built: Built }) 
             {screen("vehicles", "absolute left-[6%] top-16 hidden w-[200px] -rotate-6 sm:block")}
             {screen("alerts", "absolute right-[6%] top-16 hidden w-[200px] rotate-6 sm:block")}
             {screen("map", "relative w-[230px]")}
+          </div>
+        </div>
+      </section>
+
+      <section id="install" className="bg-panel text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:py-24 lg:grid-cols-2">
+          <div>
+            <p className="text-[13px] font-semibold uppercase tracking-wider text-signal">{t.installEyebrow}</p>
+            <h2 className="mt-3 text-[32px] font-semibold leading-tight tracking-tight sm:text-[42px]">{t.installTitle}</h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-white/70">{t.installLead}</p>
+            <ul className="mt-7 space-y-3">
+              {t.installPoints.map((point) => (
+                <li key={point} className="flex gap-3 text-[15.5px]">
+                  <Check size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-signal" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <a href={INSTALL_GUIDE} className="mt-9 inline-flex h-12 items-center rounded-[10px] bg-white px-5 text-[15px] font-semibold text-ink hover:bg-white/90">
+              {t.installGuide}
+            </a>
+          </div>
+          <ol className="space-y-3">
+            {t.installWays.map((way, i) => {
+              const Icon = INSTALL_ICONS[i] ?? Server;
+              return (
+                <li key={way} className="flex items-center gap-4 rounded-card border border-white/10 bg-white/[0.04] px-5 py-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-signal/15 text-signal">
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+                  <span className="text-[16px] font-medium">{way}</span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+
+      <section id="faq" className="bg-surface">
+        <div className="mx-auto max-w-3xl px-5 py-20 sm:py-24">
+          <h2 className="text-center text-[32px] font-semibold leading-tight tracking-tight text-ink sm:text-[42px]">{t.faqTitle}</h2>
+          {/* <details>, so that each answer opens without JavaScript. */}
+          <div className="mt-10 divide-y divide-line border-y border-line">
+            {t.faq.map((item) => (
+              <details key={item.question} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                  {item.question}
+                  <ChevronDown size={20} aria-hidden="true" className="shrink-0 text-muted transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-3 text-[15.5px] leading-relaxed text-ink-3">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-panel text-white">
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,rgba(61,220,151,0.25),transparent_60%)]" />
+        <div className="relative mx-auto max-w-6xl px-5 py-20 text-center sm:py-24">
+          <h2 className="text-[34px] font-semibold tracking-tight sm:text-[48px]">{t.ctaTitle}</h2>
+          <p className="mx-auto mt-4 max-w-[52ch] text-[17px] text-white/70">{t.ctaLead}</p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <a href={`${APP}/signup`} className="inline-flex h-12 items-center rounded-[10px] bg-signal px-5 text-[15px] font-semibold text-ink hover:bg-mint">
+              {t.signUp}
+            </a>
+            <a href={INSTALL_GUIDE} className="inline-flex h-12 items-center rounded-[10px] border border-white/20 px-5 text-[15px] font-semibold text-white hover:bg-white/10">
+              {t.install}
+            </a>
           </div>
         </div>
       </section>
