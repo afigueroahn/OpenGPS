@@ -22,28 +22,28 @@ export function App({ path, stars }: { path: string; stars: number | null }) {
   );
 }
 
-/** The icon with the name, as the web app draws it. */
-function Logo() {
+/** The icon with the name, as the web app draws it; `dark` for a dark surface. */
+function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
       <img src={icon} width={28} height={28} alt="" />
-      <span className="text-[16px] font-semibold tracking-tight text-ink">
-        Open<span className="text-muted">GPS</span>
+      <span className={`text-[16px] font-semibold tracking-tight ${dark ? "text-white" : "text-ink"}`}>
+        Open<span className={dark ? "text-white/60" : "text-muted"}>GPS</span>
       </span>
     </span>
   );
 }
 
-const navLink = "rounded-lg px-3 py-2 text-ink-3 hover:bg-canvas hover:text-ink";
+const navLink = "rounded-lg px-3 py-2 text-white/75 hover:bg-white/10 hover:text-white";
 
 function Layout({ route, stars, children }: { route: Route; stars: number | null; children: ReactNode }) {
   const t = TEXTS[route.language];
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+      <header className="border-b border-white/10 bg-panel">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5">
           <a href={homeOf(route.language)} aria-label={t.nav.home}>
-            <Logo />
+            <Logo dark />
           </a>
           <nav className="flex items-center gap-1 text-[14px] font-medium">
             <LanguageMenu route={route} />
@@ -56,7 +56,7 @@ function Layout({ route, stars, children }: { route: Route; stars: number | null
                 </span>
               )}
             </a>
-            <a href={`${APP}/login`} className="ml-1 rounded-[10px] bg-primary px-3.5 py-2 text-on-primary hover:bg-primary/85">
+            <a href={`${APP}/login`} className="ml-1 whitespace-nowrap rounded-[10px] bg-white px-3.5 py-2 text-ink hover:bg-white/90">
               {t.nav.signIn}
             </a>
           </nav>
@@ -79,7 +79,9 @@ function LanguageMenu({ route }: { route: Route }) {
     <details className="relative">
       <summary aria-label={TEXTS[route.language].nav.language} className={`${navLink} flex cursor-pointer list-none items-center gap-1.5 [&::-webkit-details-marker]:hidden`}>
         <Globe size={16} aria-hidden="true" />
-        {LANGUAGE_NAME[route.language]}
+        {/* On a phone, its code: the whole name does not fit beside the rest. */}
+        <span className="hidden sm:inline">{LANGUAGE_NAME[route.language]}</span>
+        <span className="uppercase sm:hidden">{route.language}</span>
         <ChevronDown size={14} aria-hidden="true" />
       </summary>
       <ul className="absolute right-0 z-20 mt-2 min-w-44 rounded-xl border border-line bg-surface p-1 shadow-lg">

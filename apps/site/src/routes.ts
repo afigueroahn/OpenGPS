@@ -6,6 +6,8 @@ export const SITE = "https://opengps.dev";
 export const APP = "https://app.opengps.dev";
 const REPO = "afigueroahn/OpenGPS";
 export const GITHUB = `https://github.com/${REPO}`;
+/** How to install it on a server of one's own, until the site has its documentation. */
+export const INSTALL_GUIDE = `https://github.com/${REPO}/blob/main/deploy/README.md`;
 /** Where the build reads the repo's stars. */
 export const GITHUB_API = `https://api.github.com/repos/${REPO}`;
 
