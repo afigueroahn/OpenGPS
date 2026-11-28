@@ -390,7 +390,18 @@ export const en: SameShape<typeof es> = {
     G: "Reports and dashboards",
     H: "Routes and logistics",
     I: "Integrations",
+  },  moduleNote: {
+    A: "Block the ignition remotely, turn on recovery mode and keep incidents with their notes and evidence.",
+    B: "Assign drivers, watch their hours at the wheel and score their driving.",
+    C: "Read the vehicle's computer: odometer, engine hours, voltages and limits that warn you.",
+    D: "Each vehicle's record, its documents, who it is assigned to, its expenses and how much it works.",
+    E: "Service plans, work orders with parts, workshops and expirations that warn you in time.",
+    F: "Tank level, fill-ups and each vehicle's consumption.",
+    G: "Reports to download, which can also arrive by email on their own, and dashboards with your indicators.",
+    H: "Points of interest, planned routes and dispatches with proof of delivery: photo and signature.",
+    I: "API, webhooks, automations and sensors to connect OpenGPS with your systems.",
   },
+
   mailSecurity: {
     starttls: "STARTTLS (port 587)",
     ssl: "SSL/TLS (port 465)",

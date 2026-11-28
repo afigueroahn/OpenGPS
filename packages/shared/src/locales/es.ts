@@ -399,7 +399,19 @@ export const es = {
     G: "Reportes y paneles",
     H: "Rutas y logística",
     I: "Integraciones",
+  },  /** What each module is for, in one line: the public site shows it beside its name. */
+  moduleNote: {
+    A: "Bloquea el arranque a distancia, activa el modo recuperación y lleva los incidentes con sus notas y evidencias.",
+    B: "Asigna conductores, cuida sus horas al volante y califica su manejo con un puntaje.",
+    C: "Lee la computadora del vehículo: odómetro, horas de motor, voltajes y límites que avisan.",
+    D: "La ficha de cada vehículo, sus documentos, a quién se asigna, sus gastos y cuánto trabaja.",
+    E: "Planes de servicio, órdenes de trabajo con repuestos, talleres y vencimientos que avisan a tiempo.",
+    F: "El nivel del tanque, los abastecimientos y el consumo de cada vehículo.",
+    G: "Reportes para descargar, que también llegan solos por correo, y tableros con tus indicadores.",
+    H: "Puntos de interés, rutas planificadas y despachos con prueba de entrega: foto y firma.",
+    I: "API, webhooks, automatizaciones y sensores para conectar OpenGPS con tus sistemas.",
   },
+
   mailSecurity: {
     starttls: "STARTTLS (puerto 587)",
     ssl: "SSL/TLS (puerto 465)",

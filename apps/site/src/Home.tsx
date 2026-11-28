@@ -1,24 +1,43 @@
-// The home page: what OpenGPS is, with the app's own screens, and what its core does.
+// The home page: what OpenGPS is, with the app's own screens, what its core does,
+// its modules, the GPS devices it works with and its apps.
 // The screens are the stores' (apps/mobile/store/app-store/capturas), made smaller for
 // the web: sips -s format jpeg -s formatOptions 72 -Z 1200 <capture>.png --out <name>.jpg
-import type { Language } from "@opengps/shared";
-import { Bell, Check, History, MapPinned, Map as MapIcon, Share2, Smartphone, Users } from "lucide-react";
+import { ALL_MODULES, type Language, type ModuleKey, SHARED_TEXT } from "@opengps/shared";
+import { KNOWN_MODELS } from "@opengps/shared/device-models";
+import { Bell, ChartColumn, Check, Fuel, Gauge, History, IdCard, MapPinned, Map as MapIcon, Plug, Route, Share2, ShieldAlert, Smartphone, Truck, Users, Wrench } from "lucide-react";
 import alertsEn from "./screens/en/alerts.jpg";
 import historyEn from "./screens/en/history.jpg";
 import mapEn from "./screens/en/map.jpg";
 import securityEn from "./screens/en/security.jpg";
+import vehiclesEn from "./screens/en/vehicles.jpg";
 import alertsEs from "./screens/es/alerts.jpg";
 import historyEs from "./screens/es/history.jpg";
 import mapEs from "./screens/es/map.jpg";
 import securityEs from "./screens/es/security.jpg";
+import vehiclesEs from "./screens/es/vehicles.jpg";
 import { APP, INSTALL_GUIDE } from "./routes";
 import { TEXTS } from "./texts";
 
-type Screen = "map" | "history" | "alerts" | "security";
+type Screen = "vehicles" | "map" | "history" | "alerts" | "security";
 const SCREENS: Record<Language, Record<Screen, string>> = {
-  es: { map: mapEs, history: historyEs, alerts: alertsEs, security: securityEs },
-  en: { map: mapEn, history: historyEn, alerts: alertsEn, security: securityEn },
+  es: { vehicles: vehiclesEs, map: mapEs, history: historyEs, alerts: alertsEs, security: securityEs },
+  en: { vehicles: vehiclesEn, map: mapEn, history: historyEn, alerts: alertsEn, security: securityEn },
 };
+const MODULE_ICONS: Record<ModuleKey, typeof Truck> = { A: ShieldAlert, B: IdCard, C: Gauge, D: Truck, E: Wrench, F: Fuel, G: ChartColumn, H: Route, I: Plug };
+
+/** The device models the platform knows, from the catalog it uses to add a GPS (packages/shared). */
+const MODELS = [...new Set(Object.values(KNOWN_MODELS).flat())];
+/** The brands with the most known models: each model's name starts with its brand. */
+const TOP_BRANDS = Object.entries(
+  MODELS.reduce<Record<string, number>>((count, model) => {
+    const brand = model.split(" ")[0] ?? model;
+    count[brand] = (count[brand] ?? 0) + 1;
+    return count;
+  }, {}),
+)
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 12)
+  .map(([brand]) => brand);
 /** The icon of each item of the core, in the order of its texts. */
 const CORE_ICONS = [MapIcon, History, MapPinned, Bell, Share2, Users];
 /** The screen of each showcase, in the order of its texts. */
@@ -115,6 +134,70 @@ export function Home({ language }: { language: Language }) {
               <div className="flex justify-center rounded-[28px] bg-canvas px-6 py-10">{screen(SHOWCASE_SCREENS[i] ?? "map", "w-[250px]")}</div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="bg-panel text-white">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:py-24">
+          <h2 className="max-w-[22ch] text-[32px] font-semibold leading-tight tracking-tight sm:text-[42px]">{t.modulesTitle}</h2>
+          <p className="mt-4 text-[17px] text-white/65">{t.modulesLead}</p>
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {ALL_MODULES.map((key) => {
+              const Icon = MODULE_ICONS[key];
+              return (
+                <li key={key} className="rounded-card border border-white/10 bg-white/[0.04] p-6">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-signal/15 text-signal">
+                    <Icon size={22} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-5 text-[17px] font-semibold">{SHARED_TEXT[language].module[key]}</h3>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-white/65">{SHARED_TEXT[language].moduleNote[key]}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-canvas">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:py-24 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <h2 className="text-[32px] font-semibold leading-tight tracking-tight text-ink sm:text-[42px]">{t.gpsTitle}</h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-ink-3">
+              {t.gpsLead.before}
+              <strong className="font-semibold text-ink">{new Intl.NumberFormat(language).format(MODELS.length)}</strong>
+              {t.gpsLead.after}
+            </p>
+          </div>
+          <ul className="flex flex-wrap gap-2.5">
+            {TOP_BRANDS.map((brand) => (
+              <li key={brand} className="rounded-full border border-line bg-surface px-4 py-2 text-[15px] font-medium text-ink">
+                {brand}
+              </li>
+            ))}
+            <li className="px-2 py-2 text-[15px] text-muted">{t.gpsMore}</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-surface">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:py-28 lg:grid-cols-2">
+          <div>
+            <h2 className="text-[32px] font-semibold leading-tight tracking-tight text-ink sm:text-[42px]">{t.appsTitle}</h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-ink-3">{t.appsLead}</p>
+            <ul className="mt-7 space-y-3">
+              {t.appsPoints.map((point) => (
+                <li key={point} className="flex gap-3 text-[15.5px] text-ink">
+                  <Check size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-signal-ink" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="relative flex h-[480px] justify-center overflow-hidden rounded-[28px] bg-canvas pt-10">
+            {screen("vehicles", "absolute left-[6%] top-16 hidden w-[200px] -rotate-6 sm:block")}
+            {screen("alerts", "absolute right-[6%] top-16 hidden w-[200px] rotate-6 sm:block")}
+            {screen("map", "relative w-[230px]")}
+          </div>
         </div>
       </section>
     </>

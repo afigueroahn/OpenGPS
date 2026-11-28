@@ -25,6 +25,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 - El inicio del sitio público tiene una portada oscura con capturas reales de la app y los datos
   clave: lo que trae el núcleo en una cuadrícula, y el historial, las alertas y el antirrobo, cada
   uno con su captura. La cabecera pasa a oscuro, como la portada (#195).
+- El inicio del sitio público muestra además los nueve módulos, cada uno con una línea que dice
+  para qué sirve; con qué equipos GPS funciona (los 522 modelos que conoce la plataforma y sus
+  marcas principales); y las apps para iPhone y Android. La lista de modelos pasa de la plataforma
+  a `packages/shared` para que el sitio la lea sin copiarla (#200).
 
 ## [0.15.1] - 2026-11-28
 
