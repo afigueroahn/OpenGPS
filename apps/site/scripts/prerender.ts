@@ -27,7 +27,7 @@ for (const path of server.PATHS) {
     .replace("<title>OpenGPS</title>", () => "")
     .replace("<!--head-->", () => page.head)
     .replace("<!--app-->", () => page.html);
-  const file = join(dist, path, "index.html");
+  const file = path.endsWith(".html") ? join(dist, path) : join(dist, path, "index.html");
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
   console.log(`${path} → ${file.slice(root.length + 1)}`);
