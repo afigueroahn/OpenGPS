@@ -11,6 +11,9 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 - La consola tiene, en Ajustes → General, los enlaces de la app en la App Store y en Google Play.
   Las páginas de entrar y de crear cuenta muestran los dos botones, que dicen «Próximamente»
   mientras no haya enlace. `GET /api/config` los devuelve en `apps` (ADR-0033, #206).
+- El enlace de la app en Google Play viene puesto de fábrica, y la consola lo puede cambiar o
+  vaciar. El de la App Store se agrega cuando Apple publique la app. El sitio usa estos enlaces
+  si `app.opengps.dev` no responde o todavía no los manda (ADR-0034, #212).
 - El sitio público muestra los botones de App Store y Google Play en la portada y en la sección de
   apps. Toma los enlaces de `app.opengps.dev` al compilar; sin ellos, dicen «Próximamente». La
   portada ya no tiene la etiqueta «Libre y gratuito · Apache-2.0» (ADR-0033, #207).

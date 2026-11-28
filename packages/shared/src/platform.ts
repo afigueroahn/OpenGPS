@@ -6,6 +6,16 @@ import { z } from "zod";
 /** The project's public site (ADR-0031): the web app's logo leads there from the sign-in pages. */
 export const PROJECT_SITE = "https://opengps.dev";
 
+/**
+ * The official apps' pages in each store (ADR-0034), the same for every installation: the
+ * platform starts with them, and its console can change or empty them. Empty while the app
+ * is not in that store.
+ */
+export const OFFICIAL_APPS: { appStore: string; googlePlay: string } = {
+  appStore: "",
+  googlePlay: "https://play.google.com/store/apps/details?id=dev.opengps.app",
+};
+
 export interface AccountLimits {
   /** null = no limit. */
   maxVehicles: number | null;

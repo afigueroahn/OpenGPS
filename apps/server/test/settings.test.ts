@@ -20,6 +20,7 @@ import {
   type BackupsInfo,
   type Cron,
   LEGAL_VERSION,
+  OFFICIAL_APPS,
   type PlatformSettings,
   type PublicConfig,
   cronNext,
@@ -227,8 +228,9 @@ describe("platform settings", () => {
 
   it("the mobile app's store links reach the public config, and only from each store (ADR-0033)", async () => {
     const general = (await view()).general;
-    // Without them, the pages that show the buttons say the app is coming soon.
-    expect((await publicConfig()).apps).toEqual({ appStore: null, googlePlay: null });
+    // The official apps' links come set (ADR-0034): Google Play's, and the App Store's once Apple publishes it.
+    expect(general.googlePlayUrl).toBe(OFFICIAL_APPS.googlePlay);
+    expect((await publicConfig()).apps).toEqual({ appStore: OFFICIAL_APPS.appStore || null, googlePlay: OFFICIAL_APPS.googlePlay });
     const links = { appStoreUrl: "https://apps.apple.com/app/opengps/id6740000000", googlePlayUrl: "https://play.google.com/store/apps/details?id=dev.opengps.app" };
     const saved = await save("general", { ...general, ...links });
     expect(saved.status, JSON.stringify(saved.json)).toBe(200);
@@ -237,9 +239,12 @@ describe("platform settings", () => {
     expect((await save("general", { ...general, appStoreUrl: "https://ejemplo.com/app" })).status).toBe(400);
     expect((await save("general", { ...general, googlePlayUrl: links.appStoreUrl })).status).toBe(400);
     expect((await save("general", { ...general, appStoreUrl: "http://apps.apple.com/app/id1" })).status).toBe(400);
-    // Emptied, the app is coming soon again.
+    // Emptied, the app is coming soon in that store.
     expect((await save("general", { ...general, appStoreUrl: "", googlePlayUrl: "" })).status).toBe(200);
     expect((await publicConfig()).apps).toEqual({ appStore: null, googlePlay: null });
+    // Resetting the section brings the official links back.
+    expect((await admin("DELETE", "/api/admin/settings/general")).status).toBe(200);
+    expect((await publicConfig()).apps?.googlePlay).toBe(OFFICIAL_APPS.googlePlay);
   });
 
   it("the address service starts with OpenStreetMap's public one, and its identification is shown filled in", async () => {

@@ -1,11 +1,12 @@
 // What the build runs in Node: the HTML of each page and its <head>, which
 // scripts/prerender.ts writes into the browser build's index.html.
+import { OFFICIAL_APPS } from "@opengps/shared";
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { App, type Built } from "./App";
 import { APP_CONFIG, GITHUB_API, type Head, PATHS, headOf } from "./routes";
 
-export { APP_CONFIG, GITHUB_API, PATHS };
+export { APP_CONFIG, GITHUB_API, OFFICIAL_APPS, PATHS };
 
 const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

@@ -2,7 +2,7 @@
 // the factory values of what the platform's admin console defines.
 import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
-import { CHANNELS_DEFAULT, type ChannelSettings, type CustomHeader, type Language, OAUTH_DEFAULT, type MailTemplates, type ModuleKey, PASSWORD_POLICY_DEFAULT, type PasswordPolicy } from "@opengps/shared";
+import { CHANNELS_DEFAULT, type ChannelSettings, type CustomHeader, type Language, OAUTH_DEFAULT, OFFICIAL_APPS, type MailTemplates, type ModuleKey, PASSWORD_POLICY_DEFAULT, type PasswordPolicy } from "@opengps/shared";
 import { z } from "zod";
 import { SOURCE_VERSION } from "./version";
 
@@ -172,8 +172,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
     routing: { url: "https://router.project-osrm.org" },
     /** Who provides the service, the country whose law governs the terms and the privacy policy, and the email for privacy requests and complaints. */
     legal: { entity: "", country: "", contactEmail: "" },
-    /** Where to get the mobile app in each store; empty while it is not there (ADR-0033). */
-    apps: { appStore: "", googlePlay: "" },
+    /** Where to get the mobile app in each store; empty while it is not there. It starts with the official apps (ADR-0034). */
+    apps: { ...OFFICIAL_APPS },
     /** Email that receives operations notifications (disk almost full). Empty = only in the log. */
     alertEmail: "",
     /** Percentage of disk used above which a notification is sent. */
