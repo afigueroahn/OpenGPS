@@ -1,0 +1,38 @@
+// Writes the HTML of each page of the site (ADR-0031). The browser build's
+// dist/index.html is the template; the Node build (dist-ssr) fills in its
+// <head> and its content. The pages show nothing that reacts, so they go
+// without the JavaScript that draws them in development: just HTML and CSS.
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const root = join(import.meta.dirname, "..");
+const dist = join(root, "dist");
+const ssr = join(root, "dist-ssr");
+
+const server = (await import(pathToFileURL(join(ssr, "server.js")).href)) as typeof import("../src/server");
+const built = readFileSync(join(dist, "index.html"), "utf8");
+const scripts = /<script type="module"[^>]*><\/script>\s*|<link rel="modulepreload"[^>]*>\s*/g;
+if ((built.match(scripts) ?? []).length === 0) throw new Error("dist/index.html has no script to take out: see apps/site/index.html");
+const template = built.replace(scripts, "");
+for (const mark of ['<html lang="es">', "<title>OpenGPS</title>", "<!--head-->", "<!--app-->"]) {
+  if (!template.includes(mark)) throw new Error(`dist/index.html no longer has ${mark}: see apps/site/index.html`);
+}
+
+for (const path of server.PATHS) {
+  const page = server.render(path);
+  // With functions, so that a "$" in the page is not read as a replacement pattern.
+  const html = template
+    .replace('<html lang="es">', () => `<html lang="${page.language}">`)
+    .replace("<title>OpenGPS</title>", () => "")
+    .replace("<!--head-->", () => page.head)
+    .replace("<!--app-->", () => page.html);
+  const file = join(dist, path, "index.html");
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, html);
+  console.log(`${path} → ${file.slice(root.length + 1)}`);
+}
+
+rmSync(ssr, { recursive: true, force: true });
+const assets = join(dist, "assets");
+for (const file of readdirSync(assets).filter((f) => f.endsWith(".js"))) rmSync(join(assets, file));

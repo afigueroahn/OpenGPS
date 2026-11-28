@@ -117,6 +117,7 @@ opengps/
 ├── .github/{ISSUE_TEMPLATE,PULL_REQUEST_TEMPLATE.md,scripts,workflows}
 ├── docs/{API.md,adr/}
 ├── apps/{server,web,mobile}/  # plataforma, web y apps (ADR-0002)
+├── apps/site/             # sitio público opengps.dev, fuera de la plataforma (ADR-0031)
 ├── packages/shared/       # tipos, reglas, textos y marca compartidos
 ├── db/migrations/         # core y una carpeta por módulo
 └── deploy/                # una carpeta por forma de instalar (ADR-0005), imágenes y variables

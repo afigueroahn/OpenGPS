@@ -29,6 +29,7 @@ Están construidos el núcleo (mapa en vivo, historial, alertas, avisos, reporte
 |---|---|
 | `apps/server/` | La plataforma (backend, Fastify). Ver la tabla de abajo |
 | `apps/web/` | La web (React + Vite). Contiene las pantallas (`src/app`), las páginas de entrada, registro y textos legales (`src/routes`), esos textos legales (`src/legal`), los textos en español e inglés (`src/locales`) y lo que se carga antes de la página (`public`) |
+| `apps/site/` | El sitio público, `opengps.dev` (React + Vite). Cada página se escribe en HTML al compilar, sin JavaScript (ADR-0031). Contiene las páginas (`src`) y el paso que las escribe (`scripts/prerender.ts`) |
 | `apps/mobile/` | Las apps para iPhone y Android (Expo). Contiene las pantallas (`src/app`), sus partes (`src/components`), el mapa (`src/map`), la conexión con la plataforma (`src/lib`), los textos en español e inglés (`src/locales`) y las imágenes (`assets`) |
 | `packages/shared/` | Lo que comparten la plataforma, la web y la app: las reglas de cada dato y los textos comunes, para que todas validen igual, y la marca: colores, letras e íconos (`brand/`) |
 | `db/migrations/` | Los pasos que crean y actualizan la base, en orden: `core` para el núcleo y una carpeta por módulo (`a_antitheft` … `i_integrations`) |
@@ -127,6 +128,7 @@ pnpm --filter @opengps/web dev
 |---|---|
 | Web | http://localhost:5173 |
 | API | http://localhost:3000/api |
+| Sitio público (`pnpm --filter @opengps/site dev`) | http://localhost:5174 |
 
 ## App para iPhone
 

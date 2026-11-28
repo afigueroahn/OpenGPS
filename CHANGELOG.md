@@ -6,6 +6,13 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+### Agregado
+
+- El sitio público `opengps.dev`, en `apps/site`, en español (`/es/`) e inglés (`/en/`). Por
+  ahora tiene la cabecera del inicio, con los botones para crear una cuenta y verlo en GitHub.
+  Cada página se escribe en HTML al compilar, sin JavaScript. No es parte de la plataforma ni de
+  sus releases (ADR-0031, #192).
+
 ## [0.15.1] - 2026-11-28
 
 ### Corregido

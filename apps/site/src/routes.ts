@@ -1,0 +1,62 @@
+// The pages of the site, where each one is and what goes in its <head>.
+import { LANGUAGES, type Language } from "@opengps/shared";
+import { TEXTS } from "./texts";
+
+export const SITE = "https://opengps.dev";
+export const APP = "https://app.opengps.dev";
+export const GITHUB = "https://github.com/afigueroahn/OpenGPS";
+
+/** What a page shows. Each one exists once per language. */
+export type View = "home";
+
+export interface Route {
+  path: string;
+  language: Language;
+  view: View;
+}
+
+/** The pages of each language: /es/ and /en/ (ADR-0031). */
+export const ROUTES: Route[] = LANGUAGES.map((language) => ({ path: `/${language}/`, language, view: "home" }));
+
+/** The page that takes the visitor to their language. */
+export const CHOOSER = "/";
+
+/** Every page the build writes. */
+export const PATHS = [CHOOSER, ...ROUTES.map((r) => r.path)];
+
+export const routeOf = (path: string): Route | undefined => ROUTES.find((r) => r.path === path);
+
+/** The same page in another language. */
+export const twinOf = (route: Route, language: Language): Route | undefined => ROUTES.find((r) => r.view === route.view && r.language === language);
+
+/** The home page of a language. */
+export const homeOf = (language: Language): string => `/${language}/`;
+
+export interface Head {
+  language: Language;
+  title: string;
+  description: string;
+  /** Its address, for the search engines. */
+  canonical: string | null;
+  /** Its versions in each language, and `/` for anyone else. */
+  alternates: { language: Language | "x-default"; href: string }[];
+  /** Runs before the page is drawn. */
+  script: string | null;
+}
+
+/** On `/`: goes to the browser's language, or to the first one if it is neither. */
+const GO_TO_LANGUAGE = `var k=${JSON.stringify(LANGUAGES)},l=(navigator.languages||[navigator.language||""]).map(function(x){return String(x).slice(0,2)}).filter(function(x){return k.indexOf(x)>=0})[0]||k[0];location.replace("/"+l+"/");`;
+
+const alternatesOf = (view: View): Head["alternates"] => [
+  ...ROUTES.filter((r) => r.view === view).map((r) => ({ language: r.language, href: `${SITE}${r.path}` })),
+  { language: "x-default", href: `${SITE}${CHOOSER}` },
+];
+
+export function headOf(path: string): Head {
+  const route = routeOf(path);
+  if (route) {
+    const t = TEXTS[route.language];
+    return { language: route.language, title: t.title, description: t.description, canonical: `${SITE}${route.path}`, alternates: alternatesOf(route.view), script: null };
+  }
+  return { language: LANGUAGES[0], title: "OpenGPS", description: TEXTS[LANGUAGES[0]].description, canonical: `${SITE}${CHOOSER}`, alternates: alternatesOf("home"), script: GO_TO_LANGUAGE };
+}
