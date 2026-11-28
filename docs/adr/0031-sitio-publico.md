@@ -117,8 +117,7 @@ textos legales y su titular, pero el sitio es solo del proyecto.
 ### Cómo se publica
 
 - **GitHub Pages**, desde `.github/workflows/site.yml`.
-  - Usa las Actions oficiales `configure-pages`, `upload-pages-artifact` y `deploy-pages`, fijadas
-    por SHA como las demás.
+  - Usa las Actions oficiales de GitHub Pages, fijadas por SHA como las demás.
   - Publica al hacer merge a `main` de cambios en `apps/site/`, `docs/es/`, `docs/en/` o
     `packages/shared/`, y también a mano.
   - Dominio `opengps.dev`; `www.opengps.dev` lleva al mismo sitio.
