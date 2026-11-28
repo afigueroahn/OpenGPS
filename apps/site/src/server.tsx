@@ -3,9 +3,9 @@
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { App } from "./App";
-import { type Head, PATHS, headOf } from "./routes";
+import { GITHUB_API, type Head, PATHS, headOf } from "./routes";
 
-export { PATHS };
+export { GITHUB_API, PATHS };
 
 const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -19,11 +19,11 @@ function headHtml(head: Head): string {
   ].join("\n    ");
 }
 
-export function render(path: string): { language: string; head: string; html: string } {
+export function render(path: string, stars: number | null): { language: string; head: string; html: string } {
   const head = headOf(path);
   const html = renderToString(
     <StrictMode>
-      <App path={path} />
+      <App path={path} stars={stars} />
     </StrictMode>,
   );
   return { language: head.language, head: headHtml(head), html };

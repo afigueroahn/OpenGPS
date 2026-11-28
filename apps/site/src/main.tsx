@@ -10,6 +10,6 @@ import { App } from "./App";
 const path = location.pathname.endsWith("/") ? location.pathname : `${location.pathname}/`;
 createRoot(document.getElementById("root") as HTMLElement).render(
   <StrictMode>
-    <App path={path} />
+    <App path={path} stars={null} />
   </StrictMode>,
 );

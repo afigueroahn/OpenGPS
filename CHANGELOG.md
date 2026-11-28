@@ -16,6 +16,13 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
   él, y también a mano. Las direcciones que no existen muestran su propia página, en los dos
   idiomas (#196).
 
+### Cambiado
+
+- La cabecera del sitio público cambia el idioma con un desplegable, que funciona sin
+  JavaScript, y muestra el ícono de GitHub con las estrellas del proyecto. Las estrellas se leen
+  al compilar, y el sitio se vuelve a publicar una vez al día. Si el navegador no habla español
+  ni inglés, el sitio se abre en inglés (ADR-0032, #199).
+
 ## [0.15.1] - 2026-11-28
 
 ### Corregido

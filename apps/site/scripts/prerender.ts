@@ -19,8 +19,25 @@ for (const mark of ['<html lang="es">', "<title>OpenGPS</title>", "<!--head-->",
   if (!template.includes(mark)) throw new Error(`dist/index.html no longer has ${mark}: see apps/site/index.html`);
 }
 
+/** The repo's stars, for the header. Without them it shows just GitHub's icon: the build goes on. */
+async function readStars(): Promise<number | null> {
+  try {
+    const token = process.env.GITHUB_TOKEN;
+    const response = await fetch(server.GITHUB_API, {
+      headers: { accept: "application/vnd.github+json", "user-agent": "opengps-site", ...(token ? { authorization: `Bearer ${token}` } : {}) },
+      signal: AbortSignal.timeout(5000),
+    });
+    const repo = response.ok ? ((await response.json()) as { stargazers_count?: unknown }) : null;
+    return typeof repo?.stargazers_count === "number" ? repo.stargazers_count : null;
+  } catch {
+    return null;
+  }
+}
+const stars = await readStars();
+console.log(`GitHub stars: ${stars ?? "unknown, the header shows just the icon"}`);
+
 for (const path of server.PATHS) {
-  const page = server.render(path);
+  const page = server.render(path, stars);
   // With functions, so that a "$" in the page is not read as a replacement pattern.
   const html = template
     .replace('<html lang="es">', () => `<html lang="${page.language}">`)
