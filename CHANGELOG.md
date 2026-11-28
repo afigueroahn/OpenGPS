@@ -29,6 +29,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
   para qué sirve; con qué equipos GPS funciona (los 522 modelos que conoce la plataforma y sus
   marcas principales); y las apps para iPhone y Android. La lista de modelos pasa de la plataforma
   a `packages/shared` para que el sitio la lea sin copiarla (#200).
+- El inicio del sitio público cierra con cómo instalarlo en un servidor propio (las cinco formas,
+  la actualización y las copias desde la consola), seis preguntas frecuentes que se abren sin
+  JavaScript, una franja para empezar y un pie con los enlaces del producto, del proyecto y de la
+  plataforma (#201).
 
 ## [0.15.1] - 2026-11-28
 
