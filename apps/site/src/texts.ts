@@ -12,12 +12,10 @@ const es = {
     language: "Idioma",
   },
   home: {
-    badge: "Libre y gratuito · Apache-2.0",
     heading: { before: "Tus vehículos, ", highlight: "en vivo", after: ", estés donde estés." },
     lead: "Mapa en vivo, el historial de cada viaje, alertas al momento y nueve módulos para tu flota. En la web y en tu teléfono, en app.opengps.dev o en tu propio servidor.",
     signUp: "Crear cuenta gratis",
     install: "Instálalo en tu servidor",
-    platforms: "Web, iPhone y Android",
     facts: [
       { value: "3", label: "Formas de verlo: web, iPhone y Android" },
       { value: "9", label: "Módulos opcionales para tu flota" },
@@ -104,6 +102,11 @@ const es = {
     terms: "Términos",
     privacy: "Privacidad",
   },
+  stores: {
+    appStoreTop: "Descárgala en la",
+    googlePlayTop: "Disponible en",
+    soon: "Próximamente en",
+  },
   notFound: {
     message: "Esta página no existe.",
     back: "Ir al inicio",
@@ -120,12 +123,10 @@ const en: typeof es = {
     language: "Language",
   },
   home: {
-    badge: "Free and open · Apache-2.0",
     heading: { before: "Your vehicles, ", highlight: "live", after: ", wherever you are." },
     lead: "Live map, the history of every trip, instant alerts and nine modules for your fleet. On the web and on your phone, at app.opengps.dev or on your own server.",
     signUp: "Create a free account",
     install: "Install it on your server",
-    platforms: "Web, iPhone and Android",
     facts: [
       { value: "3", label: "Ways to see it: web, iPhone and Android" },
       { value: "9", label: "Optional modules for your fleet" },
@@ -211,6 +212,11 @@ const en: typeof es = {
     signUp: "Create account",
     terms: "Terms",
     privacy: "Privacy",
+  },
+  stores: {
+    appStoreTop: "Download on the",
+    googlePlayTop: "Get it on",
+    soon: "Coming soon to",
   },
   notFound: {
     message: "This page does not exist.",

@@ -36,8 +36,25 @@ async function readStars(): Promise<number | null> {
 const stars = await readStars();
 console.log(`GitHub stars: ${stars ?? "unknown, the header shows just the icon"}`);
 
+/**
+ * The apps' links in the stores, from app.opengps.dev's console (ADR-0033). One that is not of its
+ * store, or a platform that does not answer, leaves that button saying the app is coming soon.
+ */
+async function readApps(): Promise<{ appStore: string | null; googlePlay: string | null }> {
+  const of = (value: unknown, store: string) => (typeof value === "string" && value.startsWith(`https://${store}/`) ? value : null);
+  try {
+    const response = await fetch(server.APP_CONFIG, { signal: AbortSignal.timeout(5000) });
+    const config = response.ok ? ((await response.json()) as { apps?: { appStore?: unknown; googlePlay?: unknown } }) : null;
+    return { appStore: of(config?.apps?.appStore, "apps.apple.com"), googlePlay: of(config?.apps?.googlePlay, "play.google.com") };
+  } catch {
+    return { appStore: null, googlePlay: null };
+  }
+}
+const apps = await readApps();
+console.log(`App Store: ${apps.appStore ?? "coming soon"} · Google Play: ${apps.googlePlay ?? "coming soon"}`);
+
 for (const path of server.PATHS) {
-  const page = server.render(path, stars);
+  const page = server.render(path, { stars, apps });
   // With functions, so that a "$" in the page is not read as a replacement pattern.
   const html = template
     .replace('<html lang="es">', () => `<html lang="${page.language}">`)
