@@ -21,7 +21,7 @@ const es = {
     facts: [
       { value: "3", label: "Formas de verlo: web, iPhone y Android" },
       { value: "9", label: "Módulos opcionales para tu flota" },
-      { value: "4", label: "Canales de aviso: correo, SMS, notificación y webhook" },
+      { value: "3", label: "Canales de aviso: correo, SMS y webhook" },
       { value: "100 %", label: "Libre: tus datos, en tu servidor si lo prefieres" },
     ],
     coreTitle: "Todo lo que necesitas para seguir tus vehículos",
@@ -30,7 +30,7 @@ const es = {
       { title: "Mapa en vivo", text: "Cada vehículo en el mapa con su estado: en movimiento, en ralentí, detenido o sin conexión." },
       { title: "Historial y viajes", text: "El recorrido de cualquier día, con sus viajes, paradas, kilómetros y velocidades." },
       { title: "Geocercas", text: "Zonas de paso, prohibidas o autorizadas que avisan cuando un vehículo entra o sale." },
-      { title: "Alertas y avisos", text: "Exceso de velocidad, pérdida de señal, remolque y más, por correo, SMS, notificación o webhook." },
+      { title: "Alertas y avisos", text: "Exceso de velocidad, pérdida de señal, remolque y más, por correo, SMS o webhook." },
       { title: "Compartir ubicación", text: "Un enlace que muestra el vehículo en vivo a quien lo espera, y que vence solo." },
       { title: "Usuarios y roles", text: "Invita a tu equipo con su rol y los grupos o vehículos que puede ver." },
     ],
@@ -45,7 +45,7 @@ const es = {
         eyebrow: "Alertas",
         title: "Entérate antes de que sea tarde.",
         text: "OpenGPS vigila tus vehículos y te avisa al momento, por el canal que prefieras.",
-        points: ["Exceso de velocidad, encendido fuera de horario y movimiento estando estacionado", "Pérdida de señal y remolque y, si el equipo lo permite, la desconexión de la batería y el botón de pánico", "Avisos por correo, SMS, notificación en el teléfono o webhook"],
+        points: ["Exceso de velocidad, encendido fuera de horario y movimiento estando estacionado", "Pérdida de señal y remolque y, si el equipo lo permite, la desconexión de la batería y el botón de pánico", "Avisos por correo, SMS o webhook, y en la app"],
       },
       {
         eyebrow: "Antirrobo",
@@ -89,7 +89,7 @@ const en: typeof es = {
     facts: [
       { value: "3", label: "Ways to see it: web, iPhone and Android" },
       { value: "9", label: "Optional modules for your fleet" },
-      { value: "4", label: "Notification channels: email, SMS, push and webhook" },
+      { value: "3", label: "Notification channels: email, SMS and webhook" },
       { value: "100%", label: "Free and open: your data, on your own server if you prefer" },
     ],
     coreTitle: "Everything you need to follow your vehicles",
@@ -98,7 +98,7 @@ const en: typeof es = {
       { title: "Live map", text: "Every vehicle on the map with its state: moving, idling, stopped or offline." },
       { title: "History and trips", text: "The route of any day, with its trips, stops, distance and speeds." },
       { title: "Geofences", text: "Pass-through, forbidden or authorized zones that warn when a vehicle enters or leaves." },
-      { title: "Alerts and notifications", text: "Speeding, signal loss, towing and more, by email, SMS, push or webhook." },
+      { title: "Alerts and notifications", text: "Speeding, signal loss, towing and more, by email, SMS or webhook." },
       { title: "Location sharing", text: "A link that shows the vehicle live to whoever is waiting, and expires on its own." },
       { title: "Users and roles", text: "Invite your team with their role and the groups or vehicles they can see." },
     ],
@@ -113,7 +113,7 @@ const en: typeof es = {
         eyebrow: "Alerts",
         title: "Find out before it is too late.",
         text: "OpenGPS watches your vehicles and tells you right away, through the channel you prefer.",
-        points: ["Speeding, ignition outside hours and movement while parked", "Signal loss and towing and, if the device supports them, battery disconnection and the panic button", "Notifications by email, SMS, phone push or webhook"],
+        points: ["Speeding, ignition outside hours and movement while parked", "Signal loss and towing and, if the device supports them, battery disconnection and the panic button", "Notifications by email, SMS or webhook, and in the app"],
       },
       {
         eyebrow: "Anti-theft",
