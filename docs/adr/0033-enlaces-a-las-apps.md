@@ -1,6 +1,7 @@
 # ADR-0033: Enlaces a las apps en las tiendas
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada. Superseded by ADR-0034 en un punto: los enlaces de las apps oficiales vienen
+  de fábrica
 - **Fecha:** 2026-11-28
 - **Decide:** Angel Figueroa (@afigueroahn)
 

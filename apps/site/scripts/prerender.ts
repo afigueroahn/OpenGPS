@@ -37,18 +37,21 @@ const stars = await readStars();
 console.log(`GitHub stars: ${stars ?? "unknown, the header shows just the icon"}`);
 
 /**
- * The apps' links in the stores, from app.opengps.dev's console (ADR-0033). One that is not of its
- * store, or a platform that does not answer, leaves that button saying the app is coming soon.
+ * The apps' links in the stores, from app.opengps.dev's console (ADR-0033). If the platform does
+ * not answer, or does not send them yet, the official ones (ADR-0034). One that is not of its store
+ * leaves that button saying the app is coming soon.
  */
 async function readApps(): Promise<{ appStore: string | null; googlePlay: string | null }> {
   const of = (value: unknown, store: string) => (typeof value === "string" && value.startsWith(`https://${store}/`) ? value : null);
+  let apps: { appStore?: unknown; googlePlay?: unknown } = server.OFFICIAL_APPS;
   try {
     const response = await fetch(server.APP_CONFIG, { signal: AbortSignal.timeout(5000) });
     const config = response.ok ? ((await response.json()) as { apps?: { appStore?: unknown; googlePlay?: unknown } }) : null;
-    return { appStore: of(config?.apps?.appStore, "apps.apple.com"), googlePlay: of(config?.apps?.googlePlay, "play.google.com") };
+    if (config?.apps) apps = config.apps;
   } catch {
-    return { appStore: null, googlePlay: null };
+    // The official ones stay.
   }
+  return { appStore: of(apps.appStore, "apps.apple.com"), googlePlay: of(apps.googlePlay, "play.google.com") };
 }
 const apps = await readApps();
 console.log(`App Store: ${apps.appStore ?? "coming soon"} · Google Play: ${apps.googlePlay ?? "coming soon"}`);
