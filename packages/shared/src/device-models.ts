@@ -1,5 +1,7 @@
 // Models known to speak each protocol the platform has open, to find a device by
-// its name when adding it. Taken from Traccar's public list of supported devices
+// its name when adding it, and to say on the public site which ones work. It is
+// exported apart (@opengps/shared/device-models), so that the web app and the
+// mobile app do not carry it. Taken from Traccar's public list of supported devices
 // (traccar.org/devices), which says which protocol and port each one uses.
 export const KNOWN_MODELS: Record<string, string[]> = {
   teltonika: [

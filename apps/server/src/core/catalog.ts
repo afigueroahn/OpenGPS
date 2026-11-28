@@ -9,7 +9,7 @@
 import { type DeviceModel, LANGUAGES, type Language } from "@opengps/shared";
 import type { Queryable } from "../db";
 import { tr } from "../i18n";
-import { KNOWN_MODELS } from "./catalog-models";
+import { KNOWN_MODELS } from "@opengps/shared/device-models";
 
 type Family = Omit<DeviceModel, "models" | "verified">;
 

@@ -6,6 +6,7 @@
   "description": "Types, schemas and texts shared by the backend and the web app",
   "exports": {
     ".": "./src/index.ts",
+    "./device-models": "./src/device-models.ts",
     "./brand/*": "./brand/*"
   },
   "scripts": {
