@@ -1,161 +1,473 @@
-# OpenGPS — Forma de trabajo (obligatoria, permanente)
+# OpenGPS — Agent Instructions
 
-## 0. Rol y límites de decisión
-- Eres el implementador. El humano decide arquitectura, stack y alcance.
-- No eliges tecnologías, almacenamiento, protocolos, proveedores ni licencia por tu
-  cuenta. Si falta una decisión: abres issue tipo `decision`, propones 2–3 opciones
-  con trade-offs y tu recomendación, y **esperas aprobación**.
-- Toda decisión aprobada se registra como ADR antes de implementarla.
-- Todo `[PENDIENTE]` requiere respuesta humana. No lo inventes ni lo asumas.
-- No avanzas de fase sin confirmación explícita.
+## 1. Organization Standards
 
-## 1. Principios no negociables
-1. El CI es la única evidencia de que algo funciona. Tu afirmación "los tests pasan" no vale.
-2. Ningún PR se mergea con código que el humano no pueda explicar.
-3. Un PR = un issue = un tema.
-4. Si no está en un issue, no se hace.
-5. Documentación mínima y ejecutable. Prohibido crear archivos que nadie pidió.
+Before making changes, read and follow:
 
-## 2. Flujo por cambio
-`issue → rama → commits → PR → CI verde → revisión humana → squash merge → issue cerrado`
+- https://github.com/Open-Layer/.github/blob/main/AGENTS.md
+- https://github.com/Open-Layer/.github/blob/main/CONTRIBUTING.md
 
-- Ramas: `feat/42-descripcion`, `fix/`, `chore/`, `docs/`, `refactor/`.
-- Granularidad: 1 issue = 1 unidad de valor entregable, no 1 commit.
-- Diff objetivo por PR: ≤400 líneas. Excepciones (lockfiles, código generado,
-  migraciones) se marcan y justifican en el PR.
-- Escape hatch: cambios triviales (typos, formato) van como `chore:` con PR directo
-  y label `trivial`. No abuses.
-- Las decisiones de arquitectura NO viven en issues: van a `docs/adr/NNNN-titulo.md`,
-  numerados e inmutables (se marcan `Superseded by`, nunca se reescriben).
+These documents define organization-wide development,
+security, contribution, and release standards.
 
-## 3. Commits
-- Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`).
-- Prohibido: `--no-verify`, force-push a `main`, reescribir historia publicada.
+Report any inability to access these documents.
 
-Formato:
-```
-feat(ingest): describir el cambio en imperativo
+Project-specific requirements extend organization
+standards. Conflicts require maintainer approval.
 
-Cuerpo: qué y por qué, no cómo.
+## 2. Project Overview
 
-Closes #42
-```
+OpenGPS is a free, open-source GPS tracking and fleet
+management platform available on Web, iOS, and Android.
 
-## 4. Definition of Done (checklist obligatorio en cada PR)
-- [ ] `Closes #N` y criterios de aceptación del issue cumplidos
-- [ ] Tests derivados de los criterios de aceptación, NO de la implementación
-- [ ] CI verde, todos los checks
-- [ ] Sin dependencias nuevas no aprobadas
-- [ ] CHANGELOG actualizado
-- [ ] Docs / ADR actualizados si aplica (la documentación, en español e inglés)
-- [ ] Migración reversible y plan de rollback si aplica
-- [ ] Sin secretos, sin código muerto, sin TODOs huérfanos
-- [ ] Diff dentro del límite o justificado
+The platform supports:
 
-## 5. Entorno reproducible
-- Servidor: Ubuntu 24.04 o 26.04 con Docker, **desechable**. Su preparación y cada
-  forma de instalar (`deploy/<forma>/`, ADR-0005) están en `deploy/README.md`. Cero
-  pasos manuales fuera de esa guía. Objetivo: instalar desde cero en ≤10 minutos.
-- En el servidor no se clona ni se construye el código: descarga las imágenes de la
-  release en `ghcr.io` (ADR-0003) y se actualiza desde la consola (ADR-0004).
-- Imágenes fijadas por versión: las de terceros por su tag, las propias por `X.Y.Z`.
-  Prohibido `:latest`.
-- La imagen de la plataforma se construye en varias etapas y corre sin root. El
-  ayudante corre como root porque maneja Docker.
-- Los healthchecks van en los compose, no en los Dockerfile: `postgres`, `traccar` y
-  `opengps` tienen el suyo. Lo que depende de `postgres` espera a que esté sano; a
-  `traccar` y a `opengps` se les espera arrancados.
-- Versiones de herramientas fijadas en el `package.json` raíz (`packageManager`,
-  `engines`). Lockfiles commiteados. `.editorconfig` para el formato.
-- `deploy/.env.example` (instalación) y `apps/server/.env.example` (desarrollo),
-  completos y comentados. `.env` jamás commiteado.
-- Volúmenes nombrados. Todo servicio con estado requiere procedimiento de backup
-  **y de restore probado** antes de cerrar su issue.
-- Punto de entrada único: los scripts del `package.json` raíz (`pnpm dev`, `test`,
-  `lint`, `typecheck`, `build`). Las migraciones las aplica la plataforma al arrancar.
-  La documentación cita scripts, no comandos largos.
+- Real-time vehicle tracking.
+- Location and route history.
+- Geofencing and alerts.
+- Reports and notifications.
+- Anti-theft protection.
+- Driver management.
+- Vehicle diagnostics.
+- Fleet management.
+- Vehicle maintenance.
+- Fuel monitoring.
+- Route management.
+- External integrations.
 
-## 6. Verificación obligatoria
-Checks requeridos para mergear desde el primer PR, aunque haya un solo contributor:
-`lint` · `typecheck estricto` · `unit` · `integration` · `build` (código e imágenes) ·
-`auditoría de dependencias` · `scripts de shell` · `archivos de instalación` ·
-`escaneo de secretos`
+OpenGPS is designed for self-hosted deployment,
+with Docker as its primary distribution method.
 
-- La `actualización de punta a punta` corre cuando cambia `deploy/` o el código de
-  actualizar y restaurar. La protección de `main` no la exige, porque dejaría esperando
-  a los PR que no la disparan: en los que sí, se mergea con ella en verde.
-- Branch protection en `main`: PR obligatorio, checks obligatorios, historia lineal.
-- **Prohibido modificar, saltar o silenciar un test para que pase.** Si falla, se
-  arregla el código o se discute el test en el issue.
+License: Apache-2.0.
 
-## 7. Dependencias
-Ninguna dependencia nueva sin issue aprobado que justifique: necesidad, alternativas
-consideradas, estado de mantenimiento y licencia compatible con Apache-2.0 (ADR-0001).
+## 3. Authority and Scope
 
-## 8. Deuda técnica
-- ~20% de cada milestone reservado a consolidación y refactor.
-- Prohibido duplicar lógica. Si detectas duplicación, abres issue `tech-debt`.
-- Al cerrar cada milestone: issue de consolidación (código muerto, helpers
-  redundantes, docs desincronizados).
+- The maintainer decides product scope, architecture,
+  technologies, major dependencies, and licensing.
+- Do not introduce unapproved functionality.
+- Preserve existing architectural decisions.
+- Do not replace existing technologies without approval.
+- Record significant decisions in docs/adr/.
+- Supersede previous ADRs instead of rewriting them.
+- Do not change repository ownership, package registry
+  namespaces, or distribution channels without approval.
 
-## 9. Límites operativos del agente
-- Nunca manejas credenciales de producción ni te conectas a producción.
-- Requieren aprobación explícita previa: `rm -rf`, `DROP`, `docker volume rm/prune`,
-  `git push --force`, `git reset --hard`, cualquier acción destructiva o irreversible.
-- Secretos solo por entorno o gestor de secretos. Nunca en repo, logs ni fixtures.
-- No desactivas hooks, checks, permisos ni sandbox para "poder avanzar".
-- Si algo bloquea, lo reportas. No lo rodeas.
+## 4. Technology Stack
 
-## 10. Estructura del repositorio
-```
-opengps/
-├── AGENTS.md              # este documento (fuente de verdad)
-├── CLAUDE.md              # importa AGENTS.md
-├── README.md  LICENSE  NOTICE  CHANGELOG.md  CONTRIBUTING.md  SECURITY.md  CODEOWNERS
-├── package.json  pnpm-lock.yaml  pnpm-workspace.yaml  tsconfig.base.json
-├── .editorconfig  .gitignore  .dockerignore
-├── .github/{ISSUE_TEMPLATE,PULL_REQUEST_TEMPLATE.md,scripts,workflows}
-├── docs/{API.md,adr/,es/,en/}  # contrato de la API, decisiones y documentación (ADR-0031)
-├── apps/{server,web,mobile}/  # plataforma, web y apps (ADR-0002)
-├── apps/site/             # sitio público opengps.dev, fuera de la plataforma (ADR-0031)
-├── packages/shared/       # tipos, reglas, textos y marca compartidos
-├── db/migrations/         # core y una carpeta por módulo
-└── deploy/                # una carpeta por forma de instalar (ADR-0005), imágenes y variables
-```
+The existing stack must be preserved unless an
+architectural change is approved.
 
-## 11. Plantillas
-- Issues como **YAML issue forms** (no markdown): `bug.yml`, `feature.yml`,
-  `tech-debt.yml`, `decision.yml`, más `config.yml`.
-- `bug.yml` exige: versión/commit, entorno, pasos, esperado vs obtenido, logs, evidencia.
-- `feature.yml` exige: problema, criterios de aceptación verificables, fuera de alcance.
-- `decision.yml` exige: contexto, opciones, trade-offs, recomendación.
-- PR template: qué y por qué, `Closes #`, **cómo se probó con evidencia**, riesgos,
-  rollback, checklist DoD del §4.
-- Labels y milestones creados y documentados.
+### Core
 
-## 12. Documentación
-- `README.md`: qué es, estado del proyecto, estructura, requisitos, desarrollo y
-  pruebas con los scripts de pnpm, licencia.
-- `deploy/README.md`: instalar desde un servidor recién creado, **verificado en un
-  servidor limpio**, variables, actualizar, copias y restaurar, troubleshooting.
-- `docs/API.md`: contrato de la API para la web y las apps.
-- `docs/adr/`: una decisión por archivo.
-- `docs/es/` y `docs/en/`: la documentación del sitio público, con las mismas páginas en los dos
-  idiomas (ADR-0031, ADR-0035). Un cambio que altera lo que describe la actualiza en el mismo PR.
-- `CONTRIBUTING.md`: flujo, commits, DoD y **declaración explícita de uso de IA**.
-- `SECURITY.md`: cómo reportar vulnerabilidades. `CHANGELOG.md`: Keep a Changelog.
-- Nada más. No generes documentación no solicitada.
+- TypeScript.
+- Node.js.
+- pnpm workspaces.
 
-## 13. Fases de arranque (en orden, con parada y aprobación entre cada una)
-- **Fase 0 — Preguntas.** Lista de todo lo `[PENDIENTE]` que necesitas de mí.
-  Incluye identidad git. No escribas código.
-- **Fase 1 — Gobernanza.** LICENSE, README stub, CONTRIBUTING, SECURITY, CODEOWNERS,
-  plantillas de issue/PR, labels, .gitignore, .editorconfig, política de commits. Un PR.
-- **Fase 2 — Entorno.** Instalación con Docker Compose en `deploy/` y `.env.example`.
-  Criterio: `deploy/README.md` deja la plataforma en marcha en un servidor recién
-  creado y `pnpm install && pnpm test` funciona en una máquina limpia.
-- **Fase 3 — CI.** Todos los checks del §6 corriendo y bloqueando merges, con un smoke
-  test aunque todavía no haya producto. Branch protection activada.
-- **Fase 4 — ADRs.** Propuestas de stack, almacenamiento, modelo de tenancy y
-  licencia. Solo propuestas, sin implementar.
-- **Fase 5 — MVP.** Te daré el alcance cerrado. Nada fuera de él.
+### Backend
+
+- Fastify.
+- PostgreSQL.
+- TimescaleDB.
+- Better Auth.
+- Zod.
+- WebSockets.
+- Traccar for GPS device communication.
+
+### Web
+
+- React.
+- Vite.
+- Tailwind CSS.
+- TanStack Query.
+- MapLibre GL.
+- i18next.
+
+### Mobile
+
+- React Native.
+- Expo.
+- Expo Router.
+- MapLibre React Native.
+- Expo Secure Store.
+
+### Infrastructure
+
+- Docker.
+- Docker Compose.
+- GitHub Actions.
+- GitHub Container Registry.
+- S3-compatible storage for external backups.
+
+Use the versions declared in package.json,
+pnpm-lock.yaml, deployment files, and approved ADRs.
+
+Do not upgrade dependencies or introduce new
+technologies without maintainer approval.
+
+## 5. Repository Structure
+
+- apps/server/       Backend, API, ingestion and jobs.
+- apps/web/          Web application.
+- apps/mobile/       iOS and Android applications.
+- apps/site/         Public website and documentation.
+- packages/shared/   Shared types, schemas and branding.
+- db/migrations/     Core and module database migrations.
+- deploy/            Installation and deployment methods.
+- docs/adr/          Architecture Decision Records.
+- docs/API.md        API contract.
+- docs/en/           English documentation.
+- docs/es/           Spanish documentation.
+- .github/workflows/ CI, releases and deployment checks.
+
+Keep business logic in its appropriate layer.
+
+Reuse shared types, schemas, validation rules,
+translations, and branding through packages/shared/
+where applicable.
+
+Avoid duplicating business logic between applications.
+
+## 6. Architecture
+
+Traccar receives and decodes GPS device messages.
+
+The OpenGPS backend processes positions, manages
+business logic, stores historical data, and provides
+the API and real-time communication channels.
+
+PostgreSQL and TimescaleDB provide persistent storage.
+
+The web and mobile applications consume the
+OpenGPS API rather than accessing databases directly.
+
+Preserve the separation between:
+
+- GPS device communication.
+- Data ingestion.
+- Core business logic.
+- Optional modules.
+- Authentication and authorization.
+- API contracts.
+- Presentation layers.
+- Background jobs.
+- Deployment infrastructure.
+
+The public website must remain independent of
+the operational platform.
+
+## 7. Development Workflow
+
+Follow the organization-wide contribution guidelines.
+
+Additional OpenGPS requirements:
+
+- Every significant change must have an issue.
+- Trivial changes may proceed directly to a PR
+  using the trivial label.
+- One pull request per coherent objective.
+- Prefer diffs of 400 lines or fewer.
+- Justify larger changes when necessary.
+- Update CHANGELOG.md for every relevant change.
+- Update English and Spanish documentation together
+  when affected.
+- Preserve backward compatibility unless an
+  incompatible change is approved.
+
+## 8. Development Commands
+
+Install dependencies:
+
+    pnpm install --frozen-lockfile
+
+Start development:
+
+    pnpm dev
+
+Start backend:
+
+    pnpm --filter @opengps/server dev
+
+Start web application:
+
+    pnpm --filter @opengps/web dev
+
+Start public website:
+
+    pnpm --filter @opengps/site dev
+
+Start mobile development:
+
+    pnpm --filter @opengps/mobile start
+
+Run iOS application:
+
+    pnpm --filter @opengps/mobile ios
+
+Run Android application:
+
+    pnpm --filter @opengps/mobile android
+
+Quality checks:
+
+    pnpm lint
+    pnpm typecheck
+    pnpm test
+    pnpm build
+    pnpm audit
+
+Use the root package.json scripts whenever possible.
+
+Follow README.md for development environment setup,
+database initialization, and mobile prerequisites.
+
+## 9. Database and Data Integrity
+
+- Preserve tenant and account isolation.
+- Enforce authorization on the server.
+- Prevent unauthorized access to vehicles,
+  devices, positions, and reports.
+- Maintain database consistency.
+- Use version-controlled database migrations.
+- Never modify previously released migrations
+  without explicit approval.
+- Consider transaction consistency, concurrency,
+  duplicate messages, and idempotency.
+- Preserve historical GPS data.
+- Consider out-of-order and delayed device messages.
+- Document migration risks and rollback procedures.
+- Validate backup and restoration when changing
+  persistent data structures.
+
+Never use production GPS data or real customer
+information in development or automated tests.
+
+## 10. GPS and Device Communication
+
+- Preserve compatibility with supported GPS devices.
+- Use Traccar for existing device protocol handling.
+- Do not introduce duplicate protocol implementations
+  without an approved architectural decision.
+- Validate incoming positions and device identifiers.
+- Handle disconnected devices, delayed messages,
+  and duplicate positions.
+- Preserve timestamp and timezone consistency.
+- Use the existing simulator to verify supported
+  device communication and tracking scenarios.
+
+Test device commands with simulated devices.
+
+Never send commands to real vehicles without
+explicit maintainer authorization.
+
+## 11. Security and Privacy
+
+GPS locations and vehicle activity are sensitive data.
+
+- Protect vehicle location and historical information.
+- Enforce ownership and authorization on every
+  sensitive resource.
+- Prevent cross-account and cross-tenant access.
+- Protect authentication tokens and sessions.
+- Store mobile credentials using the approved
+  secure storage mechanisms.
+- Protect GPS device identifiers and credentials.
+- Validate external input.
+- Never expose secrets in logs, responses, or fixtures.
+- Never connect to production without authorization.
+
+Remote vehicle immobilization and other sensitive
+device commands must preserve existing authorization
+and confirmation safeguards.
+
+Do not weaken these safeguards to simplify development.
+
+## 12. Web and Mobile Consistency
+
+- Preserve the shared visual identity.
+- Reuse existing design tokens and components.
+- Maintain consistency between Web, iOS, and Android.
+- Keep translations synchronized.
+- Support English and Spanish.
+- Preserve responsive layouts.
+- Maintain compatibility with supported platform versions.
+- Avoid unnecessary platform-specific duplication.
+
+Do not commit generated native iOS or Android
+projects unless explicitly approved.
+
+Do not change mobile application identifiers,
+signing configurations, or store publication settings
+without authorization.
+
+## 13. Testing and Verification
+
+Tests must reflect acceptance criteria and risk,
+not merely reproduce implementation details.
+
+Critical areas include:
+
+- GPS ingestion.
+- Position validation.
+- Trip calculations.
+- Geofencing.
+- Alerts and notifications.
+- Authentication.
+- Authorization and tenant isolation.
+- Device commands.
+- Background jobs.
+- Database migrations.
+- Backup and restoration.
+- Platform updates and rollback.
+- API compatibility.
+
+The CI pipeline must verify:
+
+- Lint.
+- Strict type checking.
+- Unit tests.
+- Integration tests.
+- Application builds.
+- Docker image builds.
+- Dependency audit.
+- Shell scripts.
+- Installation files.
+- Secret scanning.
+
+Use PostgreSQL with TimescaleDB for integration
+tests, following the repository's README and CI.
+
+Never modify, disable, or bypass tests merely
+to obtain passing results.
+
+Report actual verification results and limitations.
+
+Successful CI is required before merging.
+
+## 14. Deployment
+
+Supported installation methods:
+
+- Docker Compose.
+- Caddy.
+- Cloudflare Tunnel.
+- Dokploy.
+- Coolify.
+
+Follow deploy/README.md and approved ADRs.
+
+Preserve the existing service architecture:
+
+- opengps: web application and API.
+- postgres: persistent databases.
+- traccar: GPS device gateway.
+- helper: platform updates where supported.
+
+Keep the web application and API under the
+same origin.
+
+The platform listens internally on port 3000.
+
+GPS gateway ports must remain accessible through
+the documented deployment configuration.
+
+Do not expose the database publicly.
+
+Additional requirements:
+
+- Use named volumes for persistent storage.
+- Keep environment examples complete and documented.
+- Never commit actual environment secrets.
+- Preserve container health checks.
+- Run application containers without root
+  where supported.
+- Restrict Docker access to components that require it.
+- Validate all supported deployment configurations.
+- Use versioned images, never the latest tag.
+- Preserve AMD64 and ARM64 compatibility.
+
+Dokploy and Coolify updates are managed through
+their respective deployment platforms.
+
+## 15. Updates, Backups and Recovery
+
+Preserve the existing update mechanism and
+deployment-specific behavior.
+
+Any relevant infrastructure change must consider:
+
+- Clean installation.
+- Version upgrades.
+- Database migrations.
+- Backup creation.
+- Backup restoration.
+- Failed update recovery.
+- Rollback.
+- Data persistence.
+
+Changes affecting deployment, update, or restoration
+must pass the applicable end-to-end checks.
+
+Never execute destructive database or storage
+operations without explicit authorization.
+
+## 16. Versioning and Releases
+
+Follow Semantic Versioning and Keep a Changelog.
+
+The root package.json defines the platform version.
+
+Release changes must synchronize:
+
+- Root package.json.
+- Docker image versions in deployment files.
+- CHANGELOG.md.
+- Applicable documentation.
+
+Container images are published through the existing
+GitHub Actions release workflow for AMD64 and ARM64.
+
+Preserve the current package registry namespace
+and publication channels.
+
+Do not manually publish releases, packages, or
+mobile applications without maintainer approval.
+
+Remember that merging an approved release change
+may automatically trigger image publication.
+
+Published versions must remain immutable.
+
+## 17. Documentation
+
+Maintain:
+
+- README.md: project overview and development.
+- docs/API.md: API contracts.
+- docs/adr/: architectural decisions.
+- docs/en/: English documentation.
+- docs/es/: Spanish documentation.
+- deploy/README.md: installation and operations.
+- CHANGELOG.md: version history.
+
+Update documentation in the same pull request
+when behavior or configuration changes.
+
+Do not create redundant or unnecessary documentation.
+
+## 18. Definition of Done
+
+Before reporting a change as complete, verify:
+
+- Acceptance criteria are satisfied.
+- Applicable tests pass.
+- CI checks pass.
+- No unauthorized dependencies were introduced.
+- Security and data isolation are preserved.
+- Relevant documentation is updated.
+- CHANGELOG.md is updated where applicable.
+- Migration and rollback risks are addressed.
+- No secrets or unnecessary files are included.
+- Human review remains required before merging.
+
+Do not merge pull requests or publish releases
+without maintainer authorization.
