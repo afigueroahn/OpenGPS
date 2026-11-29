@@ -6,6 +6,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+## [0.16.0] - 2026-11-28
+
 ### Agregado
 
 - La consola tiene, en Ajustes → General, los enlaces de la app en la App Store y en Google Play.
