@@ -6,6 +6,12 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+### Cambiado
+
+- El sitio público se publica cada hora, además de al hacer merge, para que las estrellas de
+  GitHub y los enlaces de las apps que se cambian en la consola de `app.opengps.dev` se vean
+  pronto. Su pie dice «Rastreo GPS en vivo» (#216).
+
 ## [0.16.0] - 2026-11-28
 
 ### Agregado

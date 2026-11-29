@@ -86,7 +86,7 @@ const es = {
     },
   },
   footer: {
-    license: "OpenGPS es software libre, con licencia Apache-2.0.",
+    tagline: "Rastreo GPS en vivo",
     product: "Producto",
     project: "Proyecto",
     platform: "Plataforma",
@@ -197,7 +197,7 @@ const en: typeof es = {
     },
   },
   footer: {
-    license: "OpenGPS is free software, licensed under Apache-2.0.",
+    tagline: "Live GPS tracking",
     product: "Product",
     project: "Project",
     platform: "Platform",

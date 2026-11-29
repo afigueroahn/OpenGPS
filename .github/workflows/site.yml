@@ -1,6 +1,7 @@
 # Publishes the public site, opengps.dev, on GitHub Pages (ADR-0031): when a
-# change that shows in it reaches main, once a day so that the GitHub stars in
-# its header stay current, and by hand. The pull requests check it
+# change that shows in it reaches main, every hour so that what it reads when
+# building (the GitHub stars in its header, and the apps' links that
+# app.opengps.dev's console sets, ADR-0033) stays current, and by hand. The pull requests check it
 # in CI with the rest of the workspace. GitHub Pages must be set to publish
 # from GitHub Actions, with the domain opengps.dev (ADR-0031, consequences).
 name: Site
@@ -16,7 +17,7 @@ on:
       - pnpm-lock.yaml
       - .github/workflows/site.yml
   schedule:
-    - cron: "23 6 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
