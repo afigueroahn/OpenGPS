@@ -47,7 +47,7 @@ Closes #42
 - [ ] CI verde, todos los checks
 - [ ] Sin dependencias nuevas no aprobadas
 - [ ] CHANGELOG actualizado
-- [ ] Docs / ADR actualizados si aplica
+- [ ] Docs / ADR actualizados si aplica (la documentación, en español e inglés)
 - [ ] Migración reversible y plan de rollback si aplica
 - [ ] Sin secretos, sin código muerto, sin TODOs huérfanos
 - [ ] Diff dentro del límite o justificado
@@ -115,7 +115,7 @@ opengps/
 ├── package.json  pnpm-lock.yaml  pnpm-workspace.yaml  tsconfig.base.json
 ├── .editorconfig  .gitignore  .dockerignore
 ├── .github/{ISSUE_TEMPLATE,PULL_REQUEST_TEMPLATE.md,scripts,workflows}
-├── docs/{API.md,adr/}
+├── docs/{API.md,adr/,es/,en/}  # contrato de la API, decisiones y documentación (ADR-0031)
 ├── apps/{server,web,mobile}/  # plataforma, web y apps (ADR-0002)
 ├── apps/site/             # sitio público opengps.dev, fuera de la plataforma (ADR-0031)
 ├── packages/shared/       # tipos, reglas, textos y marca compartidos
@@ -140,6 +140,8 @@ opengps/
   servidor limpio**, variables, actualizar, copias y restaurar, troubleshooting.
 - `docs/API.md`: contrato de la API para la web y las apps.
 - `docs/adr/`: una decisión por archivo.
+- `docs/es/` y `docs/en/`: la documentación del sitio público, con las mismas páginas en los dos
+  idiomas (ADR-0031, ADR-0035). Un cambio que altera lo que describe la actualiza en el mismo PR.
 - `CONTRIBUTING.md`: flujo, commits, DoD y **declaración explícita de uso de IA**.
 - `SECURITY.md`: cómo reportar vulnerabilidades. `CHANGELOG.md`: Keep a Changelog.
 - Nada más. No generes documentación no solicitada.

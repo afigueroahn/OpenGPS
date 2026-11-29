@@ -19,7 +19,7 @@ Closes #
 - [ ] CI verde, todos los checks
 - [ ] Sin dependencias nuevas no aprobadas
 - [ ] CHANGELOG actualizado
-- [ ] Docs / ADR actualizados si aplica
+- [ ] Docs / ADR actualizados si aplica (la documentación, en español e inglés)
 - [ ] Migración reversible y plan de rollback si aplica
 - [ ] Sin secretos, sin código muerto, sin TODOs huérfanos
 - [ ] Diff dentro del límite o justificado
