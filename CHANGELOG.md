@@ -6,6 +6,13 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+### Agregado
+
+- El sitio público tiene documentación, en `/es/docs/` y `/en/docs/`: un índice y, por ahora, «Qué
+  es OpenGPS». Se escribe en Markdown en `docs/es/` y `docs/en/`, y el sitio la pasa a HTML al
+  compilar con `marked`. El build falla si a una página le falta su versión en el otro idioma.
+  La cabecera y el pie del sitio llevan a ella (ADR-0035, #219).
+
 ### Cambiado
 
 - El pie del sitio público dice «Rastreo GPS en vivo», y en inglés «Live GPS tracking» (#216).

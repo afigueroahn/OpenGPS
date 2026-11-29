@@ -34,7 +34,7 @@ Están construidos el núcleo (mapa en vivo, historial, alertas, avisos, reporte
 | `packages/shared/` | Lo que comparten la plataforma, la web y la app: las reglas de cada dato y los textos comunes, para que todas validen igual, y la marca: colores, letras e íconos (`brand/`) |
 | `db/migrations/` | Los pasos que crean y actualizan la base, en orden: `core` para el núcleo y una carpeta por módulo (`a_antitheft` … `i_integrations`) |
 | `deploy/` | Las formas de instalarla, una carpeta por cada una (`docker-compose/`, `caddy/`, `cloudflare/`, `dokploy/`, `coolify/`), las recetas de las imágenes de la plataforma, de la base y del ayudante, y las variables. Ver [deploy/README.md](deploy/README.md) |
-| `docs/` | Los documentos |
+| `docs/` | El contrato de la API (`API.md`), las decisiones (`adr/`) y la documentación del sitio público, en español (`es/`) e inglés (`en/`) |
 
 Dentro de `apps/server/`:
 

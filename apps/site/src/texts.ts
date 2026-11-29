@@ -10,6 +10,7 @@ const es = {
     signIn: "Entrar",
     github: "OpenGPS en GitHub",
     language: "Idioma",
+    docs: "Documentación",
   },
   home: {
     heading: { before: "Tus vehículos, ", highlight: "en vivo", after: ", estés donde estés." },
@@ -102,6 +103,12 @@ const es = {
     terms: "Términos",
     privacy: "Privacidad",
   },
+  docs: {
+    title: "Documentación",
+    lead: "Cómo usar OpenGPS, sus módulos y sus apps, y cómo instalarlo en tu propio servidor.",
+    sections: { "getting-started": "Primeros pasos" },
+    edit: "Ver o mejorar esta página en GitHub",
+  },
   stores: {
     appStoreTop: "Descárgala en la",
     googlePlayTop: "Disponible en",
@@ -121,6 +128,7 @@ const en: typeof es = {
     signIn: "Sign in",
     github: "OpenGPS on GitHub",
     language: "Language",
+    docs: "Documentation",
   },
   home: {
     heading: { before: "Your vehicles, ", highlight: "live", after: ", wherever you are." },
@@ -212,6 +220,12 @@ const en: typeof es = {
     signUp: "Create account",
     terms: "Terms",
     privacy: "Privacy",
+  },
+  docs: {
+    title: "Documentation",
+    lead: "How to use OpenGPS, its modules and its apps, and how to install it on your own server.",
+    sections: { "getting-started": "Getting started" },
+    edit: "See or improve this page on GitHub",
   },
   stores: {
     appStoreTop: "Download on the",

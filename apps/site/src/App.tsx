@@ -1,11 +1,12 @@
 // The site's pages: the same ones the build writes and the browser takes over.
-import { LANGUAGES, LANGUAGE_NAME, type Language } from "@opengps/shared";
+import { LANGUAGES, LANGUAGE_NAME } from "@opengps/shared";
 import icon from "@opengps/shared/brand/icon.svg";
 import { Check, ChevronDown, Globe, Star } from "lucide-react";
 import type { ReactNode } from "react";
+import { DocView, DocsIndex } from "./DocPages";
 import { Home } from "./Home";
 import type { StoreLinks } from "./StoreButtons";
-import { APP, CHOOSER, GITHUB, type Route, type View, homeOf, routeOf, twinOf } from "./routes";
+import { APP, CHOOSER, GITHUB, type Route, type View, docsOf, homeOf, routeOf, twinOf } from "./routes";
 import { TEXTS } from "./texts";
 
 /** What the build reads from outside: the repo's stars, and the apps' links in the stores. Unknown in development. */
@@ -14,7 +15,11 @@ export interface Built {
   apps: StoreLinks;
 }
 
-const VIEWS: Record<View, (props: { language: Language; built: Built }) => ReactNode> = { home: Home };
+const VIEWS: Record<View, (props: { route: Route; built: Built }) => ReactNode> = {
+  home: ({ route, built }) => <Home language={route.language} built={built} />,
+  docs: DocsIndex,
+  doc: DocView,
+};
 
 export function App({ path, built }: { path: string; built: Built }) {
   if (path === CHOOSER) return <Chooser />;
@@ -23,24 +28,24 @@ export function App({ path, built }: { path: string; built: Built }) {
   const Page = VIEWS[route.view];
   return (
     <Layout route={route} stars={built.stars}>
-      <Page language={route.language} built={built} />
+      <Page route={route} built={built} />
     </Layout>
   );
 }
 
-/** The icon with the name, as the web app draws it; `dark` for a dark surface. */
-function Logo({ dark = false }: { dark?: boolean }) {
+/** The icon with the name, as the web app draws it; `dark` for a dark surface, `compact` for just the icon on a phone. */
+function Logo({ dark = false, compact = false }: { dark?: boolean; compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
       <img src={icon} width={28} height={28} alt="" />
-      <span className={`text-[16px] font-semibold tracking-tight ${dark ? "text-white" : "text-ink"}`}>
+      <span className={`text-[16px] font-semibold tracking-tight ${dark ? "text-white" : "text-ink"} ${compact ? "hidden sm:inline" : ""}`}>
         Open<span className={dark ? "text-white/60" : "text-muted"}>GPS</span>
       </span>
     </span>
   );
 }
 
-const navLink = "rounded-lg px-3 py-2 text-white/75 hover:bg-white/10 hover:text-white";
+const navLink = "rounded-lg px-2 py-2 text-white/75 hover:bg-white/10 hover:text-white sm:px-3";
 
 function Layout({ route, stars, children }: { route: Route; stars: number | null; children: ReactNode }) {
   const t = TEXTS[route.language];
@@ -49,9 +54,14 @@ function Layout({ route, stars, children }: { route: Route; stars: number | null
       <header className="border-b border-white/10 bg-panel">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5">
           <a href={homeOf(route.language)} aria-label={t.nav.home}>
-            <Logo dark />
+            <Logo dark compact />
           </a>
           <nav className="flex items-center gap-1 text-[14px] font-medium">
+            <a href={docsOf(route.language)} className={navLink}>
+              {/* On a phone, short: the whole word does not fit beside the rest. */}
+              <span className="hidden sm:inline">{t.nav.docs}</span>
+              <span className="sm:hidden">Docs</span>
+            </a>
             <LanguageMenu route={route} />
             <a href={GITHUB} aria-label={t.nav.github} title={t.nav.github} className={`${navLink} inline-flex items-center gap-1.5`}>
               <GitHubMark />
@@ -87,6 +97,7 @@ function Footer({ route }: { route: Route }) {
         [t.footer.apps, `${home}#apps`],
         [t.footer.install, `${home}#install`],
         [t.footer.faq, `${home}#faq`],
+        [t.docs.title, docsOf(route.language)],
       ],
     },
     {
