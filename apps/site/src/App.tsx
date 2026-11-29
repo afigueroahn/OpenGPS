@@ -113,7 +113,7 @@ function Footer({ route }: { route: Route }) {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo dark />
-          <p className="mt-4 max-w-[34ch] text-[14px] leading-relaxed text-white/55">{t.footer.license}</p>
+          <p className="mt-4 max-w-[34ch] text-[14px] leading-relaxed text-white/55">{t.footer.tagline}</p>
         </div>
         {columns.map((column) => (
           <nav key={column.title} aria-label={column.title}>

@@ -6,6 +6,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+### Cambiado
+
+- El pie del sitio público dice «Rastreo GPS en vivo», y en inglés «Live GPS tracking» (#216).
+
 ## [0.16.0] - 2026-11-28
 
 ### Agregado
