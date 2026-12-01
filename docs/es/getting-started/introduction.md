@@ -33,3 +33,7 @@ La app para Android está en [Google Play](https://play.google.com/store/apps/de
 ## Idiomas
 
 OpenGPS está en español y en inglés, y cada persona elige el suyo.
+
+## Empezar
+
+Para empezar, [crea una cuenta](./create-account.md) y [agrega el primer GPS](./first-gps.md).

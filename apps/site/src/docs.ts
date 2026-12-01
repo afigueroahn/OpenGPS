@@ -5,7 +5,7 @@ import { LANGUAGES, type Language } from "@opengps/shared";
 import { Marked, type Tokens } from "marked";
 
 /** The menu: each section with its pages, in order. A page's title is its first `#`. */
-export const DOC_SECTIONS = [{ id: "getting-started", pages: ["introduction"] }] as const;
+export const DOC_SECTIONS = [{ id: "getting-started", pages: ["introduction", "create-account", "first-gps"] }] as const;
 
 export type DocSection = (typeof DOC_SECTIONS)[number]["id"];
 export interface DocPage {

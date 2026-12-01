@@ -12,6 +12,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
   es OpenGPS». Se escribe en Markdown en `docs/es/` y `docs/en/`, y el sitio la pasa a HTML al
   compilar con `marked`. El build falla si a una página le falta su versión en el otro idioma.
   La cabecera y el pie del sitio llevan a ella (ADR-0035, #219).
+- La documentación suma, en «Primeros pasos», «Crear una cuenta» y «Agregar el primer GPS»
+  (#221).
 
 ### Cambiado
 
