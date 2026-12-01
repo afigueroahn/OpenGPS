@@ -15,22 +15,22 @@ They are managed in “Administration”, in your account's menu, and then in �
 
 ## The permissions
 
-| Permission | What it allows | Administrator | Operator |
-| --- | --- | --- | --- |
-| Vehicles | Add, edit and delete vehicles, GPS devices and groups. | Yes | Yes |
-| Geofences | Create, edit and delete geofences. | Yes | Yes |
-| Alerts | Create, edit and delete alerts. | Yes | Yes |
-| Sharing | Share a vehicle's location with a link. | Yes | Yes |
-| Commands | Lock and unlock the engine, and turn on recovery mode. | Yes | No |
-| Incidents | Handle and close incidents. | Yes | Yes |
-| Drivers | Manage drivers and assign them to vehicles. | Yes | Yes |
-| Reports | Schedule reports that are sent by email. | Yes | Yes |
-| Users | Invite users and change their permissions. | Yes | No |
-| Activity | View the activity log. | Yes | No |
-| Notifications | Decide who is notified, about what and through which channel. | Yes | No |
-| Integrations | Create API keys, webhooks, automations and sensors, and import data. | Yes | No |
+| Permission | What it allows | Operator |
+| --- | --- | --- |
+| Vehicles | Add, edit and delete vehicles, GPS devices and groups. | Yes |
+| Geofences | Create, edit and delete geofences. | Yes |
+| Alerts | Create, edit and delete alerts. | Yes |
+| Sharing | Share a vehicle's location with a link. | Yes |
+| Commands | Lock and unlock the engine, and turn on recovery mode. | No |
+| Incidents | Handle and close incidents. | Yes |
+| Drivers | Manage drivers and assign them to vehicles. | Yes |
+| Reports | Schedule reports that are sent by email. | Yes |
+| Users | Invite users and change their permissions. | No |
+| Activity | View the activity log. | No |
+| Notifications | Decide who is notified, about what and through which channel. | No |
+| Integrations | Create API keys, webhooks, automations and sensors, and import data. | No |
 
-Module permissions only work if the account has that module.
+The administrator has them all. Module permissions only work if the account has that module.
 
 ## Custom roles
 

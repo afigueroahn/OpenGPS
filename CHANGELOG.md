@@ -22,7 +22,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
   paneles», «Rutas y logística» e «Integraciones» (#241).
 - La documentación suma la sección «Las apps», con «La app para iPhone y Android» (#243).
 - La documentación suma la sección «Administrar una cuenta», con «Usuarios e invitaciones», «Roles y
-  permisos» y «Grupos de vehículos» (#245).
+  permisos» y «Grupos de vehículos» (#245), y luego «La actividad» y «Tu perfil». La tabla de
+  permisos ya cabe en el teléfono (#247).
 
 ### Cambiado
 
