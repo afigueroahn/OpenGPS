@@ -13,6 +13,7 @@ export const DOC_SECTIONS = [
     pages: ["antitheft", "drivers", "diagnostics", "fleet", "maintenance", "fuel", "reports", "routes", "integrations"],
   },
   { id: "apps", pages: ["mobile-app"] },
+  { id: "account", pages: ["users", "roles", "groups"] },
 ] as const;
 
 export type DocSection = (typeof DOC_SECTIONS)[number]["id"];
