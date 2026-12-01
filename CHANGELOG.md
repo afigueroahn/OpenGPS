@@ -18,7 +18,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
   «Compartir la ubicación» (#227), y luego «Las geocercas», «Las alertas y los eventos» y «Los
   avisos» (#229).
 - La documentación suma la sección «Los módulos», con «Antirrobo y comandos», «Conductor» y
-  «Diagnóstico» (#233).
+  «Diagnóstico» (#233), y luego «Flota», «Mantenimiento» y «Combustible» (#239).
 
 ### Cambiado
 
