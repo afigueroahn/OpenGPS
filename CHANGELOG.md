@@ -21,6 +21,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
   «Diagnóstico» (#233), luego «Flota», «Mantenimiento» y «Combustible» (#239), y al final «Reportes y
   paneles», «Rutas y logística» e «Integraciones» (#241).
 - La documentación suma la sección «Las apps», con «La app para iPhone y Android» (#243).
+- La documentación suma la sección «Administrar una cuenta», con «Usuarios e invitaciones», «Roles y
+  permisos» y «Grupos de vehículos» (#245).
 
 ### Cambiado
 
