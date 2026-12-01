@@ -15,22 +15,22 @@ Se manejan en «Administración», en el menú de tu cuenta, y luego en «Roles 
 
 ## Los permisos
 
-| Permiso | Qué permite | Administrador | Operador |
-| --- | --- | --- | --- |
-| Vehículos | Agregar, editar y eliminar vehículos, GPS y grupos. | Sí | Sí |
-| Geocercas | Crear, editar y eliminar geocercas. | Sí | Sí |
-| Alertas | Crear, editar y eliminar alertas. | Sí | Sí |
-| Compartir | Compartir la ubicación de un vehículo con un enlace. | Sí | Sí |
-| Comandos | Bloquear y desbloquear el arranque, y activar el modo recuperación. | Sí | No |
-| Incidentes | Atender y cerrar incidentes. | Sí | Sí |
-| Conductores | Administrar conductores y asignarlos a vehículos. | Sí | Sí |
-| Informes | Programar informes que se envían por correo. | Sí | Sí |
-| Usuarios | Invitar usuarios y cambiar sus permisos. | Sí | No |
-| Actividad | Ver el registro de actividad. | Sí | No |
-| Avisos | Decidir a quién se avisa, de qué y por qué canal. | Sí | No |
-| Integraciones | Crear claves de la API, webhooks, automatizaciones y sensores, e importar datos. | Sí | No |
+| Permiso | Qué permite | Operador |
+| --- | --- | --- |
+| Vehículos | Agregar, editar y eliminar vehículos, GPS y grupos. | Sí |
+| Geocercas | Crear, editar y eliminar geocercas. | Sí |
+| Alertas | Crear, editar y eliminar alertas. | Sí |
+| Compartir | Compartir la ubicación de un vehículo con un enlace. | Sí |
+| Comandos | Bloquear y desbloquear el arranque, y activar el modo recuperación. | No |
+| Incidentes | Atender y cerrar incidentes. | Sí |
+| Conductores | Administrar conductores y asignarlos a vehículos. | Sí |
+| Informes | Programar informes que se envían por correo. | Sí |
+| Usuarios | Invitar usuarios y cambiar sus permisos. | No |
+| Actividad | Ver el registro de actividad. | No |
+| Avisos | Decidir a quién se avisa, de qué y por qué canal. | No |
+| Integraciones | Crear claves de la API, webhooks, automatizaciones y sensores, e importar datos. | No |
 
-Los permisos de los módulos solo sirven si la cuenta tiene ese módulo.
+El administrador los tiene todos. Los permisos de los módulos solo sirven si la cuenta tiene ese módulo.
 
 ## Roles propios
 
