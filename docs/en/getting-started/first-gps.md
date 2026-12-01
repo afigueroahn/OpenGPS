@@ -4,7 +4,7 @@ You need the GPS device, a SIM card with mobile data and a few minutes.
 
 ## Before you start
 
-- **A compatible device.** OpenGPS knows hundreds of models from the most used brands, such as Teltonika, Queclink, Concox, Coban and Suntech.
+- **A compatible device.** OpenGPS knows hundreds of models from the most used brands, such as Teltonika, Queclink, Concox, Coban and Suntech: they are in [Compatible devices](../devices/compatible.md).
 - **A SIM card with data**, active and without a PIN, inside the device, and your carrier's APN at hand.
 - **The device's IMEI or identifier.** It is on its label or on its box. The IMEI has 15 digits.
 
@@ -20,7 +20,7 @@ You need the GPS device, a SIM card with mobile data and a few minutes.
    - on some models, the identifier or turning on sending over data;
    - turn it on.
 
-   It is almost always set with text messages to the SIM's number, with the commands the page shows. They are the usual ones of each brand: if your model uses others, look in its manual for how to change the server and the port.
+   It is almost always set with text messages to the SIM's number, with the commands the page shows. They are the usual ones of each brand: if your model uses others, look in its manual for how to change the server and the port. Each family's steps are also in [Set up the device](../devices/setup.md).
 
    The page does not change how often the device reports: it keeps the interval it has. If you want another one, your model's manual says how to change it.
 5. Connect the device to the vehicle's power and leave it under open sky for a few minutes. When it sends its first position, the page says it is reporting, and you see it on the map.

@@ -24,6 +24,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 - La documentación suma la sección «Administrar una cuenta», con «Usuarios e invitaciones», «Roles y
   permisos» y «Grupos de vehículos» (#245), y luego «La actividad» y «Tu perfil». La tabla de
   permisos ya cabe en el teléfono (#247).
+- La documentación suma la sección «Los equipos GPS», con «Equipos compatibles» y «Configurar el
+  equipo» (#249).
 
 ### Cambiado
 

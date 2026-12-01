@@ -14,6 +14,7 @@ export const DOC_SECTIONS = [
   },
   { id: "apps", pages: ["mobile-app"] },
   { id: "account", pages: ["users", "roles", "groups", "activity", "profile"] },
+  { id: "devices", pages: ["compatible", "setup"] },
 ] as const;
 
 export type DocSection = (typeof DOC_SECTIONS)[number]["id"];
