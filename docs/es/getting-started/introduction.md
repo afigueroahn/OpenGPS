@@ -11,7 +11,7 @@ OpenGPS es una plataforma libre de rastreo GPS vehicular. Te muestra en el mapa 
 ## Dónde usarlo
 
 - **En `app.opengps.dev`:** creas tu cuenta y empiezas, sin instalar nada.
-- **En tu propio servidor:** OpenGPS es software libre, con licencia Apache-2.0, y se instala con Docker. La [guía de instalación](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/README.md) explica las cinco formas de hacerlo.
+- **En tu propio servidor:** OpenGPS es software libre, con licencia Apache-2.0, y se instala con Docker. La [guía de instalación](../install/before.md) explica las cinco formas de hacerlo.
 
 ## Qué trae
 

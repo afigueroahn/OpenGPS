@@ -28,7 +28,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
   equipo» (#249).
 - La guía de instalación empieza a mudarse a la documentación, en español e inglés: «Antes de
   instalar», «Preparar el servidor» y «Las variables» (#251), y luego «Las formas de instalar» y
-  «Después de instalar» (#253). `deploy/README.md` enlaza a ellas.
+  «Después de instalar» (#253), y al final «Actualizar», «Copias y restaurar», «Mudar una
+  instalación» y «Si algo no funciona» (#255). `deploy/README.md` queda como una página corta que
+  lleva a la guía. El sitio, la consola (Actualizaciones), el `README.md` y el AGENTS.md apuntan a
+  la documentación.
 
 ### Cambiado
 

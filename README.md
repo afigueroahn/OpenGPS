@@ -14,7 +14,7 @@ Todo se guarda en PostgreSQL, con TimescaleDB para el historial de posiciones.
 
 | Documento | Contenido |
 |---|---|
-| [deploy/README.md](deploy/README.md) | Instalarla en un servidor, de la forma que le convenga: sus variables, actualizarla, restaurar una copia y mudarla |
+| [docs/es/install/](docs/es/install/before.md) | Instalarla en un servidor, de la forma que le convenga: sus variables, actualizarla, restaurar una copia y mudarla. En inglés, en [docs/en/install/](docs/en/install/before.md) |
 | [docs/API.md](docs/API.md) | Contrato de la API para la web y las apps |
 | [docs/adr/](docs/adr/) | Las decisiones de arquitectura, una por archivo |
 | [AGENTS.md](AGENTS.md) y [CONTRIBUTING.md](CONTRIBUTING.md) | La forma de trabajo y cómo contribuir |
@@ -205,7 +205,7 @@ Para probar sin equipos, la plataforma trae un simulador en **Administración �
 
 ## Despliegue
 
-Se instala con Docker, desde la carpeta `deploy/`, que trae una carpeta por cada forma de hacerlo: en un puerto del servidor, con Caddy, con un túnel de Cloudflare, con Dokploy o con Coolify. El paso a paso, desde un servidor recién creado, está en [deploy/README.md](deploy/README.md).
+Se instala con Docker, desde la carpeta `deploy/`, que trae una carpeta por cada forma de hacerlo: en un puerto del servidor, con Caddy, con un túnel de Cloudflare, con Dokploy o con Coolify. El paso a paso, desde un servidor recién creado, está en [la guía de instalación](docs/es/install/before.md) ([en inglés](docs/en/install/before.md)).
 
 ## Licencia
 

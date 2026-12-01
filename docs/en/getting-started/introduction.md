@@ -11,7 +11,7 @@ OpenGPS is a free and open vehicle GPS tracking platform. It shows you on the ma
 ## Where to use it
 
 - **At `app.opengps.dev`:** you create your account and start, with nothing to install.
-- **On your own server:** OpenGPS is free software, licensed under Apache-2.0, and it installs with Docker. The [installation guide](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/README.md), in Spanish for now, explains the five ways to do it.
+- **On your own server:** OpenGPS is free software, licensed under Apache-2.0, and it installs with Docker. The [installation guide](../install/before.md) explains the five ways to do it.
 
 ## What it comes with
 
