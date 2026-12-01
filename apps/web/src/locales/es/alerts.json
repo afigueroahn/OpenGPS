@@ -8,7 +8,7 @@
   "empty": "No hay alertas. Crea una para enterarte cuando pase algo con tus vehículos.",
   "switchOn": "{{name}}: encendida",
   "switchOff": "{{name}}: apagada",
-  "footnote": "Todas las alertas avisan en la plataforma. Las que llevan un sobre también llegan por correo a quienes ven ese vehículo.",
+  "footnote": "Todas las alertas avisan en la plataforma. Los mensajes fuera de ella (correo, SMS o personalizado), y a quién llegan, se configuran en <admin>Administración → Notificaciones</admin>.",
   "summary": {
     "someGeofence": "una geocerca",
     "speeding": "Más de {{limit}} km/h",

@@ -8,7 +8,7 @@
   "empty": "No alerts. Create one to find out when something happens with your vehicles.",
   "switchOn": "{{name}}: on",
   "switchOff": "{{name}}: off",
-  "footnote": "Every alert shows up in the platform. Those with an envelope also go by email to whoever sees that vehicle.",
+  "footnote": "Every alert shows up in the platform. Messages outside it (email, SMS or custom), and who gets them, are set up in <admin>Administration → Notifications</admin>.",
   "summary": {
     "someGeofence": "a geofence",
     "speeding": "Over {{limit}} km/h",

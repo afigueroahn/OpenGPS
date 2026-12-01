@@ -22,6 +22,14 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 - El pie del sitio público dice «Rastreo GPS en vivo», y en inglés «Live GPS tracking» (#216).
 
+### Corregido
+
+- En la web, la nota bajo la lista de Alertas decía que las que llevan un sobre también llegan
+  por correo, pero la lista no muestra ningún sobre y una alerta no manda correos por sí sola.
+  Ahora dice que todas avisan en la plataforma y que los mensajes fuera de ella (correo, SMS o
+  personalizado), y a quién llegan, se configuran en Administración → Notificaciones, con un
+  enlace a esa sección (#231).
+
 ### Seguridad
 
 - `cross-spawn` sube a 7.1.2, que corrige la ejecución de comandos al lanzar archivos `.bat` en

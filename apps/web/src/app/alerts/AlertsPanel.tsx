@@ -66,6 +66,9 @@ type Screen = { view: "list" } | { view: "types" } | { view: "edit"; type: Alert
 
 const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 
+/** Where the account decides who hears of its alerts outside the platform, and through which channel. */
+const toNotifications = { admin: <Link to="/admin/notifications" className="font-semibold text-signal hover:underline" /> };
+
 /** What the server stores, with the starting values for each type. */
 function blank(type: AlertType): AlertRuleInput {
   const base = { name: i18n.t(`shared.alertType.${type}`), schedule: null, vehicleIds: null, groupIds: null, active: true, zone: zone() };
@@ -217,7 +220,7 @@ export function AlertsPanel(props: Props) {
             {toggle.isError && <p className="mx-2 mt-3 text-[13px] text-coral">{errorText(toggle.error)}</p>}
             {list.length > 0 && (
               <p className="mx-2 mt-4 text-[12.5px] leading-relaxed text-white/45">
-                {t("alerts.footnote")}
+                <Trans i18nKey="alerts.footnote" components={toNotifications} />
               </p>
             )}
           </div>
@@ -424,10 +427,7 @@ function Editor(props: Props & { type: AlertType; alert: AlertRule | null; onClo
         </fieldset>
 
         <p className="rounded-[12px] bg-ink-2 px-4 py-3 text-[13px] leading-snug text-white/60">
-          <Trans
-            i18nKey="alerts.editor.whoIsNotified"
-            components={{ admin: <Link to="/admin/notifications" className="font-semibold text-signal hover:underline" /> }}
-          />
+          <Trans i18nKey="alerts.editor.whoIsNotified" components={toNotifications} />
         </p>
 
         {save.isError && <p className="rounded-[12px] bg-danger/20 px-4 py-3 text-sm text-blush">{errorText(save.error)}</p>}
