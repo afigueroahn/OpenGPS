@@ -35,3 +35,5 @@ El GPS tiene un plazo para enviar su primer reporte, y la página te dice cuánt
 ## Desde la app
 
 La app para iPhone y Android también agrega GPS, con los mismos pasos.
+
+Con el GPS reportando, sigue con [el mapa en vivo](../using/live-map.md).
