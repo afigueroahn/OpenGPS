@@ -19,7 +19,10 @@ export const DOC_SECTIONS = [
     id: "install",
     pages: ["before", "server", "variables", "methods", "after", "update", "backups", "migrate", "troubleshooting"],
   },
-  { id: "platform", pages: ["accounts", "settings", "sign-in"] },
+  {
+    id: "platform",
+    pages: ["accounts", "settings", "sign-in", "channels", "system-notifications", "backups", "simulator"],
+  },
 ] as const;
 
 export type DocSection = (typeof DOC_SECTIONS)[number]["id"];

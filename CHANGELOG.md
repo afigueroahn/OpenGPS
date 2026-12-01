@@ -33,7 +33,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
   lleva a la guía. El sitio, la consola (Actualizaciones), el `README.md` y el AGENTS.md apuntan a
   la documentación.
 - La documentación suma la sección «Administrar la plataforma», con «Las cuentas», «Los ajustes» y
-  «El inicio de sesión» (#257).
+  «El inicio de sesión» (#257), y luego «Los canales de aviso», «Los avisos del sistema»,
+  «Almacenamiento, copias y actualizaciones» y «El simulador y los registros» (#259).
 
 ### Cambiado
 
