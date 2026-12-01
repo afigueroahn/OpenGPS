@@ -35,3 +35,5 @@ The GPS has a time limit to send its first report, and the page tells you how ma
 ## From the app
 
 The iPhone and Android app also adds GPS devices, with the same steps.
+
+With the GPS reporting, go on to [the live map](../using/live-map.md).
