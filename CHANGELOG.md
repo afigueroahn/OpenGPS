@@ -17,6 +17,11 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 - El pie del sitio público dice «Rastreo GPS en vivo», y en inglés «Live GPS tracking» (#216).
 
+### Seguridad
+
+- `cross-spawn` sube a 7.1.2, que corrige la ejecución de comandos al lanzar archivos `.bat` en
+  Windows (GHSA-ghv9-86vm-4v8m). Solo lo usan las herramientas de la app móvil (#225).
+
 ## [0.16.0] - 2026-11-28
 
 ### Agregado
