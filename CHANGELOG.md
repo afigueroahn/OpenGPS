@@ -27,7 +27,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 - La documentación suma la sección «Los equipos GPS», con «Equipos compatibles» y «Configurar el
   equipo» (#249).
 - La guía de instalación empieza a mudarse a la documentación, en español e inglés: «Antes de
-  instalar», «Preparar el servidor» y «Las variables». `deploy/README.md` enlaza a ellas (#251).
+  instalar», «Preparar el servidor» y «Las variables» (#251), y luego «Las formas de instalar» y
+  «Después de instalar» (#253). `deploy/README.md` enlaza a ellas.
 
 ### Cambiado
 

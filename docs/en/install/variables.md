@@ -25,4 +25,4 @@ The optional ones:
 | `CLOUDFLARE_TUNNEL_TOKEN` | | `cloudflare/` only, and required there: the tunnel's token |
 | `POSTGRES_TUNE_MEMORY`, `TRACCAR_JAVA_OPTS` | | For servers with 2 GB or less: `768MB` and `-Xmx320m` |
 
-Everything else is set up from the platform's console, with the first account (see [Set up from the console](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/README.md#configurar-desde-la-consola), still in Spanish until it moves here).
+Everything else is set up from the platform's console, with the first account (see [Set up from the console](./after.md#set-up-from-the-console)).
