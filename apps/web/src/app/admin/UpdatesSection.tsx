@@ -1,7 +1,7 @@
 // Updates: the version this installation runs against the latest release on
 // GitHub, what it brings, and installing it (ADR-0004). Only for whoever
 // administers the platform.
-import type { UpdateStatus } from "@opengps/shared";
+import { type Language, PROJECT_SITE, type UpdateStatus } from "@opengps/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ExternalLink } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { Button, Notice, Spinner } from "../../components/ui";
 import { checkUpdates, installUpdate } from "../../lib/api";
 import { formatDateTime, timeAgo } from "../../lib/format";
+import { currentLanguage } from "../../lib/i18n";
 import { useConfig, useNow } from "../../lib/session";
 import { UPDATES_KEY, installing, useUpdates } from "../../lib/updates";
 import { Card } from "../reports/kit";
@@ -24,8 +25,14 @@ const justInstalled = (updates: UpdateStatus, now: number) => {
   return last?.state === "ok" && last.version === updates.current && now - Date.parse(last.at) < JUST_INSTALLED_MS ? last : null;
 };
 
-/** Where the install guide explains how to install a new version. */
-const GUIDE = "https://github.com/afigueroahn/OpenGPS/blob/main/deploy/README.md#instalar-una-versión-nueva";
+/**
+ * Where the install guide explains how to install a new version, in each language (ADR-0031). Versions
+ * installed before link to deploy/README.md#instalar-una-versión-nueva, which keeps that heading and leads here.
+ */
+const GUIDE: Record<Language, string> = {
+  es: `${PROJECT_SITE}/es/docs/install/update/#instalar-una-version-nueva`,
+  en: `${PROJECT_SITE}/en/docs/install/update/#install-a-new-version`,
+};
 
 function Status({ updates }: { updates: UpdateStatus }) {
   const { t } = useTranslation();
@@ -42,7 +49,7 @@ function Status({ updates }: { updates: UpdateStatus }) {
         {updates.install.mode !== "console" && (
           <>
             {" "}
-            <a href={GUIDE} target="_blank" rel="noreferrer" className="font-semibold underline">
+            <a href={GUIDE[currentLanguage()]} target="_blank" rel="noreferrer" className="font-semibold underline">
               {t("admin.updates.howTo")}
             </a>
           </>

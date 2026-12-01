@@ -17,7 +17,7 @@ import mapEs from "./screens/es/map.jpg";
 import securityEs from "./screens/es/security.jpg";
 import vehiclesEs from "./screens/es/vehicles.jpg";
 import type { Built } from "./App";
-import { APP, INSTALL_GUIDE } from "./routes";
+import { APP, installGuide } from "./routes";
 import { StoreButtons } from "./StoreButtons";
 import { TEXTS } from "./texts";
 
@@ -67,7 +67,7 @@ export function Home({ language, built }: { language: Language; built: Built }) 
               <a href={`${APP}/signup`} className="inline-flex h-12 items-center rounded-[10px] bg-signal px-5 text-[15px] font-semibold text-ink hover:bg-mint">
                 {t.signUp}
               </a>
-              <a href={INSTALL_GUIDE} className="inline-flex h-12 items-center rounded-[10px] border border-white/20 px-5 text-[15px] font-semibold text-white hover:bg-white/10">
+              <a href={installGuide(language)} className="inline-flex h-12 items-center rounded-[10px] border border-white/20 px-5 text-[15px] font-semibold text-white hover:bg-white/10">
                 {t.install}
               </a>
             </div>
@@ -214,7 +214,7 @@ export function Home({ language, built }: { language: Language; built: Built }) 
                 </li>
               ))}
             </ul>
-            <a href={INSTALL_GUIDE} className="mt-9 inline-flex h-12 items-center rounded-[10px] bg-white px-5 text-[15px] font-semibold text-ink hover:bg-white/90">
+            <a href={installGuide(language)} className="mt-9 inline-flex h-12 items-center rounded-[10px] bg-white px-5 text-[15px] font-semibold text-ink hover:bg-white/90">
               {t.installGuide}
             </a>
           </div>
@@ -261,7 +261,7 @@ export function Home({ language, built }: { language: Language; built: Built }) 
             <a href={`${APP}/signup`} className="inline-flex h-12 items-center rounded-[10px] bg-signal px-5 text-[15px] font-semibold text-ink hover:bg-mint">
               {t.signUp}
             </a>
-            <a href={INSTALL_GUIDE} className="inline-flex h-12 items-center rounded-[10px] border border-white/20 px-5 text-[15px] font-semibold text-white hover:bg-white/10">
+            <a href={installGuide(language)} className="inline-flex h-12 items-center rounded-[10px] border border-white/20 px-5 text-[15px] font-semibold text-white hover:bg-white/10">
               {t.install}
             </a>
           </div>

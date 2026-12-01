@@ -353,7 +353,8 @@ Supported installation methods:
 - Dokploy.
 - Coolify.
 
-Follow deploy/README.md and approved ADRs.
+Follow the installation guide (docs/es/install/ and
+docs/en/install/) and approved ADRs.
 
 Preserve the existing service architecture:
 
@@ -446,7 +447,9 @@ Maintain:
 - docs/adr/: architectural decisions.
 - docs/en/: English documentation.
 - docs/es/: Spanish documentation.
-- deploy/README.md: installation and operations.
+- docs/es/install/ and docs/en/install/: installation
+  and operations. deploy/README.md only points to them,
+  and keeps the heading the console links to.
 - CHANGELOG.md: version history.
 
 Update documentation in the same pull request
