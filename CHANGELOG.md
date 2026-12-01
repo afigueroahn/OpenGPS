@@ -26,6 +26,9 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 - En teléfonos y tabletas (por debajo de 1024 px), el menú de la documentación llega plegado:
   muestra la sección y el título de la página, y se abre al tocarlo. Antes iba completo encima del
   artículo. En escritorio sigue abierto al lado. Es un `<details>`, sin JavaScript (#235).
+- En escritorio, cuando el menú de la documentación es más alto que la ventana, se desplaza por
+  sí solo, y sus últimos enlaces se alcanzan sin bajar hasta el final de la página. Sigue fijo al
+  lado del artículo, sin JavaScript (#237).
 
 ### Corregido
 

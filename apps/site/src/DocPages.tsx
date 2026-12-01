@@ -39,7 +39,13 @@ export function DocView({ route }: { route: Route }) {
   if (!doc) return null;
   return (
     <div className="mx-auto grid max-w-6xl gap-6 px-5 py-12 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-10 lg:py-16">
-      <nav aria-label={t.title} className="self-start text-[14.5px] lg:sticky lg:top-8">
+      {/*
+        On a desktop the menu stays beside the page as it scrolls, and when it is taller than the
+        window, it scrolls on its own, 2rem from both edges of the window. Its 4px of padding keep
+        the focus ring of its links from being cut off; the negative margin and top-7 put its links
+        where they would be without that padding.
+      */}
+      <nav aria-label={t.title} className="self-start text-[14.5px] lg:sticky lg:top-7 lg:-m-1 lg:max-h-[calc(100dvh-(--spacing(14)))] lg:overflow-y-auto lg:p-1">
         {/*
           A <details>, so that it opens without JavaScript. On a phone it comes closed, saying where
           the reader is, so the page is not pushed below every link. On a desktop it is always open
