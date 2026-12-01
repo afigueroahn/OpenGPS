@@ -23,6 +23,9 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 ### Cambiado
 
 - El pie del sitio público dice «Rastreo GPS en vivo», y en inglés «Live GPS tracking» (#216).
+- En teléfonos y tabletas (por debajo de 1024 px), el menú de la documentación llega plegado:
+  muestra la sección y el título de la página, y se abre al tocarlo. Antes iba completo encima del
+  artículo. En escritorio sigue abierto al lado. Es un `<details>`, sin JavaScript (#235).
 
 ### Corregido
 
