@@ -48,7 +48,7 @@ From the panel you open [the history](./history.md) and [share the location](./s
 
 With parked mode, the platform lets you know if the vehicle moves from where it is. Whoever can manage the vehicles turns it on in the panel.
 
-The notice comes from the “Movement while parked” alert, which every account has from the start and which goes off when the vehicle moves 150 meters away. The distance is changed in that alert.
+The notice comes from the “Movement while parked” [alert](./alerts.md), which every account has from the start and which goes off when the vehicle moves 150 meters away. The distance is changed in that alert.
 
 ## On a phone
 

@@ -15,7 +15,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 - La documentación suma, en «Primeros pasos», «Crear una cuenta» y «Agregar el primer GPS»
   (#221).
 - La documentación suma la sección «Usar la plataforma», con «El mapa en vivo», «El historial» y
-  «Compartir la ubicación» (#227).
+  «Compartir la ubicación» (#227), y luego «Las geocercas», «Las alertas y los eventos» y «Los
+  avisos» (#229).
 
 ### Cambiado
 

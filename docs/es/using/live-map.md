@@ -48,7 +48,7 @@ Desde el panel abres [el historial](./history.md) y [compartes la ubicación](./
 
 Con el modo estacionado, la plataforma te avisa si el vehículo se mueve de donde está. Lo activa en el panel quien puede administrar los vehículos.
 
-El aviso sale de la alerta «Movimiento estando estacionado», que cada cuenta trae de fábrica y que avisa cuando el vehículo se aleja 150 metros. La distancia se cambia en esa alerta.
+El aviso sale de [la alerta](./alerts.md) «Movimiento estando estacionado», que cada cuenta trae de fábrica y que avisa cuando el vehículo se aleja 150 metros. La distancia se cambia en esa alerta.
 
 ## En el teléfono
 
