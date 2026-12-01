@@ -1,6 +1,7 @@
 // The documentation's index and each of its pages (ADR-0031): the menu of sections on one
 // side, the page on the other. The page's HTML comes from its Markdown (docs.ts).
 import type { Language } from "@opengps/shared";
+import { ChevronDown } from "lucide-react";
 import { DOC_SECTIONS, type DocPage, DOCS, docOf, docPath, docSource } from "./docs";
 import { GITHUB, type Route, docsOf } from "./routes";
 import { TEXTS } from "./texts";
@@ -37,28 +38,45 @@ export function DocView({ route }: { route: Route }) {
   const doc = route.doc && docOf(route.language, route.doc.section, route.doc.page);
   if (!doc) return null;
   return (
-    <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-[230px_minmax(0,1fr)] lg:py-16">
+    <div className="mx-auto grid max-w-6xl gap-6 px-5 py-12 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-10 lg:py-16">
       <nav aria-label={t.title} className="self-start text-[14.5px] lg:sticky lg:top-8">
-        <a href={docsOf(route.language)} className="text-[12.5px] font-semibold uppercase tracking-wider text-muted hover:text-ink">
-          {t.title}
-        </a>
-        {DOC_SECTIONS.map((section) => (
-          <div key={section.id} className="mt-5">
-            <h2 className="px-3 text-[13.5px] font-semibold text-ink">{t.sections[section.id]}</h2>
-            <ul className="mt-1.5 space-y-0.5">
-              {pagesOf(route.language, section.id).map((page) => {
-                const current = page.section === doc.section && page.page === doc.page;
-                return (
-                  <li key={page.page}>
-                    <a href={docPath(route.language, page.section, page.page)} aria-current={current ? "page" : undefined} className={`block rounded-lg px-3 py-1.5 ${current ? "bg-canvas font-semibold text-ink" : "text-ink-3 hover:text-ink"}`}>
-                      {page.title}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+        {/*
+          A <details>, so that it opens without JavaScript. On a phone it comes closed, saying where
+          the reader is, so the page is not pushed below every link. On a desktop it is always open
+          beside the page, without its button: where a browser cannot show the content of a closed
+          <details> (::details-content), the button stays, and the menu still opens.
+        */}
+        <details className="group lg:details-content:block lg:details-content:[content-visibility:visible]">
+          <summary className="flex cursor-pointer list-none items-center gap-3 rounded-card border border-line px-4 py-3 hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:supports-[selector(::details-content)]:hidden [&::-webkit-details-marker]:hidden">
+            <span className="min-w-0 flex-1">
+              <span className="block text-[12.5px] font-semibold uppercase tracking-wider text-muted">{t.sections[doc.section]}</span>
+              <span className="mt-0.5 block font-semibold text-ink">{doc.title}</span>
+            </span>
+            <ChevronDown size={20} aria-hidden="true" className="shrink-0 text-muted transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="mt-5 lg:mt-0">
+            <a href={docsOf(route.language)} className="text-[12.5px] font-semibold uppercase tracking-wider text-muted hover:text-ink">
+              {t.title}
+            </a>
+            {DOC_SECTIONS.map((section) => (
+              <div key={section.id} className="mt-5">
+                <h2 className="px-3 text-[13.5px] font-semibold text-ink">{t.sections[section.id]}</h2>
+                <ul className="mt-1.5 space-y-0.5">
+                  {pagesOf(route.language, section.id).map((page) => {
+                    const current = page.section === doc.section && page.page === doc.page;
+                    return (
+                      <li key={page.page}>
+                        <a href={docPath(route.language, page.section, page.page)} aria-current={current ? "page" : undefined} className={`block rounded-lg px-3 py-1.5 ${current ? "bg-canvas font-semibold text-ink" : "text-ink-3 hover:text-ink"}`}>
+                          {page.title}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </div>
-        ))}
+        </details>
       </nav>
       <article className="doc min-w-0 max-w-[72ch]">
         <h1>{doc.title}</h1>
