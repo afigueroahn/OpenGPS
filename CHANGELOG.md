@@ -20,6 +20,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 - La documentación suma la sección «Los módulos», con «Antirrobo y comandos», «Conductor» y
   «Diagnóstico» (#233), luego «Flota», «Mantenimiento» y «Combustible» (#239), y al final «Reportes y
   paneles», «Rutas y logística» e «Integraciones» (#241).
+- La documentación suma la sección «Las apps», con «La app para iPhone y Android» (#243).
 
 ### Cambiado
 

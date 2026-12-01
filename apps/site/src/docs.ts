@@ -12,6 +12,7 @@ export const DOC_SECTIONS = [
     id: "modules",
     pages: ["antitheft", "drivers", "diagnostics", "fleet", "maintenance", "fuel", "reports", "routes", "integrations"],
   },
+  { id: "apps", pages: ["mobile-app"] },
 ] as const;
 
 export type DocSection = (typeof DOC_SECTIONS)[number]["id"];

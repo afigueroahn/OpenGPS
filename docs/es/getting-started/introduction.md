@@ -28,7 +28,7 @@ Además hay nueve módulos opcionales: antirrobo y comandos, conductor, diagnós
 
 ## La app
 
-La app para Android está en [Google Play](https://play.google.com/store/apps/details?id=dev.opengps.app). La de iPhone llegará a la App Store. Las dos sirven con `app.opengps.dev` y con cualquier instalación propia: al abrirlas, eliges a qué plataforma conectarte.
+La app para Android está en [Google Play](https://play.google.com/store/apps/details?id=dev.opengps.app). La de iPhone llegará a la App Store. Las dos sirven con `app.opengps.dev` y con cualquier instalación propia: al abrirlas, eliges a qué plataforma conectarte. Lo que hace está en [la app para iPhone y Android](../apps/mobile-app.md).
 
 ## Idiomas
 
