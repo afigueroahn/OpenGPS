@@ -28,7 +28,7 @@ There are also nine optional modules: anti-theft and commands, driver, diagnosti
 
 ## The app
 
-The Android app is on [Google Play](https://play.google.com/store/apps/details?id=dev.opengps.app). The iPhone one will come to the App Store. Both work with `app.opengps.dev` and with any installation of your own: when you open them, you choose which platform to connect to.
+The Android app is on [Google Play](https://play.google.com/store/apps/details?id=dev.opengps.app). The iPhone one will come to the App Store. Both work with `app.opengps.dev` and with any installation of your own: when you open them, you choose which platform to connect to. What it does is in [the iPhone and Android app](../apps/mobile-app.md).
 
 ## Languages
 
