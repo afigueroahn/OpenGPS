@@ -6,6 +6,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+## [0.17.0] - 2026-12-01
+
 ### Agregado
 
 - El sitio público tiene documentación, en `/es/docs/` y `/en/docs/`: un índice y, por ahora, «Qué
