@@ -8,6 +8,7 @@ import { Marked, type Tokens } from "marked";
 export const DOC_SECTIONS = [
   { id: "getting-started", pages: ["introduction", "create-account", "first-gps"] },
   { id: "using", pages: ["live-map", "history", "share-location", "geofences", "alerts", "notifications"] },
+  { id: "modules", pages: ["antitheft", "drivers", "diagnostics"] },
 ] as const;
 
 export type DocSection = (typeof DOC_SECTIONS)[number]["id"];
