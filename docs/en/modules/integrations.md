@@ -14,7 +14,7 @@ The API lets another system query your account. Each system has its own key, so 
 2. Check “Can also write” if it should create dispatches and record fill-ups. Unchecked, the key only queries.
 3. Copy the key right then: it is not shown again. If you lose it, create another one.
 
-With it you can ask for the vehicles with their last position, odometer and engine hours; the positions and trips of a period; events and alerts; geofences and groups; and what the account's modules hold. Each key allows 120 requests per minute, and an account can have up to 20. The tab shows an example and a link to the full description in OpenAPI format, which Postman, n8n, Make and code generators read.
+With it you can ask for the vehicles with their last position, odometer and engine hours; the positions and trips of a period; events and alerts; geofences and groups; and what the account's modules hold. Each key allows 120 requests per minute, and an account can have up to 20. The tab shows an example and a link to the full description in OpenAPI format, which Postman, n8n, Make and code generators read. How to use it, route by route, is in [Public API](../api/public-api.md).
 
 Removing a key makes it stop working right away.
 
@@ -28,7 +28,7 @@ A webhook tells another system the moment something happens in your account, wit
 
 Each notice is a POST with the event in JSON, signed with a secret that is shown only once. The other system uses it to check that the notice comes from the platform; the tab has an example in Node.js. If it answers with a 2xx code, the notice counts as delivered. If not, it is retried after one minute, after 5 and 30 minutes, and after 2 and 6 hours.
 
-“Send a test” sends a sample notice, “Latest deliveries” shows how each one went, and “New secret” changes the secret. An account can have up to 20 webhooks.
+“Send a test” sends a sample notice, “Latest deliveries” shows how each one went, and “New secret” changes the secret. What arrives and how to check the signature is in [Webhooks](../api/webhooks.md). An account can have up to 20 webhooks.
 
 ## Automations
 

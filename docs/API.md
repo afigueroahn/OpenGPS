@@ -339,11 +339,11 @@ Solo existen para las cuentas con el módulo I. Administrarlo pide el permiso `i
 
 #### Cómo llega un webhook
 
-Un `POST` con cuerpo JSON `{ id, type, label, createdAt, event }` y estas cabeceras: `X-OpenGPS-Event` (el tipo), `X-OpenGPS-Delivery` (el número del envío), `X-OpenGPS-Timestamp` y `X-OpenGPS-Signature: t=<segundos>,v1=<firma>`. La firma es el HMAC-SHA256, en hexadecimal, de `<segundos>.<cuerpo>` con el secreto del webhook. Una respuesta 2xx lo da por entregado; cualquier otra cosa se reintenta al minuto, a los 5 y 30 minutos, a las 2 y a las 6 horas. En el servidor de producción solo se envía por HTTPS y nunca a direcciones internas.
+Lo que llega en cada aviso, sus cabeceras, cómo se comprueba la firma y los reintentos están en [Los webhooks](es/api/webhooks.md) ([en inglés](en/api/webhooks.md)).
 
 #### API pública · `/api/v1`
 
-La usa otro sistema con una clave de la cuenta (`Authorization: Bearer gps_…`), sin sesión. Cada clave admite 120 consultas por minuto (`X-RateLimit-*`, y 429 con `Retry-After` al pasarse). Su descripción completa, en formato OpenAPI, está en `/api/v1/openapi.json`.
+La usa otro sistema con una clave de la cuenta (`Authorization: Bearer gps_…`), sin sesión. Cómo se usa (la clave, el tope de 120 consultas por minuto, los errores y los eventos sin repetir) está en [La API pública](es/api/public-api.md) ([en inglés](en/api/public-api.md)), y su descripción completa, en formato OpenAPI, en `/api/v1/openapi.json`.
 
 | Ruta | Clave | Envía | Devuelve |
 |---|---|---|---|

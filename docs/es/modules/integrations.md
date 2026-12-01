@@ -14,7 +14,7 @@ La API deja que otro sistema consulte tu cuenta. Cada sistema lleva su propia cl
 2. Marca «También puede anotar» si debe crear despachos y anotar abastecimientos. Sin marcar, la clave solo consulta.
 3. Copia la clave en ese momento: no se vuelve a mostrar. Si la pierdes, crea otra.
 
-Con ella se piden los vehículos con su última posición, odómetro y horas de motor; las posiciones y los viajes de un periodo; los eventos y las alertas; las geocercas y los grupos; y lo de los módulos que tenga la cuenta. Cada clave admite 120 consultas por minuto, y una cuenta puede tener hasta 20. La pestaña muestra un ejemplo y un enlace a la descripción completa en formato OpenAPI, que leen Postman, n8n, Make y los generadores de código.
+Con ella se piden los vehículos con su última posición, odómetro y horas de motor; las posiciones y los viajes de un periodo; los eventos y las alertas; las geocercas y los grupos; y lo de los módulos que tenga la cuenta. Cada clave admite 120 consultas por minuto, y una cuenta puede tener hasta 20. La pestaña muestra un ejemplo y un enlace a la descripción completa en formato OpenAPI, que leen Postman, n8n, Make y los generadores de código. Cómo se usa, ruta por ruta, está en [La API pública](../api/public-api.md).
 
 Quitar una clave la deja sin servir en el acto.
 
@@ -28,7 +28,7 @@ Un webhook le avisa a otro sistema en el momento en que pasa algo en tu cuenta, 
 
 Cada aviso es un POST con el evento en JSON, firmado con un secreto que se muestra una sola vez. El otro sistema lo usa para comprobar que el aviso es de la plataforma; la pestaña trae un ejemplo en Node.js. Si responde con un código 2xx, el aviso se da por entregado. Si no, se reintenta al minuto, a los 5 y a los 30 minutos, y a las 2 y a las 6 horas.
 
-«Enviar una prueba» manda un aviso de ejemplo, «Últimos envíos» muestra cómo salió cada uno, y «Secreto nuevo» cambia el secreto. Una cuenta puede tener hasta 20 webhooks.
+«Enviar una prueba» manda un aviso de ejemplo, «Últimos envíos» muestra cómo salió cada uno, y «Secreto nuevo» cambia el secreto. Qué llega y cómo se comprueba la firma está en [Los webhooks](../api/webhooks.md). Una cuenta puede tener hasta 20 webhooks.
 
 ## Automatizaciones
 

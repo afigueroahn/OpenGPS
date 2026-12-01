@@ -35,6 +35,9 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 - La documentación suma la sección «Administrar la plataforma», con «Las cuentas», «Los ajustes» y
   «El inicio de sesión» (#257), y luego «Los canales de aviso», «Los avisos del sistema»,
   «Almacenamiento, copias y actualizaciones» y «El simulador y los registros» (#259).
+- La documentación suma la sección «La API pública», con «La API pública» y «Los webhooks», en
+  español e inglés. `docs/API.md` sigue siendo el contrato, con la lista de sus rutas, y lleva a
+  ellas para lo demás (#261).
 
 ### Cambiado
 
