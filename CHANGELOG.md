@@ -32,6 +32,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
   instalación» y «Si algo no funciona» (#255). `deploy/README.md` queda como una página corta que
   lleva a la guía. El sitio, la consola (Actualizaciones), el `README.md` y el AGENTS.md apuntan a
   la documentación.
+- La documentación suma la sección «Administrar la plataforma», con «Las cuentas», «Los ajustes» y
+  «El inicio de sesión» (#257).
 
 ### Cambiado
 

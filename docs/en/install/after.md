@@ -8,7 +8,7 @@ With the platform running, create the first account, set it up from the console 
 
 ## Set up from the console
 
-On the web, your profile's menu → **Administration**, **System** group:
+On the web, your profile's menu → **Administration**, **System** group. Each screen is explained in [Running the platform](../platform/accounts.md).
 
 1. **Notification channels → Email:** the outgoing mail server (server, port, security, user, password and sender). Test it with “Send test”. The sender should be from a domain whose email has SPF and DKIM, or the messages land in spam. If you have Twilio, enter its details; if you have another system (for example an SMS gateway), set it up in Custom.
 2. **Settings:**

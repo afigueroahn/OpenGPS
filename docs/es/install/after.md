@@ -8,7 +8,7 @@ Con la plataforma en marcha, crea la primera cuenta, configúrala desde la conso
 
 ## Configurar desde la consola
 
-En la web, menú de tu perfil → **Administración**, grupo **Sistema**:
+En la web, menú de tu perfil → **Administración**, grupo **Sistema**. Cada pantalla está explicada en [Administrar la plataforma](../platform/accounts.md).
 
 1. **Canales de aviso → Correo:** el servidor de correo saliente (servidor, puerto, seguridad, usuario, contraseña y remitente). Pruébalo con «Enviar prueba». El remitente conviene que sea de un dominio cuyo correo tenga SPF y DKIM, o los mensajes caen en no deseado. Si tienes Twilio, escribe sus datos; si tienes otro sistema (por ejemplo una pasarela de SMS), configúralo en Personalizado.
 2. **Ajustes:**

@@ -106,7 +106,7 @@ const es = {
   docs: {
     title: "Documentación",
     lead: "Cómo usar OpenGPS, sus módulos y sus apps, y cómo instalarlo en tu propio servidor.",
-    sections: { "getting-started": "Primeros pasos", using: "Usar la plataforma", modules: "Los módulos", apps: "Las apps", account: "Administrar una cuenta", devices: "Los equipos GPS", install: "Instalar en un servidor propio" },
+    sections: { "getting-started": "Primeros pasos", using: "Usar la plataforma", modules: "Los módulos", apps: "Las apps", account: "Administrar una cuenta", devices: "Los equipos GPS", install: "Instalar en un servidor propio", platform: "Administrar la plataforma" },
     edit: "Ver o mejorar esta página en GitHub",
   },
   stores: {
@@ -224,7 +224,7 @@ const en: typeof es = {
   docs: {
     title: "Documentation",
     lead: "How to use OpenGPS, its modules and its apps, and how to install it on your own server.",
-    sections: { "getting-started": "Getting started", using: "Using the platform", modules: "Modules", apps: "The apps", account: "Managing an account", devices: "GPS devices", install: "Installing on your own server" },
+    sections: { "getting-started": "Getting started", using: "Using the platform", modules: "Modules", apps: "The apps", account: "Managing an account", devices: "GPS devices", install: "Installing on your own server", platform: "Running the platform" },
     edit: "See or improve this page on GitHub",
   },
   stores: {
