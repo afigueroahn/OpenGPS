@@ -337,31 +337,9 @@ Solo existen para las cuentas con el módulo I. Administrarlo pide el permiso `i
 | `GET /api/integrations/export/:kind` | Con sesión | `kind`: `vehicles`, `drivers` o `geofences`; `?format=csv` o `xlsx` | El archivo |
 | `POST /api/integrations/import/:kind` | `integrations.manage` | `{ csv }`, con las columnas de `TRANSFER_INFO` | `{ result: ImportResult }`: lo creado, lo que ya existía y los fallos fila por fila |
 
-#### Cómo llega un webhook
+#### La API pública y los webhooks
 
-Un `POST` con cuerpo JSON `{ id, type, label, createdAt, event }` y estas cabeceras: `X-OpenGPS-Event` (el tipo), `X-OpenGPS-Delivery` (el número del envío), `X-OpenGPS-Timestamp` y `X-OpenGPS-Signature: t=<segundos>,v1=<firma>`. La firma es el HMAC-SHA256, en hexadecimal, de `<segundos>.<cuerpo>` con el secreto del webhook. Una respuesta 2xx lo da por entregado; cualquier otra cosa se reintenta al minuto, a los 5 y 30 minutos, a las 2 y a las 6 horas. En el servidor de producción solo se envía por HTTPS y nunca a direcciones internas.
-
-#### API pública · `/api/v1`
-
-La usa otro sistema con una clave de la cuenta (`Authorization: Bearer gps_…`), sin sesión. Cada clave admite 120 consultas por minuto (`X-RateLimit-*`, y 429 con `Retry-After` al pasarse). Su descripción completa, en formato OpenAPI, está en `/api/v1/openapi.json`.
-
-| Ruta | Clave | Envía | Devuelve |
-|---|---|---|---|
-| `GET /api/v1` | Ninguna | | Nombre, versión y dónde está la documentación |
-| `GET /api/v1/openapi.json` | Ninguna | | La descripción OpenAPI 3 |
-| `GET /api/v1/vehicles` | De lectura | | `{ vehicles }`, con equipo, estado, última posición, odómetro y horas de motor |
-| `GET /api/v1/vehicles/:id` | De lectura | | `{ vehicle }` |
-| `GET /api/v1/vehicles/:id/positions` | De lectura | `?from&to` | `{ positions }` |
-| `GET /api/v1/vehicles/:id/trips` | De lectura | `?from&to` | `{ summary, trips }` |
-| `GET /api/v1/events` | De lectura | `?after&limit&vehicleId&type&alerts` | `{ events, last }`: del más antiguo al más reciente; `last` se envía como `after` en la siguiente consulta |
-| `GET /api/v1/geofences` | De lectura | | `{ geofences }` |
-| `GET /api/v1/groups` | De lectura | | `{ groups }` |
-| `GET /api/v1/drivers` | De lectura; módulo B | | `{ drivers }` |
-| `GET /api/v1/maintenance/orders` | De lectura; módulo E | `?status&vehicleId&from&to` | `{ orders }` |
-| `GET /api/v1/routes/trips` | De lectura; módulo H | `?from&to` | `{ trips }` |
-| `POST /api/v1/routes/trips` | De escritura; módulo H | `routeTripSchema` | 201 `{ trip }` |
-| `POST /api/v1/vehicles/:id/fuel/fills` | De escritura; módulo F | `fuelFillSchema` | 201 `{ fill }` |
-| `POST /api/v1/sensors/readings` | La del sensor (`sns_…`) | Una lectura `{ value, at? }` o una lista de hasta 500 | 201 `{ stored }` |
+La API pública (`/api/v1`, con una clave de la cuenta) y lo que llega en cada webhook están en la documentación, en español e inglés: [La API pública](es/api/public-api.md) y [Los webhooks](es/api/webhooks.md) ([en inglés](en/api/public-api.md)). Su descripción completa, en formato OpenAPI, está en `/api/v1/openapi.json`.
 
 ### Notificaciones
 

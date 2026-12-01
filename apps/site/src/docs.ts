@@ -23,6 +23,7 @@ export const DOC_SECTIONS = [
     id: "platform",
     pages: ["accounts", "settings", "sign-in", "channels", "system-notifications", "backups", "simulator"],
   },
+  { id: "api", pages: ["public-api", "webhooks"] },
 ] as const;
 
 export type DocSection = (typeof DOC_SECTIONS)[number]["id"];
