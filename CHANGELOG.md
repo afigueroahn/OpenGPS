@@ -17,6 +17,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 - La documentación suma la sección «Usar la plataforma», con «El mapa en vivo», «El historial» y
   «Compartir la ubicación» (#227), y luego «Las geocercas», «Las alertas y los eventos» y «Los
   avisos» (#229).
+- La documentación suma la sección «Los módulos», con «Antirrobo y comandos», «Conductor» y
+  «Diagnóstico» (#233).
 
 ### Cambiado
 
