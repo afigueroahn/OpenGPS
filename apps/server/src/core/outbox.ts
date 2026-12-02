@@ -6,7 +6,7 @@ import type { Config } from "../config";
 import type { Db, Queryable } from "../db";
 import { type Say, render, say } from "../i18n";
 import type { Mailer } from "../mail";
-import { type Message, type SendResult, sendThrough } from "./channels";
+import { type Message, type SendResult, sendPushBatch, sendThrough } from "./channels";
 import type { OutboundOptions } from "./outbound";
 import { createVault } from "./secrets";
 
@@ -19,6 +19,8 @@ const BACKOFF_MIN = [1, 5, 30, 120, 360];
 const KEEP_DAYS = 45;
 /** Messages kept in the log of each thing that sends them. */
 const KEEP_PER_SOURCE = 200;
+/** Push notifications tried in one pass: they go to Expo in requests of up to 100 phones (ADR-0036). */
+const PUSH_PER_PASS = 500;
 
 export interface OutboxItem {
   /** null: a message of the platform itself. */
@@ -90,46 +92,75 @@ export function createOutbox(deps: { db: Db; config: Config; mailer: Mailer }): 
   // One delivery pass at a time: two at once would send the same message twice.
   let running: Promise<unknown> = Promise.resolve();
 
-  async function pass(now: number): Promise<number> {
-    const due = await db.query<Due>(
-      `SELECT id, org_id, source, source_id, channel, target, topic, payload, attempts
-         FROM gps.outbox WHERE status = 'pending' AND next_at <= $1 ORDER BY id LIMIT 50`,
-      [new Date(now)],
-    );
+  const channelDeps = () => ({ config: deps.config, mailer: deps.mailer, outbound: outbound() });
+  const DUE = `SELECT id, org_id, source, source_id, channel, target, topic, payload, attempts FROM gps.outbox WHERE status = 'pending' AND next_at <= $1`;
+
+  /** Tells the listeners what the service answered about a message. */
+  async function answered(channel: NotifyChannel, target: string, result: SendResult): Promise<void> {
+    if (!result.receipt && !result.gone) return;
+    const answer = { channel, target, ...(result.receipt ? { receipt: result.receipt } : {}), ...(result.gone ? { gone: true } : {}) };
+    for (const listener of sent) await Promise.resolve(listener(answer)).catch((err: Error) => console.error("[outbox] a listener failed:", err.message));
+  }
+
+  /** Writes how an attempt went: sent, failed for good, or pending for the next try. */
+  async function settle(row: Due, result: SendResult & { final?: boolean }, now: number): Promise<void> {
+    const attempts = row.attempts + 1;
+    // The log keeps the reason already written.
+    const error = result.error === null ? null : render(deps.config.defaultLanguage, result.error); // i18n: stored text
+    const wait = BACKOFF_MIN[attempts - 1];
+    const once = (row.payload as { once?: boolean }).once === true;
+    const status: DeliveryStatus = result.error === null ? "ok" : result.final || once || attempts >= WEBHOOK_MAX_ATTEMPTS || wait === undefined ? "failed" : "pending";
+    await db.query(`UPDATE gps.outbox SET status = $2, attempts = $3, last_code = $4, last_error = $5, next_at = $6, done_at = $7 WHERE id = $1`, [
+      row.id,
+      status,
+      attempts,
+      result.code,
+      error,
+      new Date(now + (wait ?? 0) * 60_000),
+      status === "pending" ? null : new Date(now),
+    ]);
+    if (status === "failed") for (const listener of failed) listener({ channel: row.channel, source: row.source, orgId: row.org_id, error: error ?? "" });
+  }
+
+  /** Push goes out together: the same notification to many phones, in requests of up to 100 (ADR-0036). Each phone keeps its own line and retries. */
+  async function pushPass(now: number): Promise<number> {
+    const due = await db.query<Due>(`${DUE} AND channel = 'push' ORDER BY id LIMIT ${PUSH_PER_PASS}`, [new Date(now)]);
+    const readable: { row: Due; target: string }[] = [];
     for (const row of due.rows) {
-      const attempts = row.attempts + 1;
+      const target = vault.open(row.target);
+      if (target === null) await settle(row, { code: null, error: say("mail.delivery.unreadableTarget"), final: true }, now);
+      else readable.push({ row, target });
+    }
+    if (readable.length === 0) return due.rows.length;
+    const results = await sendPushBatch(
+      channelDeps(),
+      readable.map(({ row, target }) => ({ target, message: row.payload as unknown as Message })),
+    );
+    for (const [i, { row, target }] of readable.entries()) {
+      const result = results[i] as SendResult;
+      await answered("push", target, result);
+      await settle(row, result, now);
+    }
+    return due.rows.length;
+  }
+
+  async function pass(now: number): Promise<number> {
+    const pushed = await pushPass(now);
+    // Push rows come from the notifications, never from a source with its own handler: they all went above.
+    const due = await db.query<Due>(`${DUE} AND channel <> 'push' ORDER BY id LIMIT 50`, [new Date(now)]);
+    for (const row of due.rows) {
       let result: SendResult & { final?: boolean };
       const handler = handlers.get(row.source);
       if (handler) {
         result = await handler({ id: Number(row.id), orgId: row.org_id, sourceId: row.source_id, topic: row.topic, payload: row.payload }, now).catch((err: Error) => ({ code: null, error: err.message.slice(0, 200) || say("mail.delivery.failed") }));
       } else {
         const target = vault.open(row.target);
-        result =
-          target === null
-            ? { code: null, error: say("mail.delivery.unreadableTarget"), final: true }
-            : await sendThrough({ config: deps.config, mailer: deps.mailer, outbound: outbound() }, row.channel, target, row.payload as unknown as Message);
-        if (target !== null && (result.receipt || result.gone)) {
-          const answer = { channel: row.channel, target, ...(result.receipt ? { receipt: result.receipt } : {}), ...(result.gone ? { gone: true } : {}) };
-          for (const listener of sent) await Promise.resolve(listener(answer)).catch((err: Error) => console.error("[outbox] a listener failed:", err.message));
-        }
+        result = target === null ? { code: null, error: say("mail.delivery.unreadableTarget"), final: true } : await sendThrough(channelDeps(), row.channel, target, row.payload as unknown as Message);
+        if (target !== null) await answered(row.channel, target, result);
       }
-      // The log keeps the reason already written.
-      const error = result.error === null ? null : render(deps.config.defaultLanguage, result.error); // i18n: stored text
-      const wait = BACKOFF_MIN[attempts - 1];
-      const once = (row.payload as { once?: boolean }).once === true;
-      const status: DeliveryStatus = result.error === null ? "ok" : result.final || once || attempts >= WEBHOOK_MAX_ATTEMPTS || wait === undefined ? "failed" : "pending";
-      await db.query(`UPDATE gps.outbox SET status = $2, attempts = $3, last_code = $4, last_error = $5, next_at = $6, done_at = $7 WHERE id = $1`, [
-        row.id,
-        status,
-        attempts,
-        result.code,
-        error,
-        new Date(now + (wait ?? 0) * 60_000),
-        status === "pending" ? null : new Date(now),
-      ]);
-      if (status === "failed") for (const listener of failed) listener({ channel: row.channel, source: row.source, orgId: row.org_id, error: error ?? "" });
+      await settle(row, result, now);
     }
-    return due.rows.length;
+    return pushed + due.rows.length;
   }
 
   return {

@@ -4,6 +4,7 @@
 // Expo is the push channel's job (channels.ts); this keeps what comes after.
 import type { PushDeviceInput, PushPlatform } from "@opengps/shared";
 import type { Config } from "../config";
+import { EXPO_RESPONSE_BYTES } from "./channels";
 import type { Db, Queryable } from "../db";
 import { OutboundError, post } from "./outbound";
 import type { Outbox } from "./outbox";
@@ -14,7 +15,7 @@ const RECEIPT_AFTER_MS = 15 * 60_000;
 const TICKET_KEEP_MS = 24 * 3_600_000;
 /** The most ids Expo answers in one request. */
 const RECEIPTS_PER_REQUEST = 1000;
-const EXPO: { allowInternal: true; timeoutMs: number } = { allowInternal: true, timeoutMs: 15_000 };
+const EXPO = { allowInternal: true, timeoutMs: 15_000, responseBytes: EXPO_RESPONSE_BYTES };
 
 /** Registers the phone of a session. A token that belonged to another person or session becomes this one's. */
 export async function registerDevice(db: Queryable, who: { userId: string; sessionId: string }, input: PushDeviceInput): Promise<void> {
