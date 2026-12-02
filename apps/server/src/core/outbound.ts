@@ -36,6 +36,8 @@ export interface OutboundOptions {
   /** Allows internal addresses. Only for tests, which call a server on the machine itself. */
   allowInternal: boolean;
   timeoutMs?: number;
+  /** How much of the response is kept. By default only its start, enough for a reason or a code. */
+  responseBytes?: number;
 }
 
 /**
@@ -101,9 +103,10 @@ export function post(target: string, body: string, headers: Record<string, strin
       (response) => {
         // Only the start of the response is kept; the rest is discarded without storing it.
         const chunks: Buffer[] = [];
+        const keep = opts.responseBytes ?? RESPONSE_BYTES;
         let size = 0;
         response.on("data", (chunk: Buffer) => {
-          if (size < RESPONSE_BYTES) chunks.push(chunk.subarray(0, RESPONSE_BYTES - size));
+          if (size < keep) chunks.push(chunk.subarray(0, keep - size));
           size += chunk.length;
         });
         const done = () => resolve({ code: response.statusCode ?? 0, body: Buffer.concat(chunks).toString("utf8") });

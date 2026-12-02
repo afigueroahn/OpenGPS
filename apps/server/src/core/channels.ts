@@ -93,21 +93,6 @@ async function call(
   }
 }
 
-/** What Expo answered for one message: `ok` with the ticket's id, or `error` with why. */
-interface PushTicket {
-  status?: string;
-  id?: string;
-  message?: string;
-  details?: { error?: string };
-}
-function ticketOf(body: string): PushTicket | null {
-  try {
-    const data = (JSON.parse(body) as { data?: PushTicket | PushTicket[] }).data;
-    return (Array.isArray(data) ? data[0] : data) ?? null;
-  } catch {
-    return null;
-  }
-}
 /** What the app needs to open what a push notification is about: the event and its vehicle. No more, since Expo, Apple and Google carry it. */
 function pushData(message: Message): Record<string, string | number> {
   const data = message.data as { type?: unknown; event?: { id?: unknown; vehicleId?: unknown } | null } | null;
@@ -239,31 +224,9 @@ const SENDERS: Record<NotifyChannel, (deps: ChannelDeps, target: string, message
     return call(r.url, r.body, r.headers, deps.outbound, (code) => (code >= 200 && code < 300 ? null : say("mail.delivery.answered", { code })), r.method);
   },
 
-  // The mobile app, through Expo's push service (ADR-0036). Expo answers with a ticket: its receipt says
-  // later whether Apple or Google delivered the message. A phone Expo knows is gone is not tried again.
+  // The mobile app, through Expo's push service (ADR-0036). Many phones at once go through `sendPushBatch`.
   async push(deps, target, message) {
-    const body = JSON.stringify({
-      to: target,
-      title: clip(oneLine(message.title), 120),
-      body: clip(oneLine(message.body), 500),
-      sound: "default",
-      priority: "high",
-      channelId: PUSH_ANDROID_CHANNEL,
-      data: pushData(message),
-    });
-    try {
-      const response = await post(`${deps.config.providers.expo}/--/api/v2/push/send`, body, { ...JSON_HEADERS, Accept: "application/json" }, SERVICE);
-      if (response.code < 200 || response.code >= 300) {
-        return { code: response.code, error: reasonOf(response.body, (json) => (json.errors as { message?: string }[] | undefined)?.[0]?.message, response.code) };
-      }
-      const ticket = ticketOf(response.body);
-      if (ticket?.status === "ok" && ticket.id) return { code: response.code, error: null, receipt: ticket.id };
-      const gone = ticket?.details?.error === "DeviceNotRegistered";
-      const reason = ticket?.message ? clip(oneLine(ticket.message), 200) : say("mail.delivery.answered", { code: response.code });
-      return { code: response.code, error: reason, ...(gone ? { gone: true, final: true } : {}) };
-    } catch (err) {
-      return { code: null, error: err instanceof OutboundError ? err.message : say("mail.delivery.failed") };
-    }
+    return (await pushRequest(deps, [{ target, message }]))[0] as SendResult;
   },
 };
 
@@ -272,4 +235,106 @@ export async function sendThrough(deps: ChannelDeps, channel: NotifyChannel, tar
   const problem = channelProblem(deps.config, channel);
   if (problem) return { code: null, error: problem };
   return SENDERS[channel](deps, target, message);
+}
+
+// ─── Push (ADR-0036) ─────────────────────────────────────────────────────────
+
+/** The most phones Expo takes in one request. */
+export const PUSH_PER_REQUEST = 100;
+/** Expo answers a ticket per phone, which does not fit in the start of the response that is usually kept. */
+export const EXPO_RESPONSE_BYTES = 1_048_576;
+const EXPO: OutboundOptions = { ...SERVICE, responseBytes: EXPO_RESPONSE_BYTES };
+
+/** What Expo answered for one phone: `ok` with the ticket's id, or `error` with why. */
+interface PushTicket {
+  status?: string;
+  id?: string;
+  message?: string;
+  details?: { error?: string };
+}
+/** Expo's answer to a request: one ticket per phone, in order, or why it took none. */
+interface PushAnswer {
+  data?: PushTicket | PushTicket[];
+  errors?: { code?: string; message?: string }[];
+}
+export interface PushItem {
+  target: string;
+  message: Message;
+}
+
+/** The notification as a phone shows it, without who receives it. */
+function pushContent(message: Message) {
+  return {
+    title: clip(oneLine(message.title), 120),
+    body: clip(oneLine(message.body), 500),
+    sound: "default",
+    priority: "high",
+    channelId: PUSH_ANDROID_CHANNEL,
+    data: pushData(message),
+  };
+}
+
+/** What happened to one phone, from its ticket. A phone Expo knows is gone is not tried again. */
+function fromTicket(code: number, ticket: PushTicket | undefined): SendResult {
+  if (ticket?.status === "ok" && ticket.id) return { code, error: null, receipt: ticket.id };
+  const reason = ticket?.message ? clip(oneLine(ticket.message), 200) : say("mail.delivery.answered", { code });
+  return { code, error: reason, ...(ticket?.details?.error === "DeviceNotRegistered" ? { gone: true, final: true } : {}) };
+}
+
+/**
+ * Sends push notifications to many phones at once. Phones that get the same
+ * notification (the same event, in the same language) go as one message with
+ * all their tokens, and the messages go in requests of up to 100 phones.
+ * Returns what happened to each phone, in the order given. It never throws.
+ */
+export async function sendPushBatch(deps: ChannelDeps, items: PushItem[]): Promise<SendResult[]> {
+  const problem = channelProblem(deps.config, "push");
+  if (problem) return items.map(() => ({ code: null, error: problem }));
+  const results: SendResult[] = [];
+  for (let start = 0; start < items.length; start += PUSH_PER_REQUEST) {
+    results.push(...(await pushRequest(deps, items.slice(start, start + PUSH_PER_REQUEST))));
+  }
+  return results;
+}
+
+/** One request to Expo, for up to 100 phones. */
+async function pushRequest(deps: ChannelDeps, items: PushItem[]): Promise<SendResult[]> {
+  const messages = new Map<string, { content: ReturnType<typeof pushContent>; to: string[]; of: number[] }>();
+  items.forEach((item, index) => {
+    const content = pushContent(item.message);
+    const key = JSON.stringify(content);
+    const same = messages.get(key);
+    if (same) {
+      same.to.push(item.target);
+      same.of.push(index);
+    } else messages.set(key, { content, to: [item.target], of: [index] });
+  });
+  const body = JSON.stringify([...messages.values()].map(({ content, to }) => ({ to: to.length === 1 ? to[0] : to, ...content })));
+  const all = (result: SendResult) => items.map(() => result);
+  let response: { code: number; body: string };
+  try {
+    response = await post(`${deps.config.providers.expo}/--/api/v2/push/send`, body, { ...JSON_HEADERS, Accept: "application/json" }, EXPO);
+  } catch (err) {
+    return all({ code: null, error: err instanceof OutboundError ? err.message : say("mail.delivery.failed") });
+  }
+  let answer: PushAnswer = {};
+  try {
+    answer = JSON.parse(response.body) as PushAnswer;
+  } catch {
+    // Not JSON: the code says enough.
+  }
+  const tickets = Array.isArray(answer.data) ? answer.data : answer.data ? [answer.data] : [];
+  if (response.code >= 200 && response.code < 300 && tickets.length === items.length) {
+    // One ticket per phone, in the order of the messages and of the tokens in each one.
+    const results: SendResult[] = [];
+    [...messages.values()].flatMap((m) => m.of).forEach((index, n) => (results[index] = fromTicket(response.code, tickets[n])));
+    return results;
+  }
+  // Phones of two builds of the app with different Expo projects do not go in one request: each one goes alone.
+  if (items.length > 1 && answer.errors?.some((e) => e.code === "PUSH_TOO_MANY_EXPERIENCE_IDS")) {
+    const results: SendResult[] = [];
+    for (const item of items) results.push(...(await pushRequest(deps, [item])));
+    return results;
+  }
+  return all({ code: response.code, error: reasonOf(response.body, (json) => (json.errors as { message?: string }[] | undefined)?.[0]?.message, response.code) });
 }

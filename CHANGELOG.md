@@ -14,8 +14,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
   teléfono queda atado a la sesión, así que cerrarla, o borrar a la persona, lo quita. Un teléfono
   del que Apple o Google dicen que ya no tiene la app se olvida solo, al enviar o al leer los
   recibos cada 15 minutos. La bitácora nombra a la persona y su teléfono, nunca el identificador.
-  «Probar» un aviso push llega a los teléfonos de sus personas. La política de privacidad nombra a
-  Expo, Apple y Google (ADR-0036, #266).
+  «Probar» un aviso push llega a los teléfonos de sus personas. Un aviso para un grupo sale junto:
+  un mensaje por idioma con todos sus teléfonos, en peticiones de hasta 100 teléfonos, y cada uno
+  conserva su línea en la bitácora y sus reintentos (#270). La política de privacidad nombra a Expo,
+  Apple y Google (ADR-0036, #266).
 
 ## [0.17.0] - 2026-12-01
 

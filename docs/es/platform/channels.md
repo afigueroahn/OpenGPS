@@ -51,6 +51,7 @@ Llama a otro sistema, como una pasarela de SMS o de WhatsApp. Tú escribes el m�
 Las notificaciones en la app móvil. El canal viene encendido y no hay nada que conectar: la plataforma entrega cada aviso al servicio de notificaciones de Expo, que lo pasa a Apple o a Google, y ellos al teléfono.
 
 - Llega a cada teléfono donde la persona entró a la app y permitió los avisos. Si entró en dos teléfonos, llega a los dos.
+- Un aviso para un grupo sale junto: un solo mensaje por idioma con todos sus teléfonos, en envíos de hasta 100 teléfonos. Cada teléfono tiene su línea en la bitácora y sus propios reintentos.
 - Al cerrar sesión en la app, o si se cierra desde otro lado, ese teléfono deja de recibir.
 - Si Apple o Google dicen que la app ya no está en un teléfono, la plataforma lo olvida sola.
 - El mensaje lleva el vehículo y qué pasó. Expo, Apple y Google lo ven al entregarlo.
