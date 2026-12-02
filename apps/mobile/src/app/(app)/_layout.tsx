@@ -10,6 +10,7 @@ import { pushAlert } from "../../lib/alerts";
 import { updateSettings } from "../../lib/api";
 import i18n from "../../lib/i18n";
 import { useLive } from "../../lib/live";
+import { usePush } from "../../lib/push";
 import { useMe } from "../../lib/session";
 import { getSaved, save } from "../../lib/storage";
 import { useTheme } from "../../lib/theme";
@@ -20,8 +21,11 @@ export default function AppLayout() {
   // Alerts that arrive live are shown over the screens.
   const live = useLive(me !== null, pushAlert);
   useAdoptPreferences();
+  const gated = me !== null && (me.needsConsent || me.account.suspended);
+  // Push notifications, once the person is past the terms and in an account that works (ADR-0036).
+  usePush(me !== null && !gated);
 
-  if (me && (me.needsConsent || me.account.suspended)) return <AccountGate me={me} />;
+  if (me && gated) return <AccountGate me={me} />;
   return (
     <LiveContext value={live}>
       <View style={styles.fill}>
@@ -49,6 +53,7 @@ export default function AppLayout() {
           <Stack.Screen name="profile" options={{ presentation: "modal" }} />
           <Stack.Screen name="password" options={{ presentation: "modal" }} />
           <Stack.Screen name="delete-account" options={{ presentation: "modal" }} />
+          <Stack.Screen name="notifications" options={{ presentation: "modal" }} />
         </Stack>
         <AlertBanner />
       </View>

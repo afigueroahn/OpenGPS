@@ -1,6 +1,6 @@
 // The person's account: who they are (and their photo, which they change
-// here), their passkeys, which account they are using, their language and theme, the
-// platform, and signing out.
+// here), their passkeys, which account they are using, their language and theme,
+// push notifications on this phone, the platform, and signing out.
 import { type Language, type ThemeMode } from "@opengps/shared";
 import { useQueryClient } from "@tanstack/react-query";
 import Constants from "expo-constants";
@@ -15,6 +15,7 @@ import { SummaryCard } from "../../../components/SummaryCard";
 import { Button, Card, LinkRow, Row, SectionTitle, Segmented } from "../../../components/ui";
 import { setActiveAccount, updateSettings } from "../../../lib/api";
 import i18n from "../../../lib/i18n";
+import { usePushState } from "../../../lib/push";
 import { select } from "../../../lib/selection";
 import { useConfig, useMe } from "../../../lib/session";
 import { signOut } from "../../../lib/signOut";
@@ -30,6 +31,7 @@ export default function AccountScreen() {
   const config = useConfig().data;
   const server = useSaved((s) => s.server);
   const mode = useSaved((s) => s.theme);
+  const push = usePushState();
   const [language, setLanguage] = useState(i18n.language as Language);
   const [switching, setSwitching] = useState<string | null>(null);
   const [leaving, setLeaving] = useState(false);
@@ -139,6 +141,17 @@ export default function AccountScreen() {
             { value: "light", label: t("theme.light") },
             { value: "dark", label: t("theme.dark") },
           ]}
+        />
+      </Card>
+
+      <SectionTitle text={t("push.section")} />
+      <Card>
+        <LinkRow
+          label={t("push.title")}
+          {...(push.status ? { value: t(push.status.permission === "granted" ? "push.on" : "push.off") } : {})}
+          onPress={() => router.push("/notifications")}
+          last
+          testID="push"
         />
       </Card>
 

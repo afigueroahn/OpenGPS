@@ -1,5 +1,5 @@
 // What the app remembers between launches, in the Keychain: the platform, the
-// session cookie and the person's preferences.
+// session cookie, the person's preferences and what push notifications need.
 import { type Language, LANGUAGES, type ThemeMode } from "@opengps/shared";
 import * as SecureStore from "expo-secure-store";
 import { useSyncExternalStore } from "react";
@@ -12,6 +12,10 @@ export interface Saved {
   theme: ThemeMode;
   /** null = the device's. */
   language: Language | null;
+  /** Whether the app already asked, after signing in, to turn on push notifications on this phone. */
+  pushAsked: boolean;
+  /** Sessions left while the platform could not be reached, whose phone is still to be taken away (pushFlow.ts). */
+  pushLeft: string;
 }
 
 const THEMES: readonly ThemeMode[] = ["system", "light", "dark"];
@@ -32,6 +36,8 @@ function load(): Saved {
     cookie: read("cookie") ?? "",
     theme: THEMES.find((t) => t === theme) ?? "system",
     language: LANGUAGES.find((l) => l === language) ?? null,
+    pushAsked: read("pushAsked") === "1",
+    pushLeft: read("pushLeft") ?? "",
   };
 }
 
@@ -46,8 +52,8 @@ export function save(patch: Partial<Saved>): void {
   for (const key of Object.keys(patch) as (keyof Saved)[]) {
     const value = next[key];
     if (value === state[key]) continue;
-    if (value === null || value === "") void SecureStore.deleteItemAsync(key);
-    else void SecureStore.setItemAsync(key, value);
+    if (value === null || value === "" || value === false) void SecureStore.deleteItemAsync(key);
+    else void SecureStore.setItemAsync(key, value === true ? "1" : value);
   }
   state = next;
   for (const listener of listeners) listener();

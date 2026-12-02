@@ -13,6 +13,9 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { ChoicesHost } from "../components/Choices";
 import { Button } from "../components/ui";
 import "../lib/i18n";
+// From the start, even without a session: how notifications show with the app open, and the phones of sessions left
+// without network (ADR-0036).
+import "../lib/push";
 import { queryClient } from "../lib/query";
 import { useMe } from "../lib/session";
 import { save, useSaved } from "../lib/storage";

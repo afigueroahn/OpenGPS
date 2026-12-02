@@ -23,6 +23,7 @@ import {
   type OAuthProvider,
   type Passkey,
   type PublicConfig,
+  type PushDeviceInput,
   type ShareInput,
   type ShareLink,
   type ThemeMode,
@@ -64,17 +65,20 @@ interface Init {
   anonymous?: boolean;
   /** A file sent as it is, with its type, instead of a JSON body: the person's photo. */
   file?: { data: Blob; type: string };
+  /** A session the app already left, on its platform: nothing of it is kept again (a phone still to take away, pushFlow.ts). */
+  as?: { server: string; cookie: string };
 }
 
 export async function api<T>(path: string, init: Init = {}): Promise<T> {
-  const base = init.base ?? getSaved().server;
+  const base = init.as?.server ?? init.base ?? getSaved().server;
   if (!base) throw new ApiRequestError(0, "no_server", generic());
   const method = init.method ?? "GET";
-  const withSession = init.base === undefined && !init.anonymous;
+  const withSession = init.base === undefined && init.as === undefined && !init.anonymous;
   const headers: Record<string, string> = { Accept: "application/json", "X-Language": currentLanguage() };
   if (init.file) headers["Content-Type"] = init.file.type;
   else if (init.body !== undefined) headers["Content-Type"] = "application/json";
-  if (withSession && getSaved().cookie) headers.Cookie = getSaved().cookie;
+  const cookie = init.as ? init.as.cookie : withSession ? getSaved().cookie : "";
+  if (cookie) headers.Cookie = cookie;
   // A change is accepted only from the platform's own pages: the app says it comes from there, as the web app does.
   if (method !== "GET" && method !== "HEAD") {
     headers.Origin = base;
@@ -92,7 +96,7 @@ export async function api<T>(path: string, init: Init = {}): Promise<T> {
     throw new ApiRequestError(0, "network", generic());
   }
   const setCookie = response.headers.get("set-cookie");
-  if (setCookie && init.base === undefined) {
+  if (setCookie && init.base === undefined && init.as === undefined) {
     const next = mergeCookies(withSession ? getSaved().cookie : "", setCookie);
     if (next !== getSaved().cookie) save({ cookie: next });
   }
@@ -133,6 +137,11 @@ export const acceptTerms = () => api<null>("/api/consent", { method: "POST", bod
 export const uploadPhoto = (photo: { data: Blob; type: string }) =>
   api<{ photoUrl: string }>("/api/me/photo", { method: "PUT", file: photo }).then((r) => r.photoUrl);
 export const deletePhoto = () => api<null>("/api/me/photo", { method: "DELETE" });
+
+/** This phone receives the person's push notifications while the session lasts (ADR-0036). */
+export const registerPush = (body: PushDeviceInput) => api<null>("/api/me/push", { method: "PUT", body });
+/** This phone stops receiving them; `as`, for a session the app already left. */
+export const removePush = (as?: { server: string; cookie: string }) => api<null>("/api/me/push", { method: "DELETE", ...(as ? { as } : {}) });
 
 /** Parked mode: the platform warns if the vehicle moves from where it was left. */
 export const setParked = (id: string, parked: boolean) =>

@@ -50,8 +50,17 @@
           "microphonePermission": false
         }
       ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#3ddc97",
+          "defaultChannel": "alerts"
+        }
+      ],
       "./plugins/allow-http",
       "./plugins/upload-signing",
+      "./plugins/google-services",
       [
         "expo-splash-screen",
         {
@@ -63,6 +72,11 @@
     ],
     "experiments": {
       "tsconfigPaths": false
+    },
+    "extra": {
+      "eas": {
+        "projectId": "98620147-c84a-4e08-8f19-c589986a76bf"
+      }
     }
   }
 }

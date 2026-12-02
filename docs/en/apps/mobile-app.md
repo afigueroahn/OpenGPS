@@ -54,7 +54,17 @@ The app does not have everything the web has. On the web you do, for example:
 - the Fleet, Maintenance, Reports, Routes and Integrations pages;
 - managing the account and the platform.
 
-The app does not get push notifications yet: alerts are seen when you open it, in “Alerts”.
+## Notifications on the phone
+
+The app gets [the notifications](../using/notifications.md) of the Push channel, even when it is closed. After you sign in, the app explains what they are for and asks whether you want them; if you say no, it carries on and you turn them on later in “Account” → “Notifications on this phone”.
+
+- You get the notifications of your account that include you on the Push channel, in your language.
+- Tapping one opens the vehicle it is about; a test notification opens “Alerts”.
+- With the app open, the notification shows the same as with the app closed.
+- On Android they arrive in the “Alerts” channel, which you can adjust in the phone's settings.
+- When you sign out or change platform, the phone stops getting them. To turn them off without leaving, use the phone's settings.
+
+To send them, your platform needs a version later than 0.17.0.
 
 ## Account
 
@@ -62,5 +72,6 @@ The app does not get push notifications yet: alerts are seen when you open it, i
 - **Password and passkeys:** change your password, or create and delete passkeys.
 - **Accounts:** if you were invited to others, you switch between them.
 - **Preferences:** the language (Spanish or English) and the theme: light, dark or the phone's.
+- **Notifications:** whether this phone gets push notifications, and turning them on.
 - **Platform:** its address and version, and the terms of use and privacy.
 - **Sign out** or **delete your account.** Deleting it erases the accounts you own, with their vehicles and history, and cannot be undone.

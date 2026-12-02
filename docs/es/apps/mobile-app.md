@@ -54,7 +54,17 @@ La app no tiene todo lo de la web. Desde la web se hacen, por ejemplo:
 - las páginas de Flota, Mantenimiento, Reportes, Rutas e Integraciones;
 - la administración de la cuenta y de la plataforma.
 
-La app todavía no recibe notificaciones push: las alertas se ven al abrirla, en «Alertas».
+## Los avisos en el teléfono
+
+La app recibe [los avisos](../using/notifications.md) del canal Push, aunque esté cerrada. Después de entrar, la app explica para qué son y pregunta si los quieres; si dices que no, sigue igual y los activas después en «Cuenta» → «Avisos en este teléfono».
+
+- Te llegan los avisos de tu cuenta que te incluyan con el canal Push, en tu idioma.
+- Al tocar uno, la app abre el vehículo del que avisa; un aviso de prueba abre «Alertas».
+- Con la app abierta, el aviso aparece igual que con la app cerrada.
+- En Android llegan en el canal «Alertas», que puedes ajustar en los ajustes del teléfono.
+- Al cerrar sesión o cambiar de plataforma, el teléfono deja de recibirlos. Para apagarlos sin salir, usa los ajustes del teléfono.
+
+Para enviarlos, tu plataforma tiene que tener una versión posterior a la 0.17.0.
 
 ## Cuenta
 
@@ -62,5 +72,6 @@ La app todavía no recibe notificaciones push: las alertas se ven al abrirla, en
 - **Contraseña y passkeys:** cambiar tu contraseña, o crear y borrar passkeys.
 - **Cuentas:** si te invitaron a otras, cambias entre ellas.
 - **Preferencias:** el idioma (español o inglés) y el tema: claro, oscuro o el del teléfono.
+- **Avisos:** si este teléfono recibe los avisos push, y activarlos.
 - **Plataforma:** su dirección y su versión, y los términos de uso y la privacidad.
 - **Cerrar sesión** o **eliminar tu cuenta.** Eliminarla borra las cuentas de las que eres dueño, con sus vehículos y su historial, y no se puede deshacer.
