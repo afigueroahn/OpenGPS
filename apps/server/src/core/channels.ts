@@ -1,7 +1,7 @@
 // The channels a message can leave the platform through. Each one knows how to
 // hand a message to its service and how to read that service's answer; none
 // decides who receives what: that is up to the notifications.
-import { CUSTOM_VARIABLE_PATTERN, type CustomVariable, type Language, type NotifyChannel, usesPerson, variablesIn } from "@opengps/shared";
+import { CUSTOM_VARIABLE_PATTERN, type CustomVariable, type Language, type NotifyChannel, PUSH_ANDROID_CHANNEL, usesPerson, variablesIn } from "@opengps/shared";
 import type { Config } from "../config";
 import { type Say, say } from "../i18n";
 import type { Mailer } from "../mail";
@@ -24,6 +24,12 @@ export interface SendResult {
   code: number | null;
   /** Why it did not go out, or null if it did. A text of the catalogs is worded when the log keeps it. */
   error: Say | string | null;
+  /** Not worth trying again. */
+  final?: boolean;
+  /** Push: the ticket Expo gave, whose receipt says later whether it was delivered. */
+  receipt?: string;
+  /** Push: the phone no longer receives, and its token is taken away. */
+  gone?: boolean;
 }
 
 export interface ChannelDeps {
@@ -85,6 +91,31 @@ async function call(
   } catch (err) {
     return { code: null, error: err instanceof OutboundError ? err.message : say("mail.delivery.failed") };
   }
+}
+
+/** What Expo answered for one message: `ok` with the ticket's id, or `error` with why. */
+interface PushTicket {
+  status?: string;
+  id?: string;
+  message?: string;
+  details?: { error?: string };
+}
+function ticketOf(body: string): PushTicket | null {
+  try {
+    const data = (JSON.parse(body) as { data?: PushTicket | PushTicket[] }).data;
+    return (Array.isArray(data) ? data[0] : data) ?? null;
+  } catch {
+    return null;
+  }
+}
+/** What the app needs to open what a push notification is about: the event and its vehicle. No more, since Expo, Apple and Google carry it. */
+function pushData(message: Message): Record<string, string | number> {
+  const data = message.data as { type?: unknown; event?: { id?: unknown; vehicleId?: unknown } | null } | null;
+  const out: Record<string, string | number> = {};
+  if (typeof data?.type === "string") out.type = data.type;
+  if (typeof data?.event?.id === "number") out.eventId = data.event.id;
+  if (typeof data?.event?.vehicleId === "string") out.vehicleId = data.event.vehicleId;
+  return out;
 }
 
 /** Who a message of the custom channel goes to, to fill its variables. Without anyone, they stay empty. */
@@ -208,9 +239,31 @@ const SENDERS: Record<NotifyChannel, (deps: ChannelDeps, target: string, message
     return call(r.url, r.body, r.headers, deps.outbound, (code) => (code >= 200 && code < 300 ? null : say("mail.delivery.answered", { code })), r.method);
   },
 
-  // The mobile app. It does not exist yet, so nobody has where to receive these: no message gets this far.
-  async push() {
-    return { code: null, error: say("mail.delivery.pushNotYet") };
+  // The mobile app, through Expo's push service (ADR-0036). Expo answers with a ticket: its receipt says
+  // later whether Apple or Google delivered the message. A phone Expo knows is gone is not tried again.
+  async push(deps, target, message) {
+    const body = JSON.stringify({
+      to: target,
+      title: clip(oneLine(message.title), 120),
+      body: clip(oneLine(message.body), 500),
+      sound: "default",
+      priority: "high",
+      channelId: PUSH_ANDROID_CHANNEL,
+      data: pushData(message),
+    });
+    try {
+      const response = await post(`${deps.config.providers.expo}/--/api/v2/push/send`, body, { ...JSON_HEADERS, Accept: "application/json" }, SERVICE);
+      if (response.code < 200 || response.code >= 300) {
+        return { code: response.code, error: reasonOf(response.body, (json) => (json.errors as { message?: string }[] | undefined)?.[0]?.message, response.code) };
+      }
+      const ticket = ticketOf(response.body);
+      if (ticket?.status === "ok" && ticket.id) return { code: response.code, error: null, receipt: ticket.id };
+      const gone = ticket?.details?.error === "DeviceNotRegistered";
+      const reason = ticket?.message ? clip(oneLine(ticket.message), 200) : say("mail.delivery.answered", { code: response.code });
+      return { code: response.code, error: reason, ...(gone ? { gone: true, final: true } : {}) };
+    } catch (err) {
+      return { code: null, error: err instanceof OutboundError ? err.message : say("mail.delivery.failed") };
+    }
   },
 };
 

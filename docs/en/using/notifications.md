@@ -13,7 +13,7 @@ If there are none yet, “Email everyone about every alert” creates one ready 
    - **Email:** to each person's email.
    - **Twilio:** a text message to the phone each person has in their profile.
    - **Custom:** to another system connected to the platform.
-   - **Push:** to the app. It does not send anything yet: the notification is ready for when the app receives them.
+   - **Push:** to each phone where the person signed in to the [mobile app](../apps/mobile-app.md) and allowed notifications.
 3. **Who:** everyone in the account, certain roles or certain people. With email and text messages, also addresses typed by hand, one per line, up to 20. Those addresses get everything the notification covers, and only someone who sees the whole account can change them.
 4. **What:** every alert, only certain types, or only what certain alerts raise.
 5. **Which vehicles:** all, certain groups or certain vehicles.

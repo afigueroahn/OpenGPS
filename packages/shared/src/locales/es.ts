@@ -770,6 +770,7 @@ export const es = {
     sensorName: "Ponle un nombre al sensor",
     minBelowMax: "El mínimo debe ser menor que el máximo",
     notificationName: "Ponle un nombre al aviso",
+    pushToken: "El identificador de avisos del teléfono no es válido",
     eventNotAlert: "Ese evento no genera avisos",
     alertTypeNeeded: "Elige al menos un tipo de alerta",
     alertNeeded: "Elige al menos una alerta",

@@ -10,6 +10,7 @@ Esta política explica qué datos trata {{app}}, para qué los usa, con quién l
 
 - **De tu cuenta:** tu nombre, tu correo, tu contraseña y tu foto, si subes una. La contraseña se guarda cifrada de forma que no podemos leerla.
 - **De tus sesiones:** la dirección IP y el navegador desde el que entras, para proteger tu cuenta; la fecha de tu último acceso y si entraste con tu correo o con otro servicio, que ve quien administra la plataforma.
+- **De tu teléfono**, si permites los avisos en la app móvil: el identificador que da el sistema del teléfono para enviarle notificaciones, y si es iPhone o Android.
 - **De tus vehículos:** el nombre, la placa y el grupo que tú les pongas.
 - **De tus equipos GPS:** su identificador (IMEI o ID) y su marca.
 - **De ubicación y funcionamiento:** las posiciones que envía cada equipo con su hora, velocidad y rumbo, y los datos que el equipo reporte, como encendido del motor, voltaje, batería, satélites y señal.
@@ -40,6 +41,7 @@ Trabajamos con proveedores que tratan datos por nuestra cuenta, solo para presta
 - **Alojamiento:** la plataforma y su base de datos están en los servidores que contrata quien presta el servicio.
 - **Red y protección del sitio:** si el servicio usa una red de distribución (por ejemplo Cloudflare), el tráfico de la web y de las aplicaciones pasa por ella, que lo protege y lo acelera.
 - **Envío de correo:** el proveedor de correo saliente que use el servicio envía los correos de la plataforma. Recibe tu correo y el contenido del mensaje.
+- **Notificaciones en el teléfono:** si permites los avisos en la app móvil, cada aviso pasa por el servicio de notificaciones de Expo y luego por el de Apple o el de Google, que lo entregan a tu teléfono. Reciben el identificador de avisos de tu teléfono y el contenido del aviso.
 - **OpenStreetMap (Nominatim):** convierte coordenadas en una dirección aproximada. Recibe la coordenada del vehículo que consultas, sin tu nombre, tu correo ni ningún dato de tu cuenta.
 - **Almacenamiento de copias:** cuando está activado, las copias de respaldo se guardan también con un proveedor de almacenamiento externo, que recibe las copias completas.
 - **OpenFreeMap:** sirve el mapa de fondo. Tu navegador lo pide directamente, así que ese servicio ve tu dirección IP y la zona del mapa que miras, pero no tus vehículos.
@@ -61,6 +63,7 @@ Los datos se guardan en los servidores donde quien presta el servicio instala la
 - **Copias de respaldo:** las automáticas se guardan 7 días y después se borran solas. Si ese plazo cambia, te lo avisaremos. Una copia hecha a mano por quien administra el servicio se conserva hasta que se borra.
 - **Al quitar un equipo o eliminar un vehículo:** se borran su historial de posiciones y sus eventos. Al eliminar un vehículo se borran además sus incidentes con sus evidencias, sus órdenes de bloqueo, la configuración de su tanque y lo anotado de la conducción en ese vehículo.
 - **La ficha de un conductor:** mientras no la borres. Al borrarla desaparecen sus datos personales; lo que condujo queda en los reportes como conducido sin conductor asignado.
+- **El identificador de avisos de tu teléfono:** mientras dure la sesión con que entraste a la app en ese teléfono. Se borra al cerrar sesión, al apagar los avisos en la app o cuando Apple o Google dicen que la app ya no está.
 - **El enlace del modo recuperación:** deja de funcionar a las 72 horas, o antes si apagas ese modo.
 - **Al eliminar tu cuenta:** se borran tus vehículos, equipos, historial, geocercas, alertas, eventos, conductores, incidentes con sus evidencias, informes programados, tableros, grupos, usuarios invitados y el registro de actividad. Las copias de respaldo automáticas que los contengan desaparecen cuando vence su plazo.
 

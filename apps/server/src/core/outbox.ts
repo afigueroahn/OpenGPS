@@ -57,6 +57,8 @@ export interface Outbox {
   deliverDue(now?: number): Promise<number>;
   /** A source that delivers its rows itself instead of through a channel. */
   handle(source: OutboxSource, handler: OutboxHandler): void;
+  /** Called after a message is handed to its channel, with what the service answered: push uses it for its tickets (ADR-0036). */
+  onSent(listener: (sent: { channel: NotifyChannel; target: string; receipt?: string; gone?: boolean }) => Promise<void> | void): void;
   /** Called when a message runs out of attempts. */
   onFailed(listener: (failure: { channel: NotifyChannel; source: OutboxSource; orgId: string | null; error: string }) => void): void;
   /** Trims the log. */
@@ -82,6 +84,7 @@ export function createOutbox(deps: { db: Db; config: Config; mailer: Mailer }): 
   const vault = createVault(deps.config.authSecret);
   const handlers = new Map<OutboxSource, OutboxHandler>();
   const failed: ((failure: { channel: NotifyChannel; source: OutboxSource; orgId: string | null; error: string }) => void)[] = [];
+  const sent: ((sent: { channel: NotifyChannel; target: string; receipt?: string; gone?: boolean }) => Promise<void> | void)[] = [];
   // Only on the real server are internal addresses denied: in development and in tests, the other system is the machine itself.
   const outbound = (): OutboundOptions => ({ allowInternal: !deps.config.isProduction });
   // One delivery pass at a time: two at once would send the same message twice.
@@ -105,6 +108,10 @@ export function createOutbox(deps: { db: Db; config: Config; mailer: Mailer }): 
           target === null
             ? { code: null, error: say("mail.delivery.unreadableTarget"), final: true }
             : await sendThrough({ config: deps.config, mailer: deps.mailer, outbound: outbound() }, row.channel, target, row.payload as unknown as Message);
+        if (target !== null && (result.receipt || result.gone)) {
+          const answer = { channel: row.channel, target, ...(result.receipt ? { receipt: result.receipt } : {}), ...(result.gone ? { gone: true } : {}) };
+          for (const listener of sent) await Promise.resolve(listener(answer)).catch((err: Error) => console.error("[outbox] a listener failed:", err.message));
+        }
       }
       // The log keeps the reason already written.
       const error = result.error === null ? null : render(deps.config.defaultLanguage, result.error); // i18n: stored text
@@ -167,6 +174,9 @@ export function createOutbox(deps: { db: Db; config: Config; mailer: Mailer }): 
     },
     handle(source, handler) {
       handlers.set(source, handler);
+    },
+    onSent(listener) {
+      sent.push(listener);
     },
     onFailed(listener) {
       failed.push(listener);

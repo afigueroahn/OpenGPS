@@ -113,7 +113,6 @@ const en: SameShape<typeof es> = {
     answered: "Answered {{code}}",
     failed: "Couldn't send",
     mailFailed: "Couldn't send the email",
-    pushNotYet: "Push notifications will come with the mobile app",
     unreadableTarget: "That destination can no longer be read: write it again",
   },
 };

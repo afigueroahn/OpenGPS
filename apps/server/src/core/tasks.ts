@@ -10,6 +10,7 @@ import type { Traccar } from "../traccar";
 import { audit } from "./audit";
 import { purgeDays } from "./days";
 import type { Outbox } from "./outbox";
+import { checkReceipts } from "./push";
 import type { SystemNotifier } from "./system";
 import { toDevice } from "./vehicles";
 
@@ -221,6 +222,8 @@ export function createTasks(deps: TaskDeps): Tasks {
         const outbox = deps.outbox;
         every("pending deliveries", 30_000, () => outbox.deliverDue());
         every("prune deliveries", 60 * 60_000, () => outbox.prune(), 10 * 60_000);
+        // Expo's receipts say which phones no longer receive push notifications (ADR-0036).
+        every("push receipts", 15 * 60_000, () => checkReceipts(deps), 5 * 60_000);
       }
       every("stored days", 6 * 60 * 60_000, () => purgeDays(deps.db.core, deps.config.historyRetentionDays), 2 * 60_000);
     },

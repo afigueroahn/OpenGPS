@@ -136,7 +136,6 @@ export default {
     answered: "Respondió {{code}}",
     failed: "No se pudo enviar",
     mailFailed: "No se pudo enviar el correo",
-    pushNotYet: "Las notificaciones push llegarán con la app móvil",
     unreadableTarget: "Ese destino ya no se puede leer: vuelve a escribirlo",
   },
 } as const;

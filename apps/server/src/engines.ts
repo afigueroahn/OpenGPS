@@ -9,6 +9,7 @@ import { createEventEngine } from "./core/events";
 import { createMeterKeeper } from "./core/meters";
 import { createNotifier } from "./core/notifications";
 import { createOutbox } from "./core/outbox";
+import { watchPushAnswers } from "./core/push";
 import type { Restore } from "./core/restore";
 import { createSettings } from "./core/settings";
 import { createSystemNotifier } from "./core/system";
@@ -61,6 +62,7 @@ export async function createEngines(deps: EnginesDeps) {
   const settings = createSettings({ db, bus, config });
   await settings.load();
   const outbox = createOutbox({ db, config, mailer });
+  watchPushAnswers(db, outbox);
   const system = createSystemNotifier({ db, config, outbox });
   const gate = createModuleGate(db.core, bus);
   const moduleDeps = { db, bus, config, traccar, mailer, gate, outbox };

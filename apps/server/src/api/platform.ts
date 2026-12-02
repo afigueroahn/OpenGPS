@@ -163,7 +163,7 @@ export function registerPlatformSettings(ctx: PlatformRoutes): void {
     await platformAdmin(request);
     const channel = NOTIFY_CHANNELS.find((c) => c === request.params.channel) as NotifyChannel | undefined;
     if (!channel) throw notFound();
-    if (channel === "push") throw badRequest(say("api.platform.pushNotYet"));
+    if (channel === "push") throw badRequest(say("api.platform.pushTest"));
     // In the custom channel what is written only fills its variables, and may be left empty.
     const { to } = parse(z.object({ to: z.string().trim().max(500).default("") }), request.body);
     if (!to && channel !== "webhook") throw badRequest(say("api.validation.testTarget"));

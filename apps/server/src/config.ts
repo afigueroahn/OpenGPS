@@ -75,6 +75,8 @@ const schema = z.object({
 
   /** Where Twilio, the SMS service, is reached. It only changes for tests. */
   TWILIO_API_URL: z.url().default("https://api.twilio.com"),
+  /** Where Expo's push service is reached (ADR-0036). It only changes for tests. */
+  EXPO_API_URL: z.url().default("https://exp.host"),
 
   /** Platform files folder; its disk is the one that is watched. */
   FILES_DIR: z.string().default("/data/files"),
@@ -144,6 +146,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
     disableBackground: e.DISABLE_BACKGROUND,
     providers: {
       twilio: e.TWILIO_API_URL.replace(/\/+$/, ""),
+      expo: e.EXPO_API_URL.replace(/\/+$/, ""),
     },
 
     // What follows does not come from variables: it is defined by the platform's admin console

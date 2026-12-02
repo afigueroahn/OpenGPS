@@ -55,7 +55,7 @@ export default {
     max: "Una cuenta puede tener hasta {{max}} avisos",
     systemMax: "Puede haber hasta {{max}} avisos del sistema",
     noTargets: "Este aviso no tiene a quién enviarle",
-    noPushYet: "Nadie de este aviso tiene todavía la app móvil: las notificaciones push le llegarán cuando la instale",
+    noPushDevices: "Nadie de este aviso tiene la app móvil con los avisos permitidos en su teléfono",
     noTargetsOnChannel: "Ninguna de las personas de este aviso tiene dónde recibirlo por este canal",
   },
   /** The platform's console: mail, storage, channels and backups. */
@@ -63,7 +63,7 @@ export default {
     noMailServer: "No hay un servidor de correo configurado",
     mailRefused: "El servidor de correo no aceptó el envío: {{reason}}",
     storageNeeded: "Escribe primero los datos del almacenamiento, con su clave secreta",
-    pushNotYet: "Las notificaciones push llegarán con la app móvil: todavía no hay dónde recibirlas",
+    pushTest: "El canal push se prueba desde un aviso de una cuenta, con «Probar»: llega a los teléfonos donde sus personas tienen la app móvil",
     testNotSent: "El mensaje de prueba no salió",
     backupsUnavailable: "Este servidor no tiene preparado el acceso para hacer copias de seguridad",
   },

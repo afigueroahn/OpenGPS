@@ -30,6 +30,8 @@ import type { Mailer } from "./mail";
 /** Who makes the request, which account they are in and what they can do and see there. */
 export interface SessionContext extends Access {
   userId: string;
+  /** The session the request comes with: a phone's push registration goes with it (ADR-0036). */
+  sessionId: string;
   userName: string;
   email: string;
   /** Administers the whole platform, not just their account. */
@@ -401,7 +403,7 @@ export function createAuth(config: Config, db: Db, mailer: Mailer, beforeUserDel
     if (!access) return null;
     const platformAdmin = user.emailVerified && settings.rows[0]?.owner === true;
     if (!(session as { impersonatedBy?: string | null }).impersonatedBy) presence.touch(user.id);
-    return { userId: user.id, userName: user.name, email: user.email, platformAdmin, language, ...access };
+    return { userId: user.id, sessionId: session.id, userName: user.name, email: user.email, platformAdmin, language, ...access };
   }
 
   /**
