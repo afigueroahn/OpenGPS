@@ -380,6 +380,17 @@ Cada aviso de la cuenta dice a quién se avisa, de qué y por qué canal. Los ca
 
 Las direcciones escritas a mano (`addresses`) solo las cambia quien ve toda la cuenta. El canal Personalizado (`webhook`) llama al sistema que configuró quien administra la plataforma: si su dirección, cabeceras o cuerpo usan datos de la persona (`{{name}}`, `{{email}}`, `{{phone}}`, `{{phone_digits}}`, `{{language}}`), cada persona del aviso recibe su propio mensaje; si no, se envía uno solo por aviso, y `options.customPerPerson` lo dice. Quien ve solo unos grupos o vehículos crea avisos para esos, y ve y cambia los que no abarcan nada más. Los correos tienen un tope por hora y cuenta; los SMS de Twilio, un tope mensual por cuenta que fija la plataforma: lo que no sale por un tope queda en la bitácora como rechazado. Push llega a las personas de la cuenta que tengan la app móvil; mientras la app no reciba avisos push, nadie lo recibe y su prueba lo dice.
 
+### Mensajes
+
+Alguien de la cuenta escribe un título y un texto y los envía ahora, tal cual, por uno o más canales, a todos, a unos roles o a unas personas de la cuenta. El mensaje no se guarda: cada envío queda en la bitácora de la cuenta con `source: "message"`, y la actividad anota quién lo mandó, el título, los canales y a cuántos destinos.
+
+| Ruta | Permiso | Envía | Devuelve |
+|---|---|---|---|
+| `GET /api/messages` | `messages.send` | | `{ options: MessageOptions }`: los canales conectados, las personas (y si tienen teléfono) y los roles |
+| `POST /api/messages` | `messages.send` | `messageSchema`: `title` (hasta 120 caracteres), `body` (hasta 500), `channels` (uno o más de `email`, `sms`, `webhook` y `push`) y a quién (`everyone`, `roles`, `userIds`) | `{ deliveries: Delivery[] }`: cómo salió cada envío |
+
+Llega solo a personas de la cuenta, con las reglas de los avisos: correo confirmado, y que no estén desactivadas ni bloqueadas. Cada canal llega a quien tiene cómo recibirlo: su correo, el teléfono de su perfil, los teléfonos donde entró a la app (push, con `data.type = "message"`) o el sistema del canal Personalizado. Antes de enviar se revisan todos los canales: si alguno está apagado, no tiene a quién llegar o pasaría su tope, responde 400 sin enviar nada, y el error dice qué canal y por qué.
+
 ### Grupos, usuarios y roles
 
 | Ruta | Permiso | Envía | Devuelve |

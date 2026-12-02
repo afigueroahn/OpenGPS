@@ -60,6 +60,10 @@ export default {
     body: "Este mensaje comprueba que el aviso «{{name}}» llega por este canal. No ocurrió nada con tus vehículos.",
     label: "Aviso de prueba",
   },
+  /** A message someone of the account wrote: its title and text go as they were written. */
+  message: {
+    label: "Mensaje",
+  },
   /** The test of one of the platform's notifications; its title follows the platform's name. */
   systemTest: {
     title: "aviso de prueba",

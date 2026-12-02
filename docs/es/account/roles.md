@@ -29,6 +29,7 @@ Se manejan en «Administración», en el menú de tu cuenta, y luego en «Roles 
 | Actividad | Ver el registro de actividad. | No |
 | Avisos | Decidir a quién se avisa, de qué y por qué canal. | No |
 | Integraciones | Crear claves de la API, webhooks, automatizaciones y sensores, e importar datos. | No |
+| Mensajes | Enviar mensajes a todos, a roles o a personas de la cuenta. | No |
 
 El administrador los tiene todos. Los permisos de los módulos solo sirven si la cuenta tiene ese módulo.
 

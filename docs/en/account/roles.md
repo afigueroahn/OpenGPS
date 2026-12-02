@@ -29,6 +29,7 @@ They are managed in “Administration”, in your account's menu, and then in �
 | Activity | View the activity log. | No |
 | Notifications | Decide who is notified, about what and through which channel. | No |
 | Integrations | Create API keys, webhooks, automations and sensors, and import data. | No |
+| Messages | Send messages to everyone, to roles or to people in the account. | No |
 
 The administrator has them all. Module permissions only work if the account has that module.
 

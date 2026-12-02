@@ -148,6 +148,10 @@
       "update": "changed the notification {{name}}",
       "delete": "deleted the notification {{name}}"
     },
+    "message": {
+      "send": "sent the message {{title}} through {{channels}} to {{count}} recipients",
+      "send_one": "sent the message {{title}} through {{channels}} to one recipient"
+    },
     "diag": {
       "limits": "changed the diagnostic limits of {{name}}",
       "settings": "changed the account's diagnostic settings"

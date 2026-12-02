@@ -8,6 +8,14 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ### Agregado
 
+- «Administración» → «Mensajes»: quien tiene el permiso nuevo `messages.send` («Mensajes») escribe un
+  título y un texto y los envía en el momento, tal cual, por uno o más canales (correo, SMS, push y
+  personalizado), a todos, a ciertos roles o a ciertas personas de la cuenta, con el selector de los
+  avisos. Antes de enviar se revisan todos los canales: si alguno está apagado, no tiene a quién
+  llegar o pasaría su tope, no sale nada y el error dice qué canal y por qué. El mensaje no se
+  guarda: cada envío queda en la bitácora con el origen `message` y la actividad anota quién lo
+  mandó. El dueño y los administradores tienen el permiso; Operador y Lector, no. Rutas
+  `GET /api/messages` y `POST /api/messages` (#273).
 - El canal push ya envía: cada aviso llega a los teléfonos donde la persona entró a la app y
   permitió los avisos, por el servicio de notificaciones de Expo, que lo pasa a Apple o a Google.
   La app registra su teléfono con `PUT /api/me/push` y lo quita con `DELETE /api/me/push`; el

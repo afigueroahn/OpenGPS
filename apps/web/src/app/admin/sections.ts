@@ -19,6 +19,7 @@ import {
   HardDrive,
   Home,
   KeyRound,
+  Megaphone,
   Plug,
   Radar,
   RadioTower,
@@ -42,6 +43,7 @@ export type SectionId =
   | "roles"
   | "vehicleGroups"
   | "notifications"
+  | "messages"
   | "activity"
   | "profile"
   | "accounts"
@@ -98,6 +100,7 @@ export const SECTIONS: Section[] = [
   { id: "roles", path: "roles", group: "account", icon: ShieldCheck, show: (w) => w.can("members.manage") },
   { id: "vehicleGroups", path: "groups", group: "account", icon: FolderTree, show: (w) => w.can("vehicles.manage") && w.unrestricted },
   { id: "notifications", path: "notifications", group: "account", icon: Bell, show: (w) => w.can("notifications.manage") },
+  { id: "messages", path: "messages", group: "account", icon: Megaphone, show: (w) => w.can("messages.send") },
   { id: "activity", path: "activity", group: "account", icon: Activity, show: (w) => w.can("audit.view") },
   { id: "profile", path: "profile", group: "account", icon: User, show: everyone },
   { id: "accounts", path: "system/accounts", group: "system", icon: Building2, show: owner },

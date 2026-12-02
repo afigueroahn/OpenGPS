@@ -55,6 +55,7 @@
       "simulator": "Simulator",
       "logs": "Logs and metrics",
       "notifications": "Notifications",
+      "messages": "Messages",
       "channels": "Notification channels",
       "systemNotifications": "System notifications",
       "updates": "Updates"
@@ -79,6 +80,7 @@
       "simulator": "Simulated GPS devices that connect like a real one, to test the platform without hardware.",
       "logs": "The platform's numbers right now and what its administration did.",
       "notifications": "Who is told about each alert, and through which channel.",
+      "messages": "Write a message and send it now to everyone, to some roles or to some people in the account.",
       "channels": "The channels the platform notifies through. They are connected once, here, and every account uses them.",
       "systemNotifications": "Who the platform tells about what happens to it: backups, disk, channels and new accounts.",
       "updates": "Current version, latest available and what's new."
@@ -261,7 +263,8 @@
       },
       "source": {
         "test": "test",
-        "automation": "automation"
+        "automation": "automation",
+        "message": "message"
       },
       "log": {
         "title": "Delivery log",
@@ -382,6 +385,19 @@
         "needVehicles": "Choose at least one vehicle.",
         "noApp": "no app"
       }
+    },
+    "messages": {
+      "title": "New message",
+      "note": "It goes out now, as you write it, through the channels you check. The platform does not keep it: each delivery stays in the Notifications log and in the activity.",
+      "heading": "Title",
+      "headingPlaceholder": "Truck 3 is out of use tomorrow",
+      "body": "Text",
+      "bodyPlaceholder": "It is at the workshop until Thursday. Use truck 5.",
+      "channels": "Through which channels",
+      "whoNote": "Each channel reaches whoever can receive it there: their email, the phone in their profile, the phones where they signed in to the mobile app or the system of the Custom channel. Only people with a confirmed email who are not disabled.",
+      "send": "Send",
+      "sent": "Result of “{{title}}”",
+      "sentNote": "Where each delivery went and how it went out. What does not go out is retried a few times."
     },
     "signIn": {
       "configure": "Configure {{name}}",

@@ -198,17 +198,22 @@ async function resolveScope(db: Queryable, actor: Actor, input: Pick<Input, "gro
   return { groupIds: ids, vehicleIds: null };
 }
 
+/** The roles and people named must be of the account. */
+export async function checkPeople(db: Queryable, config: Pick<Config, "defaultLanguage">, orgId: string, roles: string[], userIds: string[]): Promise<void> {
+  const known = new Set(["owner", ...(await listRoles(db, orgId, config.defaultLanguage)).map((r) => r.id)]);
+  if (roles.some((role) => !known.has(role))) throw badRequest(say("api.notifications.rolesGone"));
+  if (userIds.length > 0) {
+    const r = await db.query(`SELECT 1 FROM auth.member WHERE "organizationId" = $1 AND "userId" = ANY($2::text[])`, [orgId, [...new Set(userIds)]]);
+    if (r.rowCount !== new Set(userIds).size) throw badRequest(say("api.notifications.peopleGone"));
+  }
+}
+
 /** What the notification names must exist in the account, and its channel must be one the platform has connected. */
 async function check(deps: Pick<NotifyDeps, "db" | "config">, actor: Actor, data: Input, before: string[]): Promise<void> {
   const db = deps.db.core;
   const problem = channelProblem(deps.config, data.channel, "chooseOther");
   if (problem) throw badRequest(problem);
-  const roles = new Set(["owner", ...(await listRoles(db, actor.orgId, deps.config.defaultLanguage)).map((r) => r.id)]);
-  if (data.roles.some((role) => !roles.has(role))) throw badRequest(say("api.notifications.rolesGone"));
-  if (data.userIds.length > 0) {
-    const r = await db.query(`SELECT 1 FROM auth.member WHERE "organizationId" = $1 AND "userId" = ANY($2::text[])`, [actor.orgId, [...new Set(data.userIds)]]);
-    if (r.rowCount !== new Set(data.userIds).size) throw badRequest(say("api.notifications.peopleGone"));
-  }
+  await checkPeople(db, deps.config, actor.orgId, data.roles, data.userIds);
   if (data.ruleIds) {
     const r = await db.query(`SELECT 1 FROM gps.alert_rules WHERE org_id = $1 AND id = ANY($2::uuid[])`, [actor.orgId, [...new Set(data.ruleIds)]]);
     if (r.rowCount !== new Set(data.ruleIds).size) throw badRequest(say("api.notifications.alertsGone"));
@@ -273,11 +278,14 @@ interface Target {
   language: Language;
 }
 
+/** Whom something sends to through a channel: a notification, or a message someone writes. */
+export type Audience = Pick<Row, "channel" | "everyone" | "roles" | "user_ids" | "addresses">;
+
 /**
  * Where a notification's messages go. With a vehicle, only the people who see
- * it; without one (a test), all the people it names.
+ * it; without one (a test, a message), all the people it names.
  */
-async function targetsOf(deps: Pick<NotifyDeps, "db" | "config">, orgId: string, n: Row, vehicle: { id: string; groupId: string | null } | null): Promise<Target[]> {
+export async function targetsOf(deps: Pick<NotifyDeps, "db" | "config">, orgId: string, n: Audience, vehicle: { id: string; groupId: string | null } | null): Promise<Target[]> {
   const db = deps.db.core;
   const out = new Map<string, Target>();
   if (n.everyone || n.roles.length > 0 || n.user_ids.length > 0) {

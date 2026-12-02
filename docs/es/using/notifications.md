@@ -33,6 +33,19 @@ Una cuenta puede tener hasta 50 avisos. El interruptor de cada uno lo apaga sin 
 - «Probar» envía un mensaje de prueba a todos los que nombra el aviso, y muestra cómo salió cada uno.
 - La «Bitácora de envíos» muestra los últimos mensajes: a dónde fue cada uno y cómo terminó. Lo que no sale se reintenta varias veces, cada vez con más espera.
 
+## Enviar un mensaje
+
+Para avisar algo que no sale de una alerta, como «Mañana no se usa el camión 3» o «Reunión de choferes a las 8», escribe un mensaje y envíalo en el momento. Está en «Administración» y luego en «Mensajes». Lo envían el dueño de la cuenta, los administradores y los roles propios que tengan ese permiso. La app móvil no envía mensajes.
+
+1. **Título y texto:** hasta 120 y 500 caracteres, lo que cabe en un push. Salen tal cual los escribes, sin traducir; lo que agrega la plataforma, como el botón del correo, va en el idioma de cada persona.
+2. **Por qué canales:** uno o más de los que estén conectados. Cada canal llega a quien tiene cómo recibirlo: su correo, el teléfono de su perfil, los teléfonos donde entró a la app móvil o el sistema del canal Personalizado. Por SMS, el título y el texto van juntos y se cortan a 320 caracteres.
+3. **A quién:** a todos los de la cuenta, a ciertos roles o a ciertas personas. Solo a personas de la cuenta con su correo confirmado y que no estén desactivadas; no se escriben direcciones a mano.
+4. Toca «Enviar».
+
+Antes de enviar, la plataforma revisa todos los canales marcados. Si alguno está apagado, no tiene a quién llegar o pasaría su tope, no sale nada, y el error dice qué canal y por qué.
+
+El mensaje no queda guardado en la plataforma. Al enviarlo, «Mensajes» muestra cómo salió cada envío, como «Probar»; después, cada envío está en la «Bitácora de envíos», y la actividad de la cuenta anota quién lo mandó, el título, los canales y a cuántos destinos.
+
 ## Los canales
 
 Los canales los conecta una vez quien opera la plataforma, en «Canales de aviso», y los usan todas las cuentas. Si un canal está apagado, el aviso lo dice y no envía nada hasta que se vuelva a encender o elijas otro.

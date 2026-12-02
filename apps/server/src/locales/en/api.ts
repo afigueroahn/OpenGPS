@@ -56,6 +56,15 @@ const en: SameShape<typeof es> = {
     noPushDevices: "No one in this notification has the mobile app with notifications allowed on their phone",
     noTargetsOnChannel: "None of the people in this notification can receive it through this channel",
   },
+  messages: {
+    cannot: "The {{channel}} channel cannot send it, so nothing went out. {{reason}}.",
+    noTargets: {
+      email: "None of the people chosen can receive it: they have yet to confirm their email or are disabled",
+      sms: "None of the people chosen has a phone in their profile",
+      push: "None of the people chosen has the mobile app with notifications allowed on their phone",
+      webhook: "None of the people chosen can receive it through this channel",
+    },
+  },
   platform: {
     noMailServer: "No mail server is configured",
     mailRefused: "The mail server didn't accept the message: {{reason}}",

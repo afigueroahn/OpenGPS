@@ -1,6 +1,6 @@
 // Activity log: who did what and when, in the account or, for whoever
 // administers the platform, across it.
-import { type AuditEntry, REPORT_TYPES, type ReportType } from "@opengps/shared";
+import { type AuditEntry, NOTIFY_CHANNELS, type NotifyChannel, REPORT_TYPES, type ReportType } from "@opengps/shared";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Button, Notice, Spinner } from "../../components/ui";
@@ -15,6 +15,9 @@ const given = (v: unknown) => typeof v === "string" || typeof v === "number";
 const text = (v: unknown, fallback = "") => (given(v) ? String(v) : fallback);
 
 const isReport = (type: unknown): type is ReportType => REPORT_TYPES.includes(type as ReportType);
+/** The channels a message went through, by their names. */
+const channelNames = (v: unknown) =>
+  Array.isArray(v) ? v.filter((c): c is NotifyChannel => NOTIFY_CHANNELS.includes(c as NotifyChannel)).map((c) => i18n.t(`shared.channel.${c}`)).join(", ") : "";
 
 /**
  * Phrase for each logged operation. Its text is "activity.actions.<action>"
@@ -99,6 +102,7 @@ const ACTIONS: Record<string, (d: Detail) => string> = {
   "notification.create": (d) => i18n.t("activity.actions.notification.create", { name: text(d.name) }),
   "notification.update": (d) => i18n.t("activity.actions.notification.update", { name: text(d.name) }),
   "notification.delete": (d) => i18n.t("activity.actions.notification.delete", { name: text(d.name) }),
+  "message.send": (d) => i18n.t("activity.actions.message.send", { title: text(d.title), channels: channelNames(d.channels), count: Number(d.targets) || 0 }),
   "admin.settings": (d) => i18n.t("activity.actions.admin.settings", { section: text(d.section) }),
   "admin.settings_reset": (d) => i18n.t("activity.actions.admin.settings_reset", { section: text(d.section) }),
   "admin.user_ban": (d) => i18n.t("activity.actions.admin.user_ban", { email: text(d.email) }),

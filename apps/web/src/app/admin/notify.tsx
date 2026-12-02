@@ -1,7 +1,7 @@
 // Pieces the notification screens share: each channel's icon, the cards to
-// choose a channel, the custom headers, how a message ended and the log of
-// what was sent.
-import { CUSTOM_HEADERS_MAX, type CustomHeader, type Delivery, type DeliveryStatus, type NotifyChannel } from "@opengps/shared";
+// choose a channel, whom to send to, the custom headers, how a message ended
+// and the log of what was sent.
+import { CUSTOM_HEADERS_MAX, type CustomHeader, type Delivery, type DeliveryStatus, type NotificationOptions, type NotifyChannel } from "@opengps/shared";
 import clsx from "clsx";
 import { Globe, type LucideIcon, Mail, MessageSquareText, Plus, Smartphone, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -21,38 +21,87 @@ export function ChannelBadge({ channel, muted, size = "md" }: { channel: NotifyC
   );
 }
 
-/** The channels as cards to pick one, each with what it reaches. A channel the platform cannot use yet is shown, but not chosen. */
+/** A channel as a card to press, with what it reaches. A channel the platform cannot use yet is shown, but not chosen. */
+export function ChannelCard({ channel, ready, pressed, onClick }: { channel: NotifyChannel; ready: boolean; pressed: boolean; onClick: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      disabled={!ready && !pressed}
+      onClick={onClick}
+      className={clsx(
+        "flex items-center gap-3 rounded-[12px] border px-3 py-2.5 text-left transition-colors",
+        pressed ? "border-ink bg-canvas" : "border-line hover:border-faint",
+        !ready && !pressed && "cursor-not-allowed opacity-60 hover:border-line",
+      )}
+    >
+      <ChannelBadge channel={channel} muted={!ready} />
+      <span className="min-w-0">
+        <span className="block text-sm font-medium text-ink">{t(`admin.notify.channel.${channel}`)}</span>
+        <span className={clsx("block text-[12.5px] leading-snug", ready ? "text-muted" : "text-danger")}>{ready ? t(`admin.notify.channelNote.${channel}`) : t("admin.notify.unavailable")}</span>
+      </span>
+    </button>
+  );
+}
+
+/** The channels as cards to pick one, each with what it reaches. */
 export function ChannelChoice<C extends NotifyChannel>({ channels, usable, value, onChange }: { channels: readonly C[]; usable: readonly NotifyChannel[]; value: C; onChange: (channel: C) => void }) {
   const { t } = useTranslation();
   return (
     <div>
       <span className={labelClass}>{t("admin.notifications.editor.channel")}</span>
       <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
-        {channels.map((c) => {
-          const ready = usable.includes(c);
-          return (
-            <button
-              key={c}
-              type="button"
-              aria-pressed={value === c}
-              disabled={!ready && value !== c}
-              onClick={() => onChange(c)}
-              className={clsx(
-                "flex items-center gap-3 rounded-[12px] border px-3 py-2.5 text-left transition-colors",
-                value === c ? "border-ink bg-canvas" : "border-line hover:border-faint",
-                !ready && value !== c && "cursor-not-allowed opacity-60 hover:border-line",
-              )}
-            >
-              <ChannelBadge channel={c} muted={!ready} />
-              <span className="min-w-0">
-                <span className="block text-sm font-medium text-ink">{t(`admin.notify.channel.${c}`)}</span>
-                <span className={clsx("block text-[12.5px] leading-snug", ready ? "text-muted" : "text-danger")}>{ready ? t(`admin.notify.channelNote.${c}`) : t("admin.notify.unavailable")}</span>
-              </span>
-            </button>
-          );
-        })}
+        {channels.map((c) => (
+          <ChannelCard key={c} channel={c} ready={usable.includes(c)} pressed={value === c} onClick={() => onChange(c)} />
+        ))}
       </div>
     </div>
+  );
+}
+
+/** A list of things to tick, in the panel's own colors. */
+export function Ticks({ items, chosen, onChange, columns }: { items: { id: string; label: string; note?: string }[]; chosen: string[]; onChange: (ids: string[]) => void; columns?: boolean }) {
+  return (
+    <div className={clsx("max-h-56 gap-x-4 gap-y-1.5 overflow-y-auto rounded-[10px] bg-canvas p-3 text-sm", columns ? "grid sm:grid-cols-2" : "grid")}>
+      {items.map((item) => (
+        <label key={item.id} className="flex items-start gap-2 text-ink">
+          <input type="checkbox" className="mt-1" checked={chosen.includes(item.id)} onChange={(e) => onChange(e.target.checked ? [...chosen, item.id] : chosen.filter((id) => id !== item.id))} />
+          <span className="min-w-0">
+            {item.label}
+            {item.note && <span className="ml-1.5 text-[12.5px] text-muted">{item.note}</span>}
+          </span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
+/** Whom something goes to: everyone in the account, or some roles and some people. */
+export interface Who {
+  everyone: boolean;
+  roles: string[];
+  userIds: string[];
+}
+
+/** Choosing whom to send to. `lacks` says what a person is missing to receive it, if anything; otherwise their role shows. */
+export function WhoChoice({ options, who, onChange, lacks }: { options: Pick<NotificationOptions, "roles" | "people">; who: Who; onChange: (who: Who) => void; lacks: (person: NotificationOptions["people"][number]) => string | undefined }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <label className="flex items-center gap-2 text-sm text-ink">
+        <input type="checkbox" checked={who.everyone} onChange={(e) => onChange({ ...who, everyone: e.target.checked })} />
+        {t("admin.notifications.editor.everyone")}
+      </label>
+      {!who.everyone && (
+        <>
+          <p className="text-[13px] font-medium text-ink-3">{t("admin.notifications.editor.roles")}</p>
+          <Ticks columns items={options.roles.map((r) => ({ id: r.id, label: r.name }))} chosen={who.roles} onChange={(roles) => onChange({ ...who, roles })} />
+          <p className="text-[13px] font-medium text-ink-3">{t("admin.notifications.editor.people")}</p>
+          <Ticks columns items={options.people.map((p) => ({ id: p.userId, label: p.name, note: lacks(p) ?? p.roleName }))} chosen={who.userIds} onChange={(userIds) => onChange({ ...who, userIds })} />
+        </>
+      )}
+    </>
   );
 }
 

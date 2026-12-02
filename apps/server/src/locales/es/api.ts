@@ -58,6 +58,16 @@ export default {
     noPushDevices: "Nadie de este aviso tiene la app móvil con los avisos permitidos en su teléfono",
     noTargetsOnChannel: "Ninguna de las personas de este aviso tiene dónde recibirlo por este canal",
   },
+  /** The messages someone of an account writes and sends now. */
+  messages: {
+    cannot: "El canal {{channel}} no puede enviarlo, así que no salió nada. {{reason}}.",
+    noTargets: {
+      email: "Ninguna de las personas elegidas puede recibirlo: falta que confirmen su correo o están desactivadas",
+      sms: "Ninguna de las personas elegidas tiene un teléfono en su perfil",
+      push: "Ninguna de las personas elegidas tiene la app móvil con los avisos permitidos en su teléfono",
+      webhook: "Ninguna de las personas elegidas tiene dónde recibirlo por este canal",
+    },
+  },
   /** The platform's console: mail, storage, channels and backups. */
   platform: {
     noMailServer: "No hay un servidor de correo configurado",

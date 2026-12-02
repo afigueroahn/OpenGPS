@@ -24,6 +24,7 @@ import {
   isConfirmWord,
   type Me,
   memberUpdateSchema,
+  messageSchema,
   type ModuleKey,
   parkSchema,
   passwordProblem,
@@ -112,6 +113,7 @@ import { isPasskeyRoute, passkeyParty, passkeysAvailable } from "../core/passkey
 import type { Settings } from "../core/settings";
 import type { Updates } from "../core/updates";
 import { type LiveHub, createLiveHub } from "./live";
+import { messageOptions, sendMessage } from "../core/messages";
 import { deleteNotification, listNotifications, notificationLog, notificationOptions, saveNotification, testNotification } from "../core/notifications";
 import type { Outbox } from "../core/outbox";
 import type { SystemNotifier } from "../core/system";
@@ -995,6 +997,20 @@ export async function buildApp(deps: AppDeps): Promise<App> {
   app.get("/api/notifications/deliveries", async (request) => {
     const ctx = await session(request, "notifications.manage");
     return { deliveries: await notificationLog(notifyDeps, actorOf(ctx, request)) };
+  });
+
+  // ─── Messages ──────────────────────────────────────────────────────────────
+
+  /** What the messages screen needs: the channels there are, the people and the roles. */
+  app.get("/api/messages", async (request) => {
+    const ctx = await session(request, "messages.send");
+    return { options: await messageOptions(notifyDeps, actorOf(ctx, request), languageOf(request)) };
+  });
+
+  /** Sends a message now, as it was written, to whom it names through the channels chosen. */
+  app.post("/api/messages", async (request) => {
+    const ctx = await session(request, "messages.send");
+    return { deliveries: await sendMessage(notifyDeps, actorOf(ctx, request), parse(messageSchema, request.body), languageOf(request)) };
   });
 
   registerPlatformSettings({ app, db, bus, config, traccar: deps.traccar, mailer: deps.mailer, settings, backups, outbox, system, platformAdmin, clientIp, language: languageOf, parse });
