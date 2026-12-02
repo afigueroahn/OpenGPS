@@ -6,6 +6,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+## [0.18.0] - 2026-12-02
+
 ### Agregado
 
 - «Administración» → «Mensajes»: quien tiene el permiso nuevo `messages.send` («Mensajes») escribe un
