@@ -3,10 +3,13 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { clearAlerts } from "./alerts";
 import { auth } from "./api";
+import { removeThisPhone } from "./push";
 import { select } from "./selection";
 import { save } from "./storage";
 
 export async function signOut(queryClient: QueryClient, opts: { forgetServer?: boolean } = {}): Promise<void> {
+  // The phone stops receiving this session's push notifications first; without network, later (ADR-0036).
+  await removeThisPhone();
   try {
     await auth.signOut();
   } catch {

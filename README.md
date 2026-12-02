@@ -182,6 +182,14 @@ Las apps se compilan y se firman en la Mac, y se suben desde App Store Connect y
 
   Sin esos datos, la compilación release se firma con la clave de depuración, que Google Play rechaza.
 
+- **Avisos push (ADR-0036):** la app pide sus tokens al proyecto de Expo de `extra.eas.projectId` en `apps/mobile/app.json`. La clave de APNs y la cuenta de servicio de FCM se suben a Expo, no al repo. Para Android, descarga de Firebase el `google-services.json` de la app, guárdalo fuera del repo y agrega su ruta en `~/.gradle/gradle.properties` (o en una variable de entorno con el mismo nombre):
+
+  ```properties
+  OPENGPS_GOOGLE_SERVICES_FILE=/Users/TU_USUARIO/google-services.json
+  ```
+
+  Sin él, la app de Android compila igual, pero sin push. Con la ruta puesta y el archivo ausente, la compilación se detiene.
+
 **Cada envío:** sube `ios.buildNumber` y `android.versionCode` en `apps/mobile/app.json`, y `version` cuando cambie lo que ve la gente. Con las variables de la app para iPhone y para Android ya puestas:
 
 - **Android:** `pnpm --filter @opengps/mobile store:android` deja `apps/mobile/android/app/build/outputs/bundle/release/app-release.aab`, que se sube en Play Console.

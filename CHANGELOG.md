@@ -18,6 +18,14 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
   un mensaje por idioma con todos sus teléfonos, en peticiones de hasta 100 teléfonos, y cada uno
   conserva su línea en la bitácora y sus reintentos (#270). La política de privacidad nombra a Expo,
   Apple y Google (ADR-0036, #266).
+- La app recibe los avisos push. Después de entrar explica para qué son y pide el permiso; si la
+  persona dice que no, sigue igual y los activa después en «Cuenta» → «Avisos en este teléfono».
+  Registra el teléfono en la plataforma al entrar y cuando su token cambia, lo quita al cerrar
+  sesión o cambiar de plataforma, y sin red lo intenta después. Con la app abierta el aviso se
+  muestra igual; al tocarlo abre el vehículo del que avisa, o «Alertas» si es una prueba. En Android
+  llegan al canal «Alertas», con el ícono de OpenGPS. La app de Android lee el `google-services.json`
+  de Firebase de fuera del repositorio (`OPENGPS_GOOGLE_SERVICES_FILE`); sin él, compila sin push
+  (ADR-0036, #267).
 
 ## [0.17.0] - 2026-12-01
 

@@ -614,5 +614,20 @@
     "opening": "Abriendo…",
     "created": "Passkey creada. La próxima vez entra con «Entrar con passkey».",
     "failed": "No se pudo crear la passkey. Vuelve a intentarlo."
+  },
+  "push": {
+    "section": "Avisos",
+    "title": "Avisos en este teléfono",
+    "channel": "Alertas",
+    "lead": "Cuando tu cuenta te avise de algo, como un exceso de velocidad o la entrada a una zona prohibida, el aviso llega a este teléfono aunque la app esté cerrada.",
+    "which": "Qué te llega lo deciden los avisos de tu cuenta, que se configuran en la web con el canal Push.",
+    "enable": "Activar avisos",
+    "later": "Ahora no",
+    "on": "Activados",
+    "off": "Desactivados",
+    "isOn": "Los avisos están activados en este teléfono. Para apagarlos, usa los ajustes del teléfono.",
+    "blocked": "Los avisos están apagados en los ajustes del teléfono. Actívalos ahí para recibirlos.",
+    "settings": "Abrir ajustes",
+    "unsupported": "Tu plataforma todavía no envía avisos push. Quien la administra tiene que actualizarla."
   }
 }
