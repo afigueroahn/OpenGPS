@@ -48,7 +48,13 @@ It calls another system, such as an SMS or WhatsApp gateway. You write the metho
 
 ## Push
 
-Notifications in the mobile app. The channel comes turned on, but it does not send anything yet: notices through this channel are ready for when the app receives them.
+Notifications in the mobile app. The channel comes turned on and there is nothing to connect: the platform hands each notice to Expo's notification service, which passes it to Apple or Google, and they to the phone.
+
+- It reaches each phone where the person signed in to the app and allowed notifications. If they signed in on two phones, it reaches both.
+- Signing out in the app, or being signed out from elsewhere, stops that phone from receiving.
+- If Apple or Google say the app is no longer on a phone, the platform forgets it on its own.
+- The message carries the vehicle and what happened. Expo, Apple and Google see it when they deliver it.
+- This channel is not tested from here: it is tested from an account's notification, with "Test".
 
 ## What was sent
 

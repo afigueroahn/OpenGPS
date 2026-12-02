@@ -352,7 +352,7 @@
         "scopeNote": "Cada persona recibe solo lo que trata de vehículos que puede ver.",
         "personNote": {
           "sms": "Le llega a quien tenga su teléfono en su perfil, y solo lo de vehículos que puede ver.",
-          "push": "Le llega a quien tenga la app móvil de la plataforma con su sesión iniciada, y solo lo de vehículos que puede ver. La app todavía no está disponible: el aviso queda listo para cuando la instalen.",
+          "push": "Le llega a cada teléfono donde la persona entró a la app móvil y permitió los avisos, y solo lo de vehículos que puede ver.",
           "webhook": "Cada persona elegida llena las variables de quien recibe el aviso: le llega su propio mensaje, y solo de vehículos que puede ver.",
           "webhookOnce": "Personalizado no usa los datos de cada persona: se envía un solo mensaje por aviso, si alguna de las elegidas puede ver el vehículo."
         },
@@ -530,7 +530,7 @@
       "enableNote": "Apagado, las cuentas no pueden usarlo.",
       "push": {
         "lead": "Notificaciones en la app móvil.",
-        "note": "Llegan a quien tenga la app móvil de la plataforma con su sesión iniciada. La app todavía no está disponible: los avisos por este canal quedan listos y empezarán a llegar cuando cada persona la instale."
+        "note": "Llegan a cada teléfono donde la persona entró a la app móvil y permitió los avisos. Pasan por el servicio push de Expo, y de ahí por Apple o Google."
       }
     },
     "system": {

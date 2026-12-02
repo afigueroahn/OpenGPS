@@ -78,6 +78,8 @@ Las versiones anteriores a la 3 se retiraron sin convivencia, porque aún no hab
 | `PUT /api/me/photo` | Con sesión | La imagen tal cual (JPG, PNG o WebP, hasta 512 KB), con su tipo en `Content-Type`. La web y la app la mandan ya recortada en un cuadrado de 256 px: en PNG si la imagen elegida era PNG o WebP, que puede tener fondo transparente, y si no en JPEG | `{ photoUrl }`. La dirección cambia con cada foto |
 | `GET /api/me/photo` | Con sesión | | La imagen; 404 si la persona no tiene foto |
 | `DELETE /api/me/photo` | Con sesión | | 204 |
+| `PUT /api/me/push` | Con sesión | `pushDeviceSchema`: el token de Expo del teléfono (`ExponentPushToken[…]`) y su plataforma, `ios` o `android` | 204. Ese teléfono recibe las notificaciones push de la persona mientras dure esta sesión; si el token era de otra sesión, pasa a esta. El token nunca vuelve en una respuesta (ADR-0036) |
+| `DELETE /api/me/push` | Con sesión | | 204. El teléfono de esta sesión deja de recibirlas. La app lo llama antes de cerrar sesión; cerrar la sesión de otra forma, o eliminar la cuenta, también lo quita |
 | `PATCH /api/account` | Dueño o administrador de la cuenta | `{ name }` | 204. Cambia el nombre de la cuenta y lo anota en su actividad |
 | `POST /api/consent` | Con sesión | `{ version }` | 204 |
 | `POST /api/accounts/active` | Con sesión | `{ accountId }` | 204 |

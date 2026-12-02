@@ -186,3 +186,18 @@ export interface NotificationOptions {
   /** How many messages the account has sent this month through each capped channel, and its cap. */
   usage: { channel: NotifyChannel; sent: number; cap: number | null }[];
 }
+
+// ─── Push (ADR-0036) ─────────────────────────────────────────────────────────
+
+export const PUSH_PLATFORMS = ["ios", "android"] as const;
+export type PushPlatform = (typeof PUSH_PLATFORMS)[number];
+/** An Expo push token, as `getExpoPushTokenAsync` gives it: `ExponentPushToken[…]` (or `ExpoPushToken[…]`). */
+export const PUSH_TOKEN_PATTERN = /^Expo(nent)?PushToken\[[A-Za-z0-9_-]{8,200}\]$/;
+/** What the app sends to receive push notifications on the phone it signed in with. */
+export const pushDeviceSchema = z.object({
+  token: z.string().regex(PUSH_TOKEN_PATTERN, v("validation.pushToken")),
+  platform: z.enum(PUSH_PLATFORMS),
+});
+export type PushDeviceInput = z.input<typeof pushDeviceSchema>;
+/** The Android notification channel the app creates, where the platform's alerts arrive. */
+export const PUSH_ANDROID_CHANNEL = "alerts";

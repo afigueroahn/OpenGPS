@@ -6,6 +6,17 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+### Agregado
+
+- El canal push ya envía: cada aviso llega a los teléfonos donde la persona entró a la app y
+  permitió los avisos, por el servicio de notificaciones de Expo, que lo pasa a Apple o a Google.
+  La app registra su teléfono con `PUT /api/me/push` y lo quita con `DELETE /api/me/push`; el
+  teléfono queda atado a la sesión, así que cerrarla, o borrar a la persona, lo quita. Un teléfono
+  del que Apple o Google dicen que ya no tiene la app se olvida solo, al enviar o al leer los
+  recibos cada 15 minutos. La bitácora nombra a la persona y su teléfono, nunca el identificador.
+  «Probar» un aviso push llega a los teléfonos de sus personas. La política de privacidad nombra a
+  Expo, Apple y Google (ADR-0036, #266).
+
 ## [0.17.0] - 2026-12-01
 
 ### Agregado

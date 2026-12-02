@@ -13,7 +13,7 @@ Si todavía no hay ninguno, «Avisar por correo a todos de todas las alertas» c
    - **Correo:** al correo de cada persona.
    - **Twilio:** un SMS al teléfono que cada persona tenga en su perfil.
    - **Personalizado:** a otro sistema conectado a la plataforma.
-   - **Push:** a la app. Todavía no envía nada: el aviso queda listo para cuando la app los reciba.
+   - **Push:** a cada teléfono donde la persona entró a la [app móvil](../apps/mobile-app.md) y permitió los avisos.
 3. **A quién:** a todos los de la cuenta, a ciertos roles o a ciertas personas. Con correo y SMS, también a direcciones escritas a mano, una por línea, hasta 20. Esas direcciones reciben todo lo que abarca el aviso, y solo las cambia quien ve toda la cuenta.
 4. **De qué:** todas las alertas, solo ciertos tipos, o solo lo que avisen ciertas alertas.
 5. **De qué vehículos:** todos, ciertos grupos o ciertos vehículos.

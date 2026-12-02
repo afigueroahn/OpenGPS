@@ -748,6 +748,7 @@ export const en: SameShape<typeof es> = {
     sensorName: "Give the sensor a name",
     minBelowMax: "The minimum must be less than the maximum",
     notificationName: "Give the notification a name",
+    pushToken: "The phone's notification identifier is not valid",
     eventNotAlert: "That event does not produce notifications",
     alertTypeNeeded: "Choose at least one type of alert",
     alertNeeded: "Choose at least one alert",

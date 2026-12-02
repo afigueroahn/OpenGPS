@@ -10,6 +10,7 @@ This policy explains what data {{app}} processes, what it uses it for, who it sh
 
 - **Your account:** your name, your email, your password and your photo, if you upload one. The password is stored encrypted in a way we cannot read.
 - **Your sessions:** the IP address and the browser you sign in from, to protect your account; the date of your last access and whether you signed in with your email or with another service, which whoever runs the platform sees.
+- **Your phone**, if you allow notifications in the mobile app: the identifier the phone's system gives to send it notifications, and whether it is an iPhone or Android.
 - **Your vehicles:** the name, plate and group you give them.
 - **Your GPS devices:** their identifier (IMEI or ID) and their brand.
 - **Location and operation:** the positions each device sends with their time, speed and heading, and the data the device reports, such as ignition, voltage, battery, satellites and signal.
@@ -40,6 +41,7 @@ We work with providers that process data on our behalf, only to provide the serv
 - **Hosting:** the platform and its database are on the servers hired by whoever provides the service.
 - **Network and site protection:** if the service uses a content delivery network (for example Cloudflare), the traffic of the website and the apps goes through it, which protects and speeds it up.
 - **Email delivery:** the outgoing email provider used by the service sends the platform's emails. It receives your email address and the content of the message.
+- **Phone notifications:** if you allow notifications in the mobile app, each notice goes through Expo's notification service and then through Apple's or Google's, which deliver it to your phone. They receive your phone's notification identifier and the content of the notice.
 - **OpenStreetMap (Nominatim):** turns coordinates into an approximate address. It receives the coordinate of the vehicle you look up, without your name, your email or any data from your account.
 - **Backup storage:** when it is turned on, backups are also kept with an external storage provider, which receives the complete backups.
 - **OpenFreeMap:** serves the background map. Your browser requests it directly, so that service sees your IP address and the area of the map you look at, but not your vehicles.
@@ -61,6 +63,7 @@ The data is stored on the servers where whoever provides the service installs th
 - **Backups:** automatic ones are kept for 7 days and then deleted on their own. If that period changes, we will tell you. A backup made by hand by whoever administers the service is kept until it is deleted.
 - **When you remove a device or delete a vehicle:** its position history and its events are deleted. Deleting a vehicle also deletes its incidents with their evidence, its immobilization orders, its tank settings and what was recorded of the driving in that vehicle.
 - **A driver's record:** until you delete it. When you delete it, their personal data disappears; what they drove stays in the reports as driven without an assigned driver.
+- **Your phone's notification identifier:** while the session you signed in to the app with on that phone lasts. It is deleted when you sign out, when you turn notifications off in the app, or when Apple or Google say the app is no longer there.
 - **The recovery mode link:** stops working after 72 hours, or earlier if you turn that mode off.
 - **When you delete your account:** your vehicles, devices, history, geofences, alerts, events, drivers, incidents with their evidence, scheduled reports, dashboards, groups, invited users and the activity log are deleted. Automatic backups that contain them disappear when their period ends.
 

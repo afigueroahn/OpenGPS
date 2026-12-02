@@ -37,6 +37,7 @@ import {
   USER_PHOTO_TYPES,
   userSettingsSchema,
   issueSay,
+  pushDeviceSchema,
 } from "@opengps/shared";
 import { fromNodeHeaders } from "better-auth/node";
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from "fastify";
@@ -75,6 +76,7 @@ import { accountSummary } from "../core/summary";
 import { type PrivacyDeps, deleteAccountByAdmin, deleteUserByAdmin, hasConsent, leaveAccount, recordConsent } from "../core/privacy";
 import { type PlatformDeps, getAccountDetail, listAllAccounts, platformStats, setUserBanned, updateAccount } from "../core/platform";
 import { deletePhoto, photoUrlOf, readPhoto, savePhoto } from "../core/photos";
+import { registerDevice, removeSessionDevices } from "../core/push";
 import {
   type Actor,
   type VehicleDeps,
@@ -1059,6 +1061,18 @@ export async function buildApp(deps: AppDeps): Promise<App> {
   app.delete("/api/me/photo", async (request, reply) => {
     const ctx = await session(request, undefined, { allowSuspended: true });
     await deletePhoto(db.core, ctx.userId);
+    return reply.status(204).send();
+  });
+
+  // The phone of this session receives push notifications (ADR-0036). The token never comes back in a response.
+  app.put("/api/me/push", async (request, reply) => {
+    const ctx = await session(request, undefined, { allowSuspended: true });
+    await registerDevice(db.core, ctx, parse(pushDeviceSchema, request.body));
+    return reply.status(204).send();
+  });
+  app.delete("/api/me/push", async (request, reply) => {
+    const ctx = await session(request, undefined, { allowSuspended: true });
+    await removeSessionDevices(db.core, ctx.sessionId);
     return reply.status(204).send();
   });
 

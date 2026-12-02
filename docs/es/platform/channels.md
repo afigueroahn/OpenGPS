@@ -48,7 +48,13 @@ Llama a otro sistema, como una pasarela de SMS o de WhatsApp. Tú escribes el m�
 
 ## Push
 
-Las notificaciones en la app móvil. El canal viene encendido, pero todavía no envía nada: los avisos por este canal quedan listos para cuando la app los reciba.
+Las notificaciones en la app móvil. El canal viene encendido y no hay nada que conectar: la plataforma entrega cada aviso al servicio de notificaciones de Expo, que lo pasa a Apple o a Google, y ellos al teléfono.
+
+- Llega a cada teléfono donde la persona entró a la app y permitió los avisos. Si entró en dos teléfonos, llega a los dos.
+- Al cerrar sesión en la app, o si se cierra desde otro lado, ese teléfono deja de recibir.
+- Si Apple o Google dicen que la app ya no está en un teléfono, la plataforma lo olvida sola.
+- El mensaje lleva el vehículo y qué pasó. Expo, Apple y Google lo ven al entregarlo.
+- Este canal no se prueba desde aquí: se prueba desde un aviso de una cuenta, con «Probar».
 
 ## Lo que se envió
 

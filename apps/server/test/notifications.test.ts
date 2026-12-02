@@ -199,7 +199,7 @@ describe("channels of the platform", () => {
     expect(call?.json?.texto).toContain("Mensaje de prueba");
     // Without anything written, its variables of the person stay empty.
     expect((await admin("POST", "/api/admin/channels/webhook/test", {})).json.sentTo).toBe(new URL(base).host);
-    // Push has nowhere to go until the mobile app exists.
+    // Push is not tried from here: an account's notification tries it on its people's phones.
     const push = await admin("POST", "/api/admin/channels/push/test", { to: "x" });
     expect(push.status).toBe(400);
     expect(push.json.error.message).toContain("app móvil");

@@ -352,7 +352,7 @@
         "scopeNote": "Each person receives only what is about vehicles they can see.",
         "personNote": {
           "sms": "It reaches whoever has their phone in their profile, and only about vehicles they can see.",
-          "push": "It reaches whoever has the platform's mobile app and is signed in on it, and only about vehicles they can see. The app is not available yet: the notification is ready for when they install it.",
+          "push": "It reaches each phone where the person signed in to the mobile app and allowed notifications, and only about vehicles they can see.",
           "webhook": "Each person chosen fills the variables of whoever receives it: they get a message of their own, and only about vehicles they can see.",
           "webhookOnce": "Custom does not use each person's details: a single message is sent per notification, if any of the people chosen can see the vehicle."
         },
@@ -530,7 +530,7 @@
       "enableNote": "When it is off, accounts cannot use it.",
       "push": {
         "lead": "Notifications in the mobile app.",
-        "note": "They reach whoever has the platform's mobile app and is signed in on it. The app is not available yet: notifications through this channel are ready and will start arriving once each person installs it."
+        "note": "They reach each phone where the person signed in to the mobile app and allowed notifications. They go through Expo's push service, and from there through Apple or Google."
       }
     },
     "system": {

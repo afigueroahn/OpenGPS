@@ -34,6 +34,7 @@ import { type Message, channelProblem, customAudience, recipientTarget } from ".
 import { createClock } from "./export/format";
 import { describeEvent, eventPayload } from "./notify";
 import { type Outbox, type OutboxItem, listDeliveries, sentSince } from "./outbox";
+import { devicesOf } from "./push";
 import { createVault } from "./secrets";
 import type { Actor } from "./vehicles";
 
@@ -280,8 +281,8 @@ async function targetsOf(deps: Pick<NotifyDeps, "db" | "config">, orgId: string,
   const db = deps.db.core;
   const out = new Map<string, Target>();
   if (n.everyone || n.roles.length > 0 || n.user_ids.length > 0) {
-    const people = await db.query<{ name: string; email: string; phone: string | null; language: string | null }>(
-      `SELECT u.name, u.email, us.phone, us.language
+    const people = await db.query<{ id: string; name: string; email: string; phone: string | null; language: string | null }>(
+      `SELECT u.id, u.name, u.email, us.phone, us.language
          FROM auth.member m
          JOIN auth."user" u ON u.id = m."userId"
          LEFT JOIN gps.member_access a ON a.org_id = m."organizationId" AND a.user_id = u.id
@@ -305,7 +306,16 @@ async function targetsOf(deps: Pick<NotifyDeps, "db" | "config">, orgId: string,
       } else if (custom && (p.phone || !custom.needsPhone)) {
         out.set(p.email, { target: recipientTarget({ name: p.name, email: p.email, ...(p.phone ? { phone: p.phone } : {}), language }), label: p.name || p.email, language });
       }
-      // Push: the mobile app will say where each person receives them. Until it exists, nobody has where.
+    }
+    // Push: each phone where a person signed in to the app and allowed notifications (ADR-0036).
+    if (n.channel === "push") {
+      const byUser = new Map(people.rows.map((p) => [p.id, p]));
+      for (const d of await devicesOf(db, [...byUser.keys()])) {
+        const p = byUser.get(d.userId);
+        if (!p) continue;
+        const language = knownLanguage(p.language) ?? deps.config.defaultLanguage;
+        out.set(d.token, { target: d.token, label: `${p.name || p.email} · ${d.platform === "ios" ? "iPhone" : "Android"}`, language });
+      }
     }
   }
   if (!WRITTEN_CHANNELS.includes(n.channel)) return [...out.values()];
@@ -344,7 +354,7 @@ export async function testNotification(deps: Pick<NotifyDeps, "db" | "config" | 
   const targets = await targetsOf(deps, actor.orgId, n, null);
   if (targets.length === 0) {
     throw badRequest(
-      say(n.channel === "email" ? "api.notifications.noTargets" : n.channel === "push" ? "api.notifications.noPushYet" : "api.notifications.noTargetsOnChannel"),
+      say(n.channel === "email" ? "api.notifications.noTargets" : n.channel === "push" ? "api.notifications.noPushDevices" : "api.notifications.noTargetsOnChannel"),
     );
   }
   const capped = await capProblem(db, deps.config, actor.orgId, n.channel, targets.length);
