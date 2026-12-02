@@ -11,6 +11,7 @@ import { BackupsTab } from "../app/admin/BackupsTab";
 import { ChannelsSection } from "../app/admin/ChannelsSection";
 import { SignInSection } from "../app/admin/SignInSection";
 import { GroupsSection } from "../app/admin/GroupsSection";
+import { MessagesSection } from "../app/admin/MessagesSection";
 import { NotificationsSection } from "../app/admin/NotificationsSection";
 import { OverviewSection } from "../app/admin/OverviewSection";
 import { ProfileSection } from "../app/admin/ProfileSection";
@@ -73,6 +74,7 @@ export function AdminPanel() {
       {current.id === "roles" && <UsersSection groups={[]} vehicles={[]} part="roles" />}
       {current.id === "vehicleGroups" && <GroupsSection groups={groups.data ?? []} />}
       {current.id === "notifications" && <NotificationsSection />}
+      {current.id === "messages" && <MessagesSection />}
       {current.id === "activity" && (
         <div className="rounded-[14px] border border-line bg-surface p-5">
           <ActivitySection />

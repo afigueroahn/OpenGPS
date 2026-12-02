@@ -27,7 +27,7 @@ import { deleteNotification, getDeliveries, getNotifications, saveNotification, 
 import { Card, Segmented, VehiclePicker, inputClass, labelClass } from "../reports/kit";
 import { ConfirmDialog, errorText } from "../widgets";
 import { Switch } from "./SettingsTabs";
-import { ChannelBadge, ChannelChoice, DeliveryLog, StatusChip } from "./notify";
+import { ChannelBadge, ChannelChoice, DeliveryLog, StatusChip, Ticks, WhoChoice } from "./notify";
 
 type Target = "all" | "groups" | "vehicles";
 
@@ -213,23 +213,6 @@ function IconButton({ label, children, onClick }: { label: string; children: Rea
   );
 }
 
-/** A list of things to tick, in the panel's own colors. */
-function Ticks({ items, chosen, onChange, columns }: { items: { id: string; label: string; note?: string }[]; chosen: string[]; onChange: (ids: string[]) => void; columns?: boolean }) {
-  return (
-    <div className={clsx("max-h-56 gap-x-4 gap-y-1.5 overflow-y-auto rounded-[10px] bg-canvas p-3 text-sm", columns ? "grid sm:grid-cols-2" : "grid")}>
-      {items.map((item) => (
-        <label key={item.id} className="flex items-start gap-2 text-ink">
-          <input type="checkbox" className="mt-1" checked={chosen.includes(item.id)} onChange={(e) => onChange(e.target.checked ? [...chosen, item.id] : chosen.filter((id) => id !== item.id))} />
-          <span className="min-w-0">
-            {item.label}
-            {item.note && <span className="ml-1.5 text-[12.5px] text-muted">{item.note}</span>}
-          </span>
-        </label>
-      ))}
-    </div>
-  );
-}
-
 function Editor(props: { notification: AccountNotification | null; options: NotificationOptions; groups: VehicleGroup[]; vehicles: Vehicle[]; onClose: () => void; onSaved: (next: AccountNotification[]) => void }) {
   const { t } = useTranslation();
   const { notification: n, options, groups, vehicles } = props;
@@ -305,18 +288,16 @@ function Editor(props: { notification: AccountNotification | null; options: Noti
 
         <fieldset className="space-y-2.5">
           <legend className={labelClass}>{t("admin.notifications.editor.who")}</legend>
-          <label className="flex items-center gap-2 text-sm text-ink">
-            <input type="checkbox" checked={everyone} onChange={(e) => setEveryone(e.target.checked)} />
-            {t("admin.notifications.editor.everyone")}
-          </label>
-          {!everyone && (
-            <>
-              <p className="text-[13px] font-medium text-ink-3">{t("admin.notifications.editor.roles")}</p>
-              <Ticks columns items={options.roles.map((r) => ({ id: r.id, label: r.name }))} chosen={roles} onChange={setRoles} />
-              <p className="text-[13px] font-medium text-ink-3">{t("admin.notifications.editor.people")}</p>
-              <Ticks columns items={options.people.map((p) => ({ id: p.userId, label: p.name, note: lacks(p) ?? p.roleName }))} chosen={userIds} onChange={setUserIds} />
-            </>
-          )}
+          <WhoChoice
+            options={options}
+            who={{ everyone, roles, userIds }}
+            onChange={(who) => {
+              setEveryone(who.everyone);
+              setRoles(who.roles);
+              setUserIds(who.userIds);
+            }}
+            lacks={lacks}
+          />
           <p className="text-[13px] leading-relaxed text-muted">{note}</p>
           {writes && (
             <div>

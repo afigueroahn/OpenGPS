@@ -55,6 +55,7 @@
       "simulator": "Simulador",
       "logs": "Registros y métricas",
       "notifications": "Notificaciones",
+      "messages": "Mensajes",
       "channels": "Canales de aviso",
       "systemNotifications": "Avisos del sistema",
       "updates": "Actualizaciones"
@@ -79,6 +80,7 @@
       "simulator": "Equipos GPS simulados que se conectan como uno real, para probar la plataforma sin tener equipos.",
       "logs": "Las cifras de la plataforma ahora mismo y lo hecho desde su administración.",
       "notifications": "A quién se avisa de cada alerta y por qué canal.",
+      "messages": "Escribe un mensaje y envíalo ahora a todos, a ciertos roles o a ciertas personas de la cuenta.",
       "channels": "Los canales por los que la plataforma avisa. Se conectan una vez, aquí, y los usan todas las cuentas.",
       "systemNotifications": "A quién avisa la plataforma de lo que le pasa a ella: copias de seguridad, disco, canales y cuentas nuevas.",
       "updates": "Versión actual, última disponible y novedades."
@@ -261,7 +263,8 @@
       },
       "source": {
         "test": "prueba",
-        "automation": "automatización"
+        "automation": "automatización",
+        "message": "mensaje"
       },
       "log": {
         "title": "Bitácora de envíos",
@@ -382,6 +385,19 @@
         "needVehicles": "Elige al menos un vehículo.",
         "noApp": "sin la app"
       }
+    },
+    "messages": {
+      "title": "Mensaje nuevo",
+      "note": "Sale ahora, tal cual lo escribes, por los canales que marques. No queda guardado en la plataforma: cada envío queda en la bitácora de Notificaciones y en la actividad.",
+      "heading": "Título",
+      "headingPlaceholder": "Mañana no se usa el camión 3",
+      "body": "Texto",
+      "bodyPlaceholder": "Está en el taller hasta el jueves. Usen el camión 5.",
+      "channels": "Por qué canales",
+      "whoNote": "Cada canal le llega a quien tiene cómo recibirlo: su correo, el teléfono de su perfil, los teléfonos donde entró a la app móvil o el sistema del canal Personalizado. Solo a personas con su correo confirmado y que no estén desactivadas.",
+      "send": "Enviar",
+      "sent": "Resultado de «{{title}}»",
+      "sentNote": "A dónde fue cada envío y cómo salió. Lo que no sale se reintenta varias veces."
     },
     "signIn": {
       "configure": "Configurar {{name}}",

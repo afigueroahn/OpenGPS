@@ -15,6 +15,7 @@ const PERMISSION_KEYS = [
   "audit.view",
   "notifications.manage",
   "integrations.manage",
+  "messages.send",
 ] as const;
 export type Permission = (typeof PERMISSION_KEYS)[number];
 export const ALL_PERMISSIONS: Permission[] = [...PERMISSION_KEYS];

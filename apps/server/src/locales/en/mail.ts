@@ -52,6 +52,9 @@ const en: SameShape<typeof es> = {
     body: "This message checks that the notification “{{name}}” arrives through this channel. Nothing happened to your vehicles.",
     label: "Test notification",
   },
+  message: {
+    label: "Message",
+  },
   systemTest: {
     title: "test notification",
     body: "This message checks that the system notification “{{name}}” arrives through this channel. Nothing happened on the platform.",

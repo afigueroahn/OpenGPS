@@ -160,8 +160,8 @@ export interface Delivery {
   to: string;
   /** The message's first line. */
   title: string;
-  /** What produced it: an account's notification, the platform's, an automation or a test. */
-  source: "notification" | "system" | "automation" | "test";
+  /** What produced it: an account's notification, the platform's, an automation, a test or a message someone wrote. */
+  source: "notification" | "system" | "automation" | "test" | "message";
   /** Name of the notification that produced it, if it still exists. */
   name: string | null;
   status: DeliveryStatus;
@@ -186,6 +186,29 @@ export interface NotificationOptions {
   /** How many messages the account has sent this month through each capped channel, and its cap. */
   usage: { channel: NotifyChannel; sent: number; cap: number | null }[];
 }
+
+// ─── Messages of an account ──────────────────────────────────────────────────
+
+/** The longest title and text of a message: what fits in a push notification. */
+export const MESSAGE_TITLE_MAX = 120;
+export const MESSAGE_BODY_MAX = 500;
+/**
+ * A message someone of the account writes and sends now, as it is, through one
+ * or more channels, to everyone in the account, some roles or some people.
+ */
+export const messageSchema = z
+  .object({
+    title: z.string().trim().min(1, v("validation.messageTitle")).max(MESSAGE_TITLE_MAX, v("validation.messageTitleLong")),
+    body: z.string().trim().min(1, v("validation.messageBody")).max(MESSAGE_BODY_MAX, v("validation.messageBodyLong")),
+    channels: z.array(z.enum(NOTIFY_CHANNELS)).min(1, v("validation.messageChannel")).max(NOTIFY_CHANNELS.length),
+    everyone: z.boolean().default(false),
+    roles: z.array(z.string().min(1).max(60)).max(30).default([]),
+    userIds: z.array(z.string().min(1).max(80)).max(200).default([]),
+  })
+  .refine((m) => m.everyone || m.roles.length > 0 || m.userIds.length > 0, v("validation.messageWho"));
+export type MessageInput = z.input<typeof messageSchema>;
+/** What the messages screen needs: the channels the platform has connected, and the people and roles to choose from. */
+export type MessageOptions = Pick<NotificationOptions, "channels" | "people" | "roles">;
 
 // ─── Push (ADR-0036) ─────────────────────────────────────────────────────────
 

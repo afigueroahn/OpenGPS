@@ -148,6 +148,10 @@
       "update": "cambió el aviso {{name}}",
       "delete": "borró el aviso {{name}}"
     },
+    "message": {
+      "send": "envió el mensaje {{title}} por {{channels}} a {{count}} destinos",
+      "send_one": "envió el mensaje {{title}} por {{channels}} a un destino"
+    },
     "diag": {
       "limits": "cambió los límites de diagnóstico de {{name}}",
       "settings": "cambió los ajustes de diagnóstico de la cuenta"

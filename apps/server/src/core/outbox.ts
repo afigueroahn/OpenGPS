@@ -11,7 +11,7 @@ import type { OutboundOptions } from "./outbound";
 import { createVault } from "./secrets";
 
 /** What produced a message: it decides which log it shows in. */
-export type OutboxSource = "notification" | "system" | "automation" | "webhook" | "test";
+export type OutboxSource = "notification" | "system" | "automation" | "webhook" | "test" | "message";
 
 /** Minutes to wait after each failed attempt before the next one. */
 const BACKOFF_MIN = [1, 5, 30, 120, 360];
