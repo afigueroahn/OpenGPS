@@ -6,6 +6,12 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+### Cambiado
+
+- La app de iPhone se llama en la App Store «OpenGPS: rastreo vehicular» en español y
+  «OpenGPS: vehicle tracking» en inglés, porque «OpenGPS» ya es el nombre de otra app en la
+  tienda. En la pantalla del teléfono sigue diciendo «OpenGPS».
+
 ## [0.18.0] - 2026-12-02
 
 ### Agregado

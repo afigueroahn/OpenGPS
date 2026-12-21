@@ -2,7 +2,7 @@
 
 ## Name
 
-OpenGPS
+OpenGPS: vehicle tracking
 
 ## Subtitle
 
