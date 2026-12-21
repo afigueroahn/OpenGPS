@@ -6,7 +6,7 @@ OpenGPS: rastreo vehicular
 
 ## Subtítulo
 
-Rastreo GPS de tus vehículos
+Mapa en vivo, viajes y alertas
 
 ## Texto promocional
 
@@ -46,7 +46,7 @@ OpenGPS es software libre (Apache-2.0). La app no muestra publicidad ni usa rast
 
 ## Palabras clave
 
-gps,rastreo,rastreador,localizador,flota,vehículos,antirrobo,camión,moto,auto,monitoreo,ubicación
+gps,rastreador,localizador,flota,vehículos,antirrobo,camión,moto,auto,monitoreo,ubicación,ruta
 
 ## Novedades de esta versión
 

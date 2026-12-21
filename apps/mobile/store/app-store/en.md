@@ -6,7 +6,7 @@ OpenGPS: vehicle tracking
 
 ## Subtitle
 
-GPS tracking for your vehicles
+Live map, trips and alerts
 
 ## Promotional text
 
@@ -46,7 +46,7 @@ OpenGPS is free software (Apache-2.0). The app shows no ads and uses no trackers
 
 ## Keywords
 
-gps,tracker,tracking,fleet,vehicle,car,truck,motorcycle,locator,anti-theft,location,monitoring
+gps,tracker,fleet,car,truck,motorcycle,locator,anti-theft,location,monitoring,geofence,route
 
 ## What's new in this version
 
