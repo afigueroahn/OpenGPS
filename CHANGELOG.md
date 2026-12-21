@@ -6,6 +6,13 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+### Seguridad
+
+- `css-what` sube a 8.1.0, `semver` a 7.8.6 y `minimatch` a 11.0.19, que corrigen cinco avisos
+  nuevos de la auditoría: tres de `css-what` (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 y
+  GHSA-9j36-46c5-8qff), uno de `semver` (GHSA-rfgr-cjwv-66j6) y uno de `minimatch`
+  (GHSA-3924-r96c-gp9w). Solo los usa la app móvil, y `css-what` ni siquiera llega a ella (#279).
+
 ## [0.18.0] - 2026-12-02
 
 ### Agregado
