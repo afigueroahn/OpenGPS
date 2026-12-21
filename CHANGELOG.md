@@ -20,6 +20,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
   nuevos de la auditoría: tres de `css-what` (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 y
   GHSA-9j36-46c5-8qff), uno de `semver` (GHSA-rfgr-cjwv-66j6) y uno de `minimatch`
   (GHSA-3924-r96c-gp9w). Solo los usa la app móvil, y `css-what` ni siquiera llega a ella (#279).
+- `plist` sube a 5.2.2, que corrige una recursión sin límite al leer listas de propiedades binarias
+  (GHSA-rwwr-mcmf-whxp). Solo lo usan las herramientas que generan el proyecto de iPhone (#281).
 
 ## [0.18.0] - 2026-12-02
 
