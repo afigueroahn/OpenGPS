@@ -6,6 +6,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+## [0.19.0] - 2026-12-21
+
 ### Agregado
 
 - Página de ayuda en `/support`, en español y en inglés, que se abre sin cuenta: el correo para pedir
