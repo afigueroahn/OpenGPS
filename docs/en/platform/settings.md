@@ -50,7 +50,7 @@ The mail server and the other notification channels are not here: they have thei
 
 ## Legal details
 
-The owner, their country and a contact email show in the terms of use and the privacy policy. By default they are empty, and the texts name them in general terms. The country defines the law that applies to the terms.
+The owner, their country and a contact email show in the terms of use and the privacy policy. The email also shows on the help page, `/support`, which opens without an account: it is where people will write to you for support. By default they are empty, and the texts name them in general terms. The country defines the law that applies to the terms.
 
 ## Mobile apps
 

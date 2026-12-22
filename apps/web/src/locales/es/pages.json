@@ -9,6 +9,7 @@
     "operator": "Un servicio de {{operator}}",
     "terms": "Términos de uso",
     "privacy": "Privacidad",
+    "support": "Ayuda",
     "email": "Correo",
     "password": "Contraseña",
     "backToLogin": "Volver a entrar",
@@ -198,6 +199,57 @@
       "owner": "titular por definir",
       "country": "país por definir",
       "contact": "correo de contacto por definir"
+    }
+  },
+  "support": {
+    "title": "Ayuda y soporte",
+    "lead": "Escríbenos o busca tu caso en las guías. Sirve para la web y para las apps de iPhone y Android.",
+    "contact": {
+      "title": "Escríbenos",
+      "lead": "Para dudas, problemas con tu cuenta o con tu GPS:",
+      "include": "Cuéntanos qué querías hacer y qué pasó, el modelo de tu GPS si se trata de un equipo y, si es en la app, si usas iPhone o Android.",
+      "never": "Nunca nos envíes tu contraseña: no la necesitamos para ayudarte.",
+      "none": "Esta plataforma todavía no tiene un correo de soporte. Pregúntale a quien te dio acceso a ella.",
+      "failed": "No pudimos cargar el correo de soporte. Vuelve a cargar la página en un momento."
+    },
+    "topics": {
+      "title": "Lo que más se pregunta",
+      "all": "Ver toda la documentación",
+      "signIn": {
+        "title": "No puedo entrar o no me llega el correo",
+        "body": "Si olvidaste tu contraseña, toca «Olvidé mi contraseña» en la entrada y te enviamos un enlace para crear otra. Si no llega un correo, mira en la carpeta de correo no deseado.",
+        "guide": "Crear una cuenta y entrar"
+      },
+      "firstGps": {
+        "title": "Quiero agregar mi GPS",
+        "body": "Necesitas un equipo compatible, una SIM con datos y su IMEI o identificador. En el mapa, toca «Agregar mi GPS» y sigue los pasos de tu modelo.",
+        "guide": "Agregar el primer GPS"
+      },
+      "notReporting": {
+        "title": "Mi GPS no reporta",
+        "body": "Revisa que la SIM tenga datos y no tenga PIN, que el APN sea el de tu operador y que el equipo apunte al servidor y al puerto que muestra la plataforma. Después déjalo encendido a cielo abierto unos minutos.",
+        "guide": "Configurar el equipo"
+      },
+      "notifications": {
+        "title": "No me llegan los avisos",
+        "body": "En la app, revisa «Cuenta» → «Avisos en este teléfono» y los permisos del teléfono. También hace falta que un aviso de tu cuenta te incluya.",
+        "guide": "Cómo funcionan los avisos"
+      },
+      "app": {
+        "title": "La app me pide la dirección de la plataforma",
+        "body": "Es la dirección con la que entras en la web. La app se conecta a esa plataforma y usa tu misma cuenta.",
+        "guide": "La app para iPhone y Android"
+      },
+      "deleteAccount": {
+        "title": "Quiero eliminar mi cuenta",
+        "body": "Puedes hacerlo tú, desde tu perfil en la web o desde «Cuenta» en la app. Se borran las cuentas de las que eres dueño, con sus vehículos y su historial, y no se puede deshacer.",
+        "guide": "Eliminar tu cuenta"
+      }
+    },
+    "bugs": {
+      "title": "Reportar un error o proponer una mejora",
+      "body": "OpenGPS es software libre y sus reportes están en GitHub. Son públicos: no escribas ahí ubicaciones, placas, identificadores de equipos ni datos personales.",
+      "action": "Abrir los reportes en GitHub"
     }
   },
   "sharedLocation": {

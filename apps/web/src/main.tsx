@@ -12,6 +12,7 @@ import { AppSignIn } from "./routes/app-sign-in";
 import { CheckEmail, ForgotPassword, Login, Register, ResetPassword } from "./routes/auth";
 import { Invitation } from "./routes/invitation";
 import { LegalPage } from "./routes/legal";
+import { SupportPage } from "./routes/support";
 
 // The map is heavy: it is downloaded only on entering, not on the session screens.
 const AppShell = lazy(() => import("./app/AppShell").then((m) => ({ default: m.AppShell })));
@@ -54,6 +55,7 @@ createRoot(document.getElementById("root") as HTMLElement).render(
           <Route path={APP_PASSKEY_PAGE} element={<AppPasskey />} />
           <Route path="/terms" element={<LegalPage doc="terms" />} />
           <Route path="/privacy" element={<LegalPage doc="privacy" />} />
+          <Route path="/support" element={<SupportPage />} />
           <Route
             path="/admin/*"
             element={

@@ -58,5 +58,5 @@ Navigation
 
 ## URLs
 
-- Support: https://github.com/afigueroahn/OpenGPS/issues
+- Support: https://app.opengps.dev/support
 - Privacy policy: https://app.opengps.dev/privacy

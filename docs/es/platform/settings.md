@@ -50,7 +50,7 @@ El servidor de correo y los demás canales de aviso no están aquí: tienen su p
 
 ## Datos legales
 
-El titular, su país y un correo de contacto salen en los términos de uso y en la política de privacidad. De fábrica están vacíos, y los textos los nombran de forma general. El país define la ley que aplica a los términos.
+El titular, su país y un correo de contacto salen en los términos de uso y en la política de privacidad. El correo sale también en la página de ayuda, `/support`, que se abre sin cuenta: es donde te escribirán para pedir soporte. De fábrica están vacíos, y los textos los nombran de forma general. El país define la ley que aplica a los términos.
 
 ## Apps móviles
 

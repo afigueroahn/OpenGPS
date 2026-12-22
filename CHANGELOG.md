@@ -6,6 +6,13 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+### Agregado
+
+- Página de ayuda en `/support`, en español y en inglés, que se abre sin cuenta: el correo para pedir
+  soporte, lo que más se pregunta con su guía, y dónde reportar un error. El correo es el de contacto
+  de «Datos legales»; sin él, la página dice a quién preguntar. La entrada y el registro la enlazan, y
+  es la dirección de soporte de la ficha de la App Store (#283).
+
 ### Cambiado
 
 - La app de iPhone se llama en la App Store «OpenGPS: rastreo vehicular» en español y
