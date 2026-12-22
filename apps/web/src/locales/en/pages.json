@@ -9,6 +9,7 @@
     "operator": "A service by {{operator}}",
     "terms": "Terms of use",
     "privacy": "Privacy",
+    "support": "Help",
     "email": "Email",
     "password": "Password",
     "backToLogin": "Back to sign in",
@@ -198,6 +199,57 @@
       "owner": "owner to be defined",
       "country": "country to be defined",
       "contact": "contact email to be defined"
+    }
+  },
+  "support": {
+    "title": "Help and support",
+    "lead": "Write to us or find your case in the guides. It covers the web and the iPhone and Android apps.",
+    "contact": {
+      "title": "Write to us",
+      "lead": "For questions, or problems with your account or your GPS device:",
+      "include": "Tell us what you wanted to do and what happened, your GPS model if it is about a device and, if it is in the app, whether you use iPhone or Android.",
+      "never": "Never send us your password: we don't need it to help you.",
+      "none": "This platform has no support email yet. Ask whoever gave you access to it.",
+      "failed": "We couldn't load the support email. Reload the page in a moment."
+    },
+    "topics": {
+      "title": "What people ask the most",
+      "all": "See all the documentation",
+      "signIn": {
+        "title": "I can't sign in or the email doesn't arrive",
+        "body": "If you forgot your password, tap “I forgot my password” on the sign-in page and we'll send you a link to create a new one. If an email doesn't arrive, look in your spam folder.",
+        "guide": "Create an account and sign in"
+      },
+      "firstGps": {
+        "title": "I want to add my GPS",
+        "body": "You need a compatible device, a SIM card with data and its IMEI or identifier. On the map, tap “Add my GPS” and follow the steps for your model.",
+        "guide": "Add your first GPS"
+      },
+      "notReporting": {
+        "title": "My GPS doesn't report",
+        "body": "Check that the SIM card has data and no PIN, that the APN is your carrier's, and that the device points to the server and port the platform shows. Then leave it on under open sky for a few minutes.",
+        "guide": "Set up the device"
+      },
+      "notifications": {
+        "title": "I don't get notifications",
+        "body": "In the app, check “Account” → “Notifications on this phone” and the phone's permissions. A notification of your account also has to include you.",
+        "guide": "How notifications work"
+      },
+      "app": {
+        "title": "The app asks for the platform's address",
+        "body": "It is the address you use on the web. The app connects to that platform and uses your same account.",
+        "guide": "The iPhone and Android app"
+      },
+      "deleteAccount": {
+        "title": "I want to delete my account",
+        "body": "You can do it yourself, from your profile on the web or from “Account” in the app. The accounts you own are deleted, with their vehicles and their history, and it can't be undone.",
+        "guide": "Delete your account"
+      }
+    },
+    "bugs": {
+      "title": "Report a bug or suggest an improvement",
+      "body": "OpenGPS is open source and its reports are on GitHub. They are public: don't write locations, plates, device identifiers or personal data there.",
+      "action": "Open the reports on GitHub"
     }
   },
   "sharedLocation": {

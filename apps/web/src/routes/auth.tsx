@@ -53,6 +53,10 @@ export function AuthLayout({ title, lead, children, footer, apps = false }: { ti
             ·{" "}
             <a href="/privacy" className="hover:text-ink-3 hover:underline">
               {t("pages.auth.privacy")}
+            </a>{" "}
+            ·{" "}
+            <a href="/support" className="hover:text-ink-3 hover:underline">
+              {t("pages.auth.support")}
             </a>
           </p>
           {/* Before signing in there is nobody to save the choice for: it stays in this browser. */}
